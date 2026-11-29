@@ -24,16 +24,16 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
 .tool .hd{display:flex;align-items:center;gap:12px}
-.tool .ic{width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);background:var(--lime);display:grid;place-items:center;font-size:22px;flex:none}
+.tool .ic{width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);background:var(--lime);display:grid;place-items:center;font-size:calc(22px * var(--fs,1));flex:none}
 .tool a.go{margin-top:auto;align-self:flex-start}
 .feat{border:2px solid var(--ink);border-radius:24px;background:var(--ink);color:#fff;padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.feat b{font-size:21px}
+.feat b{font-size:calc(21px * var(--fs,1))}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
 .tips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:699px){.tips{grid-template-columns:1fr}}
 .tips div{border:2px solid var(--ink);border-radius:18px;background:#fff;padding:14px 16px}
 .tips b{display:block;margin-bottom:2px}
-.cat{margin:30px 0 12px;font-size:20px}
+.cat{margin:30px 0 12px;font-size:calc(20px * var(--fs,1))}
 </style>
 </head>
 <body data-page="tools">

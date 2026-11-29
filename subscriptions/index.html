@@ -27,12 +27,12 @@
 @media(max-width:899px){.plans{grid-template-columns:1fr}}
 .plan{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px;box-shadow:0 6px 0 var(--ink);display:flex;flex-direction:column;gap:8px}
 .plan.pop{background:var(--lime)}
-.plan h3{margin:0;font-size:22px}.plan .price{font-size:30px;font-weight:800;letter-spacing:-1px}.plan .price small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0}
-.plan ul{list-style:none;padding:0;margin:6px 0 14px;display:flex;flex-direction:column;gap:7px;font-size:15px}
+.plan h3{margin:0;font-size:calc(22px * var(--fs,1))}.plan .price{font-size:calc(30px * var(--fs,1));font-weight:800;letter-spacing:-1px}.plan .price small{font-size:calc(15px * var(--fs,1));font-weight:700;color:var(--muted);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:6px 0 14px;display:flex;flex-direction:column;gap:7px;font-size:calc(15px * var(--fs,1))}
 .plan li::before{content:"✅ "}.plan .btn{margin-top:auto;align-self:stretch;text-align:center}
 .teach{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;background:var(--lime);border:2px solid var(--ink);border-radius:24px;padding:26px;box-shadow:0 8px 0 var(--ink)}
 @media(max-width:899px){.teach{grid-template-columns:1fr}}
-.teach h2{margin:4px 0 8px}.teach .big{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+.teach h2{margin:4px 0 8px}.teach .big{font-size:calc(44px * var(--fs,1));font-weight:800;letter-spacing:-1.5px;line-height:1}
 .spotbar{height:14px;border:2px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin:10px 0 6px}.spotbar i{display:block;height:100%;background:var(--ink);width:0;transition:width .8s}
 </style>
 </head>

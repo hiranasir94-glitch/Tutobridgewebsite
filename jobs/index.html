@@ -28,28 +28,28 @@
 .paths a{display:flex;flex-direction:column;gap:4px;border:2px solid var(--ink);border-radius:20px;padding:18px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 5px 0 var(--ink);transition:transform .15s}
 .paths a:hover{transform:translateY(-3px)}
 .paths a.on{background:var(--lime)}
-.paths b{font-size:26px}.paths strong{font-size:17px}.paths span{color:var(--muted);font-size:14px}.paths a.on span{color:#333}
+.paths b{font-size:calc(26px * var(--fs,1))}.paths strong{font-size:calc(17px * var(--fs,1))}.paths span{color:var(--muted);font-size:calc(14px * var(--fs,1))}.paths a.on span{color:#333}
 .jobs{display:grid;gap:16px}
 .job{border:2px solid var(--ink);border-radius:20px;background:#fff;padding:20px;display:grid;gap:10px}
-.job h3{margin:0;font-size:21px}
-.job .desc{margin:0;color:#333;font-size:15px;line-height:1.55}
-.job ul{margin:0;padding-left:20px;color:#333;font-size:14.5px;line-height:1.6}
+.job h3{margin:0;font-size:calc(21px * var(--fs,1))}
+.job .desc{margin:0;color:#333;font-size:calc(15px * var(--fs,1));line-height:1.55}
+.job ul{margin:0;padding-left:20px;color:#333;font-size:calc(14.5px * var(--fs,1));line-height:1.6}
 .job .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 dialog.jf{border:2px solid var(--ink);border-radius:22px;padding:0;width:min(640px,calc(100% - 20px));max-height:calc(100dvh - 30px);box-shadow:0 10px 0 var(--ink)}
 dialog.jf::backdrop{background:rgba(31,42,55,.55)}
 .jf .jh{position:sticky;top:0;background:var(--lime);border-bottom:2px solid var(--ink);padding:14px 18px;display:flex;align-items:center;gap:10px;z-index:2}
-.jf .jh h2{margin:0;font-size:20px;flex:1}.jf .x{border:2px solid var(--ink);background:#fff;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer}
+.jf .jh h2{margin:0;font-size:calc(20px * var(--fs,1));flex:1}.jf .x{border:2px solid var(--ink);background:#fff;border-radius:999px;width:36px;height:36px;font-size:calc(16px * var(--fs,1));cursor:pointer}
 .jf form{padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px}
-.jf label.f{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px}
+.jf label.f{display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:calc(14px * var(--fs,1))}
 .jf .help{font-weight:500;font-size:12.5px;color:var(--muted)}
 .jf .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.jf .grid2{grid-template-columns:1fr}}
-.jf fieldset{border:0;padding:0;margin:0}.jf legend{font-weight:800;font-size:14px;margin-bottom:6px}
-.jf .sec{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:1.5px solid var(--line);padding-top:12px}
-.jf .err{color:#B42318;font-weight:700;font-size:13px}.jf .inp.bad{border-color:#B42318}
-.jf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px}.jf .chk input{width:20px;height:20px;margin-top:1px;flex:none}
+.jf fieldset{border:0;padding:0;margin:0}.jf legend{font-weight:800;font-size:calc(14px * var(--fs,1));margin-bottom:6px}
+.jf .sec{font-weight:800;font-size:calc(13px * var(--fs,1));text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:1.5px solid var(--line);padding-top:12px}
+.jf .err{color:#B42318;font-weight:700;font-size:calc(13px * var(--fs,1))}.jf .inp.bad{border-color:#B42318}
+.jf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:calc(14px * var(--fs,1))}.jf .chk input{width:20px;height:20px;margin-top:1px;flex:none}
 .jf .hp{position:absolute;left:-9999px}
 
-.jf .done{padding:30px 22px;text-align:center}.jf .done b{display:block;font-size:44px}
+.jf .done{padding:30px 22px;text-align:center}.jf .done b{display:block;font-size:calc(44px * var(--fs,1))}
 </style>
 </head>
 <body data-page="jobs">

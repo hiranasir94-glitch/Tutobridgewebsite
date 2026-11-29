@@ -30,17 +30,17 @@
 .ev::before{content:"";position:absolute;top:-9px;left:50%;width:16px;height:16px;border-radius:50%;background:#E5484D;border:2px solid var(--ink);transform:translateX(-50%)}
 .date{position:absolute;left:16px;top:18px;width:72px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;text-align:center;background:#fff}
 .date .m{background:var(--lime);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid var(--ink);padding:3px 0}
-.date .d{font-size:26px;font-weight:800;line-height:1.1;padding:4px 0 0}
+.date .d{font-size:calc(26px * var(--fs,1));font-weight:800;line-height:1.1;padding:4px 0 0}
 .date .y{font-size:11px;color:var(--muted);padding-bottom:4px}
-.ev h3{margin:0 0 4px;font-size:18px;line-height:1.25}
-.ev p{margin:6px 0 8px;color:var(--muted);font-size:14px}
-.ev .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
-.ev a.more{font-weight:800;font-size:13.5px}
-.av{width:52px;height:52px;border-radius:16px;border:2px solid var(--ink);background:var(--lime);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.ev h3{margin:0 0 4px;font-size:calc(18px * var(--fs,1));line-height:1.25}
+.ev p{margin:6px 0 8px;color:var(--muted);font-size:calc(14px * var(--fs,1))}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:calc(13px * var(--fs,1))}
+.ev a.more{font-weight:800;font-size:calc(13.5px * var(--fs,1))}
+.av{width:52px;height:52px;border-radius:16px;border:2px solid var(--ink);background:var(--lime);display:grid;place-items:center;font-weight:800;font-size:calc(18px * var(--fs,1));flex:none}
 .tc-top{display:flex;gap:12px;align-items:center}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
 @media(max-width:699px){.how{grid-template-columns:1fr}}
-.how div{border:2px solid var(--ink);border-radius:16px;padding:12px 14px;background:#fff;font-size:14px}
+.how div{border:2px solid var(--ink);border-radius:16px;padding:12px 14px;background:#fff;font-size:calc(14px * var(--fs,1))}
 .how b{display:block}
 </style>
 </head>

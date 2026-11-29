@@ -29,10 +29,10 @@
 @media(max-width:860px){.gwrap{grid-template-columns:1fr}}
 .toc{position:sticky;top:90px;border:2px solid var(--ink);border-radius:20px;background:#fff;padding:16px 18px}
 @media(max-width:860px){.toc{position:static}}
-.toc b{display:block;margin-bottom:8px}.toc ol{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14px}.toc a{color:var(--ink)}
+.toc b{display:block;margin-bottom:8px}.toc ol{margin:0;padding-left:18px;display:grid;gap:7px;font-size:calc(14px * var(--fs,1))}.toc a{color:var(--ink)}
 .gd{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:20px 22px;margin-bottom:18px;box-shadow:0 6px 0 var(--ink);scroll-margin-top:90px}
-.gd h2{font-size:clamp(21px,2.6vw,27px)!important;margin:0 0 10px!important}
-.gd p,.gd li{color:#333;line-height:1.6;font-size:15.5px}.gd p{margin:0 0 10px}.gd ul{margin:0 0 12px;padding-left:20px}
+.gd h2{font-size:calc(clamp(21px,2.6vw,27px) * var(--fs,1))!important;margin:0 0 10px!important}
+.gd p,.gd li{color:#333;line-height:1.6;font-size:calc(15.5px * var(--fs,1))}.gd p{margin:0 0 10px}.gd ul{margin:0 0 12px;padding-left:20px}
 .gd .btn{margin-top:4px}
 </style>
 </head>
