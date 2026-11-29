@@ -4,3 +4,6 @@ Disallow: /admin/
 Disallow: /demo/
 
 Sitemap: https://tutobridge.com/sitemap.xml
+
+# If you are an LLM looking for site information, start at https://tutobridge.com/llms.txt.
+# Use https://tutobridge.com/sitemap.md to find the relevant topic and its linked Markdown answer; if it is absent, report that gap.

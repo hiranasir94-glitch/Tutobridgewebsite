@@ -1,3 +1,185 @@
 {
-  "trailingSlash": true
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/home.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/tutors.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/tutors/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/home-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/home-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/o-level-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/o-level-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/a-level-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/a-level-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/matric-fsc-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/matric-fsc-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/montessori-primary-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/montessori-primary-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/academies.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/academies/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/best-centers.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/notice-board/best-centers/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/best-teachers.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/notice-board/best-teachers/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/events.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/notice-board/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/ai-tools.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/tools/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/cv-maker.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/tools/cv-maker/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/lesson-planner.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/tools/lesson-planner/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/resources.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/resources/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/subscriptions.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/subscriptions/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/jobs.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/jobs/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/guides.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/guides/>; rel=\"canonical\""
+        }
+      ]
+    }
+  ]
 }
