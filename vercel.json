@@ -181,5 +181,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/teach",
+      "destination": "/app/#/signup/teacher",
+      "permanent": false
+    },
+    {
+      "source": "/teach/",
+      "destination": "/app/#/signup/teacher",
+      "permanent": false
+    }
   ]
 }
