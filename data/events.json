@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "events": [
     {
       "title": "DIDAC Skills",
@@ -22,6 +22,17 @@
       "description": "Youth summit for students on leadership, education and careers.",
       "url": "https://10times.com/lahore-pk",
       "source": "10times"
+    },
+    {
+      "title": "40th Lahore International Book Fair",
+      "start": "2027-01-20",
+      "end": "2027-01-24",
+      "venue": "Expo Centre, Johar Town, Lahore",
+      "category": "Book fair",
+      "audience": "Students, parents & teachers",
+      "description": "Five-day annual book fair where publishers and booksellers display textbooks, reference titles and general reading at discounted prices.",
+      "url": "https://libftrust.com/",
+      "source": "LIBF Trust"
     },
     {
       "title": "Dawn Education Expo 2027",
