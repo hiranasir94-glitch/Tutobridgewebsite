@@ -13,7 +13,7 @@ async function renderOnboarding(isEdit) {
     step: 0,
     online: has('online'), academy: !!t.available_at_teacher_home, home: !!t.available_at_student_home, school: !!t.available_at_school,
     now: !!t.is_immediately_available, rateType: t.rate_type || 'per_month',
-    avatar: null, cnic: null, cnicBack: null, degree: null, extra: [],
+    avatar: null, degree: null, extra: [],
   };
   const degrees = (t.qualifications || []).map((q) => { const i = q.indexOf(' - '); return i < 0 ? [q, ''] : [q.slice(0, i), q.slice(i + 3)]; });
   if (!degrees.length) degrees.push(['', '']);
@@ -59,9 +59,7 @@ async function renderOnboarding(isEdit) {
       </section>
       <section data-step="3" hidden>
         <h3>Verification</h3><p class="muted small" style="margin-top:-4px">Parents only see verified teachers. Your CNIC number and documents are private to you and our verification team, and are never shown on your profile.</p>
-        <label class="f"><span>CNIC number</span><input class="inp" name="cnicno" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1" value="${esc(v.cnic_number || '')}"><div class="help">13 digits from your National Identity Card. Dashes are added for you.</div></label>
-        <div class="upl"><span style="font-size:24px">🪪</span><div class="grow"><b>CNIC (front)</b><div class="small muted" id="cnicname">${t.cnic_doc_url ? 'Already uploaded' : 'JPG, PNG, WEBP or PDF, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="cnic" accept="image/jpeg,image/png,image/webp,application/pdf"  hidden></label></div>
-        <div class="upl"><span style="font-size:24px">🪪</span><div class="grow"><b>CNIC (back)</b><div class="small muted" id="cnicbackname">${v.cnic_back_doc_url ? 'Already uploaded' : 'JPG, PNG, WEBP or PDF, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="cnicback" accept="image/jpeg,image/png,image/webp,application/pdf"  hidden></label></div>
+        <label class="f"><span>CNIC number <span class="muted small">(optional)</span></span><input class="inp" name="cnicno" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1" value="${esc(v.cnic_number || '')}"><div class="help">Optional. 13 digits from your National Identity Card. Dashes are added for you.</div></label>
         <div class="upl"><span style="font-size:24px">🎓</span><div class="grow"><b>Highest degree certificate</b><div class="small muted" id="degreename">${t.degree_doc_url ? 'Already uploaded' : 'JPG, PNG, WEBP or PDF, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="degree" accept="image/jpeg,image/png,image/webp,application/pdf"  hidden></label></div>
         <div class="upl"><span style="font-size:24px">📄</span><div class="grow"><b>Other documents <span class="muted small">(optional)</span></b><div class="small muted" id="extraname">Experience letters, teaching certificates, transcripts. Up to 5 files.</div></div><label class="btn out sm" style="cursor:pointer">Choose files<input type="file" id="extra" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden></label></div>
         <div id="extralist"></div>
@@ -103,9 +101,7 @@ async function renderOnboarding(isEdit) {
     onOk(file);
   });
   pickFile($('#avfile', a), 2 * 1048576, (file) => { st.avatar = file; $('#avprev', a).innerHTML = avatar(p.full_name, URL.createObjectURL(file), 96); });
-  pickFile($('#cnic', a), 5 * 1048576, (file) => { st.cnic = file; $('#cnicname', a).textContent = '✓ ' + file.name; });
   pickFile($('#degree', a), 5 * 1048576, (file) => { st.degree = file; $('#degreename', a).textContent = '✓ ' + file.name; });
-  pickFile($('#cnicback', a), 5 * 1048576, (file) => { st.cnicBack = file; $('#cnicbackname', a).textContent = '✓ ' + file.name; });
   const drawExtra = () => {
     $('#extralist', a).innerHTML = [...others.map((path, i) => `<div class="row small" style="margin:4px 0"><span class="grow">📎 ${esc(path.split('/').pop())} <span class="muted">(uploaded)</span></span><button type="button" class="link small" data-delold="${i}">Remove</button></div>`),
       ...st.extra.map((file, i) => `<div class="row small" style="margin:4px 0"><span class="grow">✓ ${esc(file.name)}</span><button type="button" class="link small" data-delnew="${i}">Remove</button></div>`)].join('');
@@ -127,7 +123,7 @@ async function renderOnboarding(isEdit) {
   });
   // CNIC number: digits only, dashes added as 5-7-1.
   const fmtCnic = (raw) => { const d = raw.replace(/\D/g, '').slice(0, 13); return [d.slice(0, 5), d.slice(5, 12), d.slice(12)].filter(Boolean).join('-'); };
-  f.cnicno.addEventListener('input', () => { f.cnicno.value = fmtCnic(f.cnicno.value); if (/^\d{5}-\d{7}-\d$/.test(f.cnicno.value)) { fieldError(f.cnicno, ''); $('#steperr', a).classList.add('hidden'); } });
+  f.cnicno.addEventListener('input', () => { f.cnicno.value = fmtCnic(f.cnicno.value); if (!f.cnicno.value || /^\d{5}-\d{7}-\d$/.test(f.cnicno.value)) { fieldError(f.cnicno, ''); $('#steperr', a).classList.add('hidden'); } });
 
   const validate = (step) => {
     let err = '';
@@ -157,9 +153,10 @@ async function renderOnboarding(isEdit) {
       else if ((st.school && !okNum(f.salary.value)) || (needsRate() && !okNum(f.rate.value)) || (f.cursal.value.trim() && (num(f.cursal.value) ?? -1) < 0)) err = 'Please fix the highlighted fields.';
       else if (!readChips(a, 'hoods').length) err = 'Choose at least one Lahore neighbourhood.';
     } else if (step === 3) {
-      const ok = /^\d{5}-\d{7}-\d$/.test(f.cnicno.value.trim());
-      fieldError(f.cnicno, ok ? '' : 'Enter your 13-digit CNIC number, like 35202-1234567-1');
-      if (!ok) err = 'Please enter your CNIC number.';
+      const cn = f.cnicno.value.trim();
+      const ok = !cn || /^\d{5}-\d{7}-\d$/.test(cn);
+      fieldError(f.cnicno, ok ? '' : 'Enter all 13 digits, like 35202-1234567-1, or leave it empty');
+      if (!ok) err = 'Please fix the CNIC number or leave it empty.';
     }
     const box = $('#steperr', a);
     box.classList.toggle('hidden', !err);
@@ -210,9 +207,7 @@ async function renderOnboarding(isEdit) {
         await up('avatars', `${uid}/avatar`, st.avatar);
         avatarUrl = sb.storage.from('avatars').getPublicUrl(`${uid}/avatar`).data.publicUrl + `?v=${Date.now()}`;
       }
-      const cnicPath = st.cnic ? await up('teacher_documents', `${uid}/cnic.${ext(st.cnic)}`, st.cnic) : null;
       const degreePath = st.degree ? await up('teacher_documents', `${uid}/degree.${ext(st.degree)}`, st.degree) : null;
-      const cnicBackPath = st.cnicBack ? await up('teacher_documents', `${uid}/cnic-back.${ext(st.cnicBack)}`, st.cnicBack) : null;
       for (const [i, file] of st.extra.entries()) others.push(await up('teacher_documents', `${uid}/other-${Date.now()}-${i}.${ext(file)}`, file));
       st.extra = [];
       const loc = readLocation(a, 'loc');
@@ -232,12 +227,11 @@ async function renderOnboarding(isEdit) {
         teaching_modes: [st.online && 'online', st.academy && 'home_academy', st.home && 'private_home'].filter(Boolean),
         is_immediately_available: st.now, expertise_categories: readChips(a, 'expertise'),
         rate_type: needsRate() ? st.rateType : null, rate_amount: needsRate() ? num(f.rate.value) : null,
-        ...(cnicPath ? { cnic_doc_url: cnicPath } : {}), ...(degreePath ? { degree_doc_url: degreePath } : {}),
+        ...(degreePath ? { degree_doc_url: degreePath } : {}),
       });
       if (tr.error) throw tr.error;
       const vv = await sb.from('teacher_verification').upsert({
-        id: uid, cnic_number: f.cnicno.value.trim(), other_doc_urls: others,
-        ...(cnicBackPath ? { cnic_back_doc_url: cnicBackPath } : {}),
+        id: uid, cnic_number: f.cnicno.value.trim() || null, other_doc_urls: others,
       });
       if (vv.error) throw vv.error.code === '23505' ? new Error('This CNIC number is already registered with another Tutobridge account. Email ' + SUPPORT_EMAIL + ' if this is a mistake.') : vv.error;
       setSetupSkipped(false);
@@ -259,7 +253,7 @@ function renderSetupChoice() {
     <div class="card" style="text-align:left;margin:18px 0">
       <b>You'll need</b>
       <div class="tc-line"><i>📚</i><span>Your subjects, degrees and the areas you teach in</span></div>
-      <div class="tc-line"><i>🪪</i><span>Your CNIC number, plus a photo of the front and back of your CNIC</span></div>
+      <div class="tc-line"><i>🪪</i><span>Your CNIC number (optional)</span></div>
       <div class="tc-line"><i>🎓</i><span>Your highest degree certificate, and any experience letters or teaching certificates</span></div>
       <div class="small muted" style="margin-top:8px">Your CNIC and documents are only seen by our verification team.</div>
     </div>
@@ -275,7 +269,7 @@ function renderSetupReminder() {
     <div class="card st"><div class="row">${avatar(S.profile.full_name, S.profile.avatar_url, 72)}<div class="grow"><h2>${esc(S.profile.full_name)}</h2>
       <div class="pills"><span class="pill">⚠ Profile not set up</span></div></div></div></div>
     <div class="card lime st" style="--i:1"><b>Finish your profile to start getting students</b>
-      <p class="small" style="margin:6px 0 12px">Parents can't see you yet. Add your subjects and areas, your CNIC number and your documents, and our team will verify you.</p>
+      <p class="small" style="margin:6px 0 12px">Parents can't see you yet. Add your subjects and areas and your documents, and our team will verify you.</p>
       <button class="btn" data-a="go" data-v="#/onboarding/form">Set up profile now</button></div>
   </div>`);
 }
