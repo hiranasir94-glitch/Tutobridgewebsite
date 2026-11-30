@@ -1,6 +1,6 @@
 /* Shared header/footer + Supabase helper for Tutobridge sub-pages. */
 (function () {
-  var LOGO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F2A37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 18h19"/><path d="M4.5 18c0-5.5 3.4-9 7.5-9s7.5 3.5 7.5 9"/><path d="M8 18v-5M12 18V9M16 18v-5"/><circle cx="12" cy="5" r="1.6" fill="#1F2A37"/></svg>';
+  var LOGO = '<svg width="22" height="22" viewBox="0 0 200 200" fill="#15277A" aria-hidden="true"><path d="M18 176V104A82 82 0 0 1 182 104V176H138V112A38 38 0 0 0 62 112V176Z"/><g transform="translate(100 146)"><rect x="-7" y="-26" width="14" height="52"/><rect x="-7" y="-26" width="14" height="52" transform="rotate(45)"/><rect x="-7" y="-26" width="14" height="52" transform="rotate(90)"/><rect x="-7" y="-26" width="14" height="52" transform="rotate(135)"/></g></svg>';
   var NAV = [
     ['/tutors/', 'Find a Tutor', 'tutors', [
       ['/tutors/?mode=online', '💻 Online tutor', 'Classes over video call'],
