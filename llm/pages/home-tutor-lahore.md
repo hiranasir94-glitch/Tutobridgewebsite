@@ -24,7 +24,7 @@ All classes Female tutors Home & online Fees in PKR Chat first
 
 Free to search · Female tutors · Chat before you book · All areas of Lahore
 
-## Home home tuition in Lahore
+## Home tuition in Lahore
 
 Home tuition gives your child one-to-one attention in a comfortable place, with a teacher who can slow down or speed up as needed. In Lahore it is one of the most popular ways to support schoolwork and exam preparation.
 
