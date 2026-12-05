@@ -75,10 +75,10 @@ Need a CV for a school or academy job? Use our free CV maker, and plan lessons w
 
 ## How can my academy or tuition center appear on the map?
 
-Fill in the free "Register my Learning Center" form with your academy details, classes, number of teachers, location and owner contact.
+Fill in the free "Register my Academy or Education Center" form with your academy details, classes, number of teachers, location and owner contact.
 
 Our team reviews every submission. Approved centers appear on the Academies / Centers near me map, and top centers can be starred as Best Learning Centers.
 
-Register my Learning Center
+Register my Academy or Education Center
 
 Have a question we haven't answered? Email support@tutobridge.com.

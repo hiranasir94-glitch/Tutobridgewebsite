@@ -43,6 +43,7 @@ function feeLine(t) {
 function badges(t) {
   return [
     t.is_star_teacher ? '<span class="pill ink">★ Star Teacher</span>' : '',
+    docStars(t),
     t.sample ? '<span class="pill out">Sample</span>' : '<span class="pill lime">✓ Verified</span>',
     t.is_immediately_available ? '<span class="pill out">● Available now</span>' : '',
   ].join('');

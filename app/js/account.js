@@ -222,7 +222,7 @@ const FAQS = [
   ['Students', 'How do I know a teacher is safe?', 'Teachers show a Verified badge only after our team has reviewed their documents. We still recommend that a parent is at home for the first lesson.'],
   ['Students', 'What is a Star Teacher?', 'A Star Teacher has a 4.8+ rating, many parent reviews and verified student results.'],
   ['Teachers', 'Is Tutobridge free for teachers?', 'Yes. Teachers who join now get free early access, with no fees and no commission on your tuition. If we ever introduce paid options, we will tell you well in advance.'],
-  ['Teachers', 'How do I get verified?', 'Complete your profile, upload your highest degree certificate and, if you like, add your CNIC number (experience letters help too). You can skip setup after sign-up and finish it later from your dashboard. Your status shows as Pending until our team reviews them. Parents can find you once you are verified.'],
+  ['Teachers', 'How do I get verified?', 'Complete your profile. Your CNIC number, CV, degree certificate and other documents are optional, but they help our review, and a CV, degree certificate and other documents each add a star to your profile. You can skip setup after sign-up and finish it later from your dashboard. Your status shows as Pending until our team reviews them. Parents can find you once you are verified.'],
   ['Teachers', 'How do I set my fees?', 'In your profile choose whether you charge per day or per month and enter the amount for home and online tuition. School positions use an expected monthly salary. You can change these any time from the dashboard.'],
   ['Teachers', 'When do parents see my contact details?', 'Never before you accept a request. Your address is never shown to parents, only the neighbourhoods you cover.'],
   ['Teachers', 'How do I pause new requests?', 'Switch off Accepting New Students on your dashboard. You will be hidden from search until you switch it back on.'],
@@ -260,7 +260,7 @@ const TERMS = [
   ['8. Changes', 'We may update these terms. If a change is significant we will tell you in the app or on the website. Continuing to use Tutobridge means you accept the updated terms.'],
 ];
 const PRIVACY = [
-  ['What we collect', 'Your name, phone number, email and password; addresses and location you enter or capture; for teachers, qualifications, experience, fees, a profile photo and verification documents (CNIC and degree); messages you send; booking and tuition requests; your chosen subscription plan; and, for academies listed through our website, the academy details plus the owner name, CNIC number and phone number, which are used only to verify the academy and are never shown publicly; if you apply for a job at Tutobridge, the details and CV link you send us; and, if you ask to hear about paid resources, your name, contact details and interests.'],
+  ['What we collect', 'Your name, phone number, email and password; addresses and location you enter or capture; for teachers, qualifications, experience, fees, a profile photo, an optional CV and CNIC number, and verification documents such as a degree; messages you send; booking and tuition requests; your chosen subscription plan; and, for academies listed through our website, the academy details plus the owner name, optional CNIC number and phone number, which are used only to verify the academy and are never shown publicly; if you apply for a job at Tutobridge, the details and CV link you send us; and, if you ask to hear about paid resources, your name, contact details and interests.'],
   ['How we use it', 'To create your account, show teachers near you, let you chat and book, verify teachers, provide support, keep the service safe, and improve Tutobridge.'],
   ['Location', 'We use your location only when you tap Use Current Location or save an address. It is used to sort teachers by approximate distance. Other users never see your exact coordinates.'],
   ['Who can see what', "Teachers see a parent's phone number, address and location only after accepting that parent's request. Parents never see a teacher's address or exact location, only the neighbourhoods they cover and an approximate distance. Messages are visible only to the two people in the conversation. Verification documents are private to the teacher and our review team."],
@@ -359,8 +359,8 @@ const ADMIN_PANES = {
   },
   async academies(p) {
     let tab = 'pending', rows = [];
-    const TEACH = { '1': 'One teacher', '2-5': '2–5 teachers', '6-10': '6–10 teachers', '11-20': '11–20 teachers', '20+': '20+ teachers' };
-    p.innerHTML = `<p class="muted">Academies submitted through "List my academy" on the website. Approve to show them on the public Academies map. Use ⭐ to feature a center under Best Learning Centers on the Notice Board. Owner name and CNIC are never shown publicly.</p>
+    const TEACH = { '1': '1 teacher', '2-5': '2–5 teachers', '6-10': '6–10 teachers', '11-20': '11–20 teachers', '20+': '20+ teachers' };
+    p.innerHTML = `<p class="muted">Academies submitted through "Register my Academy or Education Center" on the website. Approve to show them on the public Academies map. Use ⭐ to feature a center under Best Learning Centers on the Notice Board. Owner name and CNIC are never shown publicly.</p>
       <div class="seg" id="actabs" style="margin:8px 0 14px"></div><div id="aclist"><div class="spin"></div></div>`;
     const draw = () => {
       const n = (s) => rows.filter((r) => r.status === s).length;
@@ -371,13 +371,13 @@ const ADMIN_PANES = {
         ${x.is_star ? '<span class="pill ink">⭐ Best Learning Center</span>' : x.star_requested ? '<span class="pill lime">⭐ Applied for the star</span>' : ''}
         <div class="small muted">Submitted ${fmtTime(x.created_at)}</div>
         <div class="tc-line"><i>📚</i><span>${esc(x.classes.join(', '))}${x.subjects ? ' · ' + esc(x.subjects) : ''}</span></div>
-        <div class="tc-line"><i>👩‍🏫</i><span>${esc(TEACH[x.teachers_count] || x.teachers_count)}</span></div>
+        <div class="tc-line"><i>👩‍🏫</i><span>${esc(TEACH[x.teachers_count] || `${x.teachers_count} teachers`)}</span></div>
         <div class="tc-line"><i>📍</i><span>${esc(x.area)} · ${esc(x.address)} ${x.lat != null ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}">(pin)</a>` : ''}</span></div>
         ${x.star_reason ? `<div class="tc-line"><i>💬</i><span><b>Why it stands out:</b> ${esc(x.star_reason)}</span></div>` : ''}
         ${x.website ? `<div class="tc-line"><i>🌐</i><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(x.website)}</a></div>` : ''}
         <div class="card" style="margin:10px 0 0;background:#F6F5F0"><b>Owner (private)</b>
           <div class="tc-line"><i>👤</i><span>${esc(x.owner_name)}</span></div>
-          <div class="tc-line"><i>🪪</i><span>CNIC: <b>${esc(x.owner_cnic)}</b></span></div>
+          <div class="tc-line"><i>🪪</i><span>CNIC: ${x.owner_cnic ? `<b>${esc(x.owner_cnic)}</b>` : '<span class="muted">not given</span>'}</span></div>
           <div class="tc-line"><i>📞</i><span><a href="tel:${esc(x.owner_phone.replace(/[^0-9+]/g, ''))}">${esc(x.owner_phone)}</a> · <a href="https://wa.me/${toIntl(x.owner_phone)}" target="_blank" rel="noopener">WhatsApp</a> ${x.show_phone ? '· shown to parents' : '· hidden from parents'}</span></div></div>
         <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve</button>` : ''}
           ${x.status !== 'rejected' ? `<button class="btn out sm" data-acset="rejected" data-id="${x.id}">${x.status === 'approved' ? 'Remove from map' : 'Reject'}</button>` : ''}
@@ -613,6 +613,7 @@ async function adminTeachers(a) {
       <div class="tc-line"><i>🪪</i><span>CNIC: ${t.v.cnic_number ? `<b>${esc(t.v.cnic_number)}</b>` : '<span class="muted">not given</span>'}</span></div>
       <div class="row wrap" style="margin-top:10px">${t.cnic_doc_url ? `<button class="btn out sm" data-doc="${esc(t.cnic_doc_url)}">🪪 CNIC</button>` : '<span class="pill">No CNIC</span>'}
         ${t.v.cnic_back_doc_url ? `<button class="btn out sm" data-doc="${esc(t.v.cnic_back_doc_url)}">🪪 CNIC back</button>` : '<span class="pill">No CNIC back</span>'}
+        ${t.v.cv_doc_url ? `<button class="btn out sm" data-doc="${esc(t.v.cv_doc_url)}">🧾 CV</button>` : '<span class="pill">No CV</span>'}
         ${t.degree_doc_url ? `<button class="btn out sm" data-doc="${esc(t.degree_doc_url)}">🎓 Degree</button>` : '<span class="pill">No degree</span>'}
         ${(t.v.other_doc_urls || []).map((d, i) => `<button class="btn out sm" data-doc="${esc(d)}">📄 Document ${i + 1}</button>`).join('')}</div>
       <div class="row wrap" style="margin-top:10px">${t.verification_status !== 'verified' ? `<button class="btn sm" data-set="verified" data-id="${t.id}">✓ Verify</button>` : ''}

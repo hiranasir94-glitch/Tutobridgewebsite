@@ -95,6 +95,11 @@ function avatar(name, url, size = 48) {
   if (url) return `<span class="av" style="${st}"><img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
   return `<span class="av" style="${st}">${esc(initials(name))}</span>`;
 }
+/* One star each for a CV, a degree certificate and other documents (counted by the database). */
+function docStars(t) {
+  const n = Math.min(3, Number(t.doc_stars) || 0);
+  return n ? `<span class="pill" title="Stars for documents added. They do not mean the documents were checked.">📎 Documents ${'⭐'.repeat(n)}</span>` : '';
+}
 function pkr(n) {
   return n == null || n === '' ? '' : 'PKR ' + Number(n).toLocaleString('en-PK', { maximumFractionDigits: 0 });
 }

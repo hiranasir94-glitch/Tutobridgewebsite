@@ -13,7 +13,7 @@ async function renderOnboarding(isEdit) {
     step: 0,
     online: has('online'), academy: !!t.available_at_teacher_home, home: !!t.available_at_student_home, school: !!t.available_at_school,
     now: !!t.is_immediately_available, rateType: t.rate_type || 'per_month',
-    avatar: null, degree: null, extra: [],
+    avatar: null, degree: null, cv: null, extra: [],
   };
   const degrees = (t.qualifications || []).map((q) => { const i = q.indexOf(' - '); return i < 0 ? [q, ''] : [q.slice(0, i), q.slice(i + 3)]; });
   if (!degrees.length) degrees.push(['', '']);
@@ -59,12 +59,14 @@ async function renderOnboarding(isEdit) {
       </section>
       <section data-step="3" hidden>
         <h3>Verification</h3><p class="muted small" style="margin-top:-4px">Parents only see verified teachers. Your CNIC number and documents are private to you and our verification team, and are never shown on your profile.</p>
-        <label class="f"><span>CNIC number <span class="muted small">(optional)</span></span><input class="inp" name="cnicno" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1" value="${esc(v.cnic_number || '')}"><div class="help">Optional. 13 digits from your National Identity Card. Dashes are added for you.</div></label>
-        <div class="upl"><span style="font-size:24px">🎓</span><div class="grow"><b>Highest degree certificate</b><div class="small muted" id="degreename">${t.degree_doc_url ? 'Already uploaded' : 'JPG, PNG, WEBP or PDF, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="degree" accept="image/jpeg,image/png,image/webp,application/pdf"  hidden></label></div>
+        <label class="f"><span>CNIC number <span class="muted small">(optional)</span></span><input class="inp" name="cnicno" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="35202-1234567-1" value="${esc(v.cnic_number || '')}"><div class="help">Optional. Your CNIC number is kept private. It is used only to help keep students safe and to protect teachers’ data. Dashes are added for you.</div></label>
+        <div class="card lime" style="padding:12px 14px"><b>⭐ Add documents, earn stars on your profile</b><div class="small">Get one star each for your CV, your degree certificate and other documents. Parents see these stars on your page.</div></div>
+        <div class="upl"><span style="font-size:24px">🧾</span><div class="grow"><b>Your CV <span class="muted small">(optional)</span></b><div class="small muted" id="cvname">${v.cv_doc_url ? 'Already uploaded' : 'PDF or Word file, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label></div>
+        <div class="upl"><span style="font-size:24px">🎓</span><div class="grow"><b>Highest degree certificate <span class="muted small">(optional)</span></b><div class="small muted" id="degreename">${t.degree_doc_url ? 'Already uploaded' : 'JPG, PNG, WEBP or PDF, under 5 MB'}</div></div><label class="btn out sm" style="cursor:pointer">Choose file<input type="file" id="degree" accept="image/jpeg,image/png,image/webp,application/pdf"  hidden></label></div>
         <div class="upl"><span style="font-size:24px">📄</span><div class="grow"><b>Other documents <span class="muted small">(optional)</span></b><div class="small muted" id="extraname">Experience letters, teaching certificates, transcripts. Up to 5 files.</div></div><label class="btn out sm" style="cursor:pointer">Choose files<input type="file" id="extra" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden></label></div>
         <div id="extralist"></div>
         <h3>How parents will see you</h3><div id="preview"></div>
-        ${isEdit ? '' : '<p class="small muted">After you submit, your status is Pending Verification until our team reviews your documents.</p>'}
+        ${isEdit ? '' : '<p class="small muted">After you submit, your status is Pending Verification until our team reviews your profile.</p>'}
       </section>
       <div id="steperr" class="hint hidden"></div>
       <div class="row" style="margin-top:18px"><button type="button" class="btn out" id="prev" style="flex:1">Back</button><button type="button" class="btn" id="next" style="flex:2">Next</button></div>
@@ -102,6 +104,10 @@ async function renderOnboarding(isEdit) {
   });
   pickFile($('#avfile', a), 2 * 1048576, (file) => { st.avatar = file; $('#avprev', a).innerHTML = avatar(p.full_name, URL.createObjectURL(file), 96); });
   pickFile($('#degree', a), 5 * 1048576, (file) => { st.degree = file; $('#degreename', a).textContent = '✓ ' + file.name; });
+  pickFile($('#cv', a), 5 * 1048576, (file) => {
+    if (!/\.(pdf|docx?)$/i.test(file.name)) return toast('Choose a PDF or Word file for your CV.', true);
+    st.cv = file; $('#cvname', a).textContent = '✓ ' + file.name;
+  });
   const drawExtra = () => {
     $('#extralist', a).innerHTML = [...others.map((path, i) => `<div class="row small" style="margin:4px 0"><span class="grow">📎 ${esc(path.split('/').pop())} <span class="muted">(uploaded)</span></span><button type="button" class="link small" data-delold="${i}">Remove</button></div>`),
       ...st.extra.map((file, i) => `<div class="row small" style="margin:4px 0"><span class="grow">✓ ${esc(file.name)}</span><button type="button" class="link small" data-delnew="${i}">Remove</button></div>`)].join('');
@@ -171,7 +177,8 @@ async function renderOnboarding(isEdit) {
       qualifications: degrees.filter(([d]) => d.trim()).map(([d, i]) => (i.trim() ? `${d.trim()} - ${i.trim()}` : d.trim())),
       teaching_modes: [st.online && 'online', st.academy && 'home_academy', st.home && 'private_home'].filter(Boolean), available_at_school: st.school,
       rate_type: needsRate() ? st.rateType : null, rate_amount: needsRate() ? num(f.rate.value) : null, estimated_monthly_salary: num(f.salary.value),
-      is_immediately_available: st.now, is_star_teacher: !!t.is_star_teacher, rating_avg: t.rating_avg, reviews_count: t.reviews_count,
+      is_immediately_available: st.now, is_star_teacher: !!t.is_star_teacher,
+      doc_stars: [st.cv || v.cv_doc_url, st.degree || t.degree_doc_url, st.extra.length || others.length].filter(Boolean).length, rating_avg: t.rating_avg, reviews_count: t.reviews_count,
     };
     $('#preview', a).innerHTML = teacherCard(fake).replace(/<div class="tc-actions">[\s\S]*?<\/div>\s*<\/article>/, '</article>');
   };
@@ -187,6 +194,7 @@ async function renderOnboarding(isEdit) {
     $('#steperr', a).classList.add('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  ['#cv', '#degree', '#extra', '#extralist'].forEach((s) => $(s, a).addEventListener(s === '#extralist' ? 'click' : 'change', () => setTimeout(preview)));
   show(0);
   $('#prev', a).onclick = () => (st.step === 0 ? go('#/home') : show(st.step - 1));
   $('#next', a).onclick = async () => {
@@ -208,6 +216,9 @@ async function renderOnboarding(isEdit) {
         avatarUrl = sb.storage.from('avatars').getPublicUrl(`${uid}/avatar`).data.publicUrl + `?v=${Date.now()}`;
       }
       const degreePath = st.degree ? await up('teacher_documents', `${uid}/degree.${ext(st.degree)}`, st.degree) : null;
+      const CV_TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+      // Some phones report no type for Word files, so set it from the extension.
+      const cvPath = st.cv ? await up('teacher_documents', `${uid}/cv.${ext(st.cv)}`, new File([st.cv], st.cv.name, { type: CV_TYPES[ext(st.cv)] })) : null;
       for (const [i, file] of st.extra.entries()) others.push(await up('teacher_documents', `${uid}/other-${Date.now()}-${i}.${ext(file)}`, file));
       st.extra = [];
       const loc = readLocation(a, 'loc');
@@ -231,7 +242,7 @@ async function renderOnboarding(isEdit) {
       });
       if (tr.error) throw tr.error;
       const vv = await sb.from('teacher_verification').upsert({
-        id: uid, cnic_number: f.cnicno.value.trim() || null, other_doc_urls: others,
+        id: uid, cnic_number: f.cnicno.value.trim() || null, other_doc_urls: others, ...(cvPath ? { cv_doc_url: cvPath } : {}),
       });
       if (vv.error) throw vv.error.code === '23505' ? new Error('This CNIC number is already registered with another Tutobridge account. Email ' + SUPPORT_EMAIL + ' if this is a mistake.') : vv.error;
       setSetupSkipped(false);
@@ -254,7 +265,8 @@ function renderSetupChoice() {
       <b>You'll need</b>
       <div class="tc-line"><i>📚</i><span>Your subjects, degrees and the areas you teach in</span></div>
       <div class="tc-line"><i>🪪</i><span>Your CNIC number (optional)</span></div>
-      <div class="tc-line"><i>🎓</i><span>Your highest degree certificate, and any experience letters or teaching certificates</span></div>
+      <div class="tc-line"><i>🧾</i><span>Your CV (optional, PDF or Word)</span></div>
+      <div class="tc-line"><i>🎓</i><span>Optional: your highest degree certificate, experience letters or teaching certificates. Documents earn you stars</span></div>
       <div class="small muted" style="margin-top:8px">Your CNIC and documents are only seen by our verification team.</div>
     </div>
     <button class="btn" style="width:100%" id="now">Set up profile now</button>
@@ -289,7 +301,7 @@ async function renderTeacherDashboard() {
   const activeModes = [t.available_at_school, t.available_at_student_home, t.available_at_teacher_home, (t.teaching_modes || []).includes('online')].filter(Boolean).length;
   const a = view(`
     <div class="card ${t.is_star_teacher ? 'star' : ''} st"><div class="row">${avatar(p.full_name, p.avatar_url, 72)}<div class="grow"><h2>${esc(p.full_name)}</h2>
-      <div class="pills">${t.is_star_teacher ? '<span class="pill ink">★ Star Teacher</span>' : ''}${status}</div>
+      <div class="pills">${t.is_star_teacher ? '<span class="pill ink">★ Star Teacher</span>' : ''}${status}${docStars(t)}</div>
       ${t.verification_status === 'pending' ? '<div class="small muted" style="margin-top:6px">Parents see your profile once our team verifies it.</div>' : ''}
       ${t.verification_status === 'rejected' ? `<div class="small muted" style="margin-top:6px">Update your documents in Edit profile, or email ${SUPPORT_EMAIL}.</div>` : ''}</div>
       <a class="btn out sm" href="#/edit">✏️ Edit profile &amp; rates</a></div></div>

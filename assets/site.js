@@ -16,7 +16,7 @@
     ['/jobs/', 'Jobs', 'jobs', [
       ['/app/#/signup/teacher', '👩‍🏫 Register as a teacher', 'Join free with early access'],
       ['/jobs/', '💼 Work for Tutobridge', 'Open roles in our team'],
-      ['/academies/#list', '🏫 Register my Learning Center', 'Get your academy on the map'],
+      ['/academies/#list', '🏫 Register my Academy or Center', 'Get your academy on the map'],
       ['/tools/cv-maker/', '📄 Free CV Maker', 'Professional CV as a PDF, no sign-up']
     ]],
     ['/tools/lesson-planner/', 'Tools', 'toolsnav', [
@@ -74,7 +74,7 @@ window.TB = {
   },
   /* Verified teachers, public-safe fields only (first name + initial, subjects, rating). */
   teachers: function () {
-    return fetch(this.URL + '/rest/v1/rpc/public_teacher_cards_v2', {
+    return fetch(this.URL + '/rest/v1/rpc/public_teacher_cards_v3', {
       method: 'POST',
       headers: { apikey: this.KEY, 'Content-Type': 'application/json' },
       body: '{}'
@@ -86,6 +86,11 @@ window.TB = {
     if (!n) return '<span class="pill">New teacher</span>';
     var full = Math.round(r);
     return '<span class="pill lime" title="' + r.toFixed(1) + ' out of 5">' + '★★★★★'.slice(0, full) + '<span style="opacity:.25">' + '★★★★★'.slice(full) + '</span> ' + r.toFixed(1) + ' · ' + n + ' review' + (n === 1 ? '' : 's') + '</span>';
+  },
+  /* One star each for a CV, degree certificate and other documents. */
+  docs: function (n) {
+    n = Math.min(3, +n || 0);
+    return n ? '<span class="pill" title="Stars for documents added. They do not mean the documents were checked.">📎 Documents ' + '⭐'.repeat(n) + '</span>' : '';
   },
   ini: function (name) { return String(name || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase(); }
 };

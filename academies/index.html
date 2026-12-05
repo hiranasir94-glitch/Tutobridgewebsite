@@ -62,12 +62,13 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
 .jf .sec{font-weight:800;font-size:calc(13px * var(--fs,1));text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-top:1.5px solid var(--line);padding-top:12px}
 .jf .err{color:#B42318;font-weight:700;font-size:calc(13px * var(--fs,1))}.jf .inp.bad{border-color:#B42318}
 .jf .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:calc(14px * var(--fs,1))}.jf .chk input{width:20px;height:20px;margin-top:1px;flex:none}
+.jf #jmap{height:220px;flex:none;border:2px solid var(--ink);border-radius:14px;z-index:0}
 .jf .hp{position:absolute;left:-9999px}
 .ac .lock{border:1.5px dashed #bbb;border-radius:12px;padding:9px 12px;font-size:calc(13px * var(--fs,1));color:var(--muted);display:flex;gap:8px;align-items:center}
 .ac .lock span{filter:blur(3.5px);user-select:none}
 .starbox{border:2px solid var(--ink);background:#F6F5F0;border-radius:14px;padding:10px 12px;display:grid;gap:8px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find a tuition academy near me in Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "Type your area, choose a distance and filter by course to see academies and centers near you."}}, {"@type": "Question", "name": "Which courses do Lahore academies offer?", "acceptedAnswer": {"@type": "Answer", "text": "Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses."}}, {"@type": "Question", "name": "How can I list my academy?", "acceptedAnswer": {"@type": "Answer", "text": "Use the List my academy form on this page."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tutobridge.com/"}, {"@type": "ListItem", "position": 2, "name": "Academies in Lahore", "item": "https://tutobridge.com/academies/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find a tuition academy near me in Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "Type your area, choose a distance and filter by course to see academies and centers near you."}}, {"@type": "Question", "name": "Which courses do Lahore academies offer?", "acceptedAnswer": {"@type": "Answer", "text": "Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses."}}, {"@type": "Question", "name": "How can I register my academy?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Register my Academy or Education Center form on this page."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tutobridge.com/"}, {"@type": "ListItem", "position": 2, "name": "Academies in Lahore", "item": "https://tutobridge.com/academies/"}]}</script>
 <style>.seo p{max-width:760px;line-height:1.65;margin:0 0 12px}.seo h2{margin-bottom:12px}.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.seo .rel a{border:2px solid var(--ink);border-radius:999px;padding:7px 13px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:calc(14px * var(--fs,1))}.seo details{background:#fff;border:2px solid var(--ink);border-radius:18px;margin-bottom:10px;padding:0 16px}.seo summary{cursor:pointer;font-weight:800;padding:14px 0}.seo summary h3{display:inline;font-size:inherit;margin:0}.seo details p{margin:0 0 14px}</style>
 </head>
 <body data-page="academies">
@@ -100,34 +101,34 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
 
   <div class="listcta">
     <div><h3>Run a tuition center or academy in Lahore?</h3><div>Get listed on Tutobridge for free. Fill in a short form and our team will check it and add you to the map. You can also apply for the ⭐ <a href="/notice-board/best-centers/">Best Learning Center</a> star.</div></div>
-    <button class="btn" id="openjoin">List my academy</button>
+    <button class="btn" id="openjoin">Register my Academy or Center</button>
   </div>
   <p class="muted small" style="margin-top:18px">Details come from each academy's website and public education directories, and can change. Please call the academy to confirm courses, timings and fees before you visit. Academies marked "From OpenStreetMap" come from the free community map and have not been checked by our team. Distances are straight-line. Spotted a mistake? Email support@tutobridge.com.</p>
 </div></section>
 
 <dialog class="jf" id="join" aria-labelledby="jtitle">
-  <div class="jh"><h2 id="jtitle">List my academy</h2><button class="x" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="jh"><h2 id="jtitle">Register my Academy or Education Center</h2><button class="x" type="button" data-close aria-label="Close">✕</button></div>
   <form id="jform" novalidate>
     <div class="help" style="font-size:14px">Free listing. Our team checks every academy before it appears on the map. Owner details stay private.</div>
     <div class="sec">About the academy</div>
     <label class="f">Academy name<input class="inp" name="academy_name" maxlength="120" required placeholder="e.g. Bright Future Academy"></label>
-    <fieldset><legend>Classes you teach</legend><div class="chips" id="jclasses"></div><div class="help">Pick all that apply.</div></fieldset>
+    <fieldset><legend>Grades you teach in your academy</legend><div class="chips" id="jclasses"></div><div class="help">Pick all that apply.</div></fieldset>
     <label class="f">Subjects <span class="help">Optional</span><input class="inp" name="subjects" maxlength="500" placeholder="e.g. Maths, Physics, Chemistry, English"></label>
-    <label class="f">How many teachers?<select class="inp" name="teachers_count" required>
-      <option value="">Choose…</option><option value="1">Just one teacher (myself)</option><option value="2-5">2 to 5 teachers</option>
-      <option value="6-10">6 to 10 teachers</option><option value="11-20">11 to 20 teachers</option><option value="20+">More than 20 teachers</option></select></label>
+    <label class="f">Number of teachers in the academy<input class="inp" name="teachers_count" inputmode="numeric" maxlength="3" required placeholder="e.g. 8" autocomplete="off"></label>
     <label class="f">Website or Facebook page <span class="help">Optional</span><input class="inp" name="website" type="url" maxlength="300" placeholder="https://"></label>
     <div class="sec">Location</div>
-    <label class="f">Area<input class="inp" name="area" list="areas" maxlength="120" required placeholder="e.g. Johar Town" autocomplete="off"></label>
     <label class="f">Full address<textarea class="inp" name="address" maxlength="300" rows="2" required placeholder="Building, street, block, area"></textarea></label>
-    <div><button class="btn sm" type="button" id="jloc" style="background:#fff">📍 I'm at the academy: use my location</button> <span class="help" id="jlocmsg">Optional. Puts your exact pin on the map.</span></div>
+    <label class="f">Current location<input class="inp" name="area" list="areas" maxlength="120" required placeholder="e.g. Abdalian Society, Johar Town" autocomplete="off"></label>
+    <div><button class="btn sm" type="button" id="jloc" style="background:#fff">📍 Use Current Location</button> <span class="help" id="jlocmsg">Optional. Use this when you are at the academy.</span></div>
+    <div id="jmap" aria-label="Map: tap or drag the pin to set the academy location"></div>
+    <div class="help" id="jlochint">👆 Tap the map, type your area above, or use your current location to drop a pin.</div>
     <div class="sec">Academy owner</div>
     <label class="f">Owner's full name<input class="inp" name="owner_name" maxlength="80" required autocomplete="name"></label>
     <div class="grid2">
-      <label class="f">Owner's CNIC number<input class="inp" name="owner_cnic" inputmode="numeric" maxlength="15" required placeholder="35202-1234567-1" autocomplete="off"></label>
+      <label class="f">Owner's CNIC number <span class="help">Optional</span><input class="inp" name="owner_cnic" inputmode="numeric" maxlength="15" placeholder="35202-1234567-1" autocomplete="off"></label>
       <label class="f">Owner's contact number<input class="inp" name="owner_phone" type="tel" maxlength="16" required placeholder="03XX XXXXXXX" autocomplete="tel"></label>
     </div>
-    <div class="help">Your CNIC is used only to verify the academy and is never shown publicly.</div>
+    <div class="help">Your CNIC number is kept private and never shown publicly. It is used only to help keep students safe and to protect teachers' data.</div>
     <label class="chk"><input type="checkbox" name="show_phone"> Show this contact number to parents on the map</label>
     <div class="starbox">
       <label class="chk"><input type="checkbox" name="star_requested" id="jstar"> <span><b>⭐ Apply for Best Learning Center</b><br><span class="help">Our team checks your center and, if approved, shows it on the Notice Board and with a star on the map. Free during early access.</span></span></label>
@@ -136,10 +137,10 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     <label class="chk"><input type="checkbox" name="consent" required> I own or manage this academy and the details are correct. Tutobridge may contact me to verify them.</label>
     <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="jerr" hidden></div>
-    <button class="btn" type="submit" id="jsend" style="align-self:stretch">Submit academy</button>
+    <button class="btn" type="submit" id="jsend" style="align-self:stretch">Submit registration</button>
   </form>
 </dialog>
-<section class="pblk seo"><div class="wrap"><h2>Tuition academies and centers across Lahore</h2><p>Compare tuition academies and learning centers in Lahore for Matric, FSc, O Level, A Level, MDCAT, ECAT and other courses. Type your area to see centers near you on the map, then filter by course and distance.</p><p>Run an academy? Use the List my academy form so Lahore families can find you.</p><h3 style="margin:18px 0 8px">Popular tutor searches</h3><div class="rel"><a href="/home-tutor-lahore/">Home tutors in Lahore</a><a href="/montessori-primary-tutor-lahore/">Montessori &amp; kids tutors</a><a href="/matric-fsc-tutor-lahore/">Matric &amp; FSc tutors</a><a href="/o-level-tutor-lahore/">O Level tutors</a><a href="/a-level-tutor-lahore/">A Level tutors</a><a href="/academies/">Academies &amp; centers</a></div><h2>Questions parents ask</h2><details><summary><h3>How do I find a tuition academy near me in Lahore?</h3></summary><p>Type your area, choose a distance and filter by course to see academies and centers near you.</p></details><details><summary><h3>Which courses do Lahore academies offer?</h3></summary><p>Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses.</p></details><details><summary><h3>How can I list my academy?</h3></summary><p>Use the List my academy form on this page.</p></details></div></section>
+<section class="pblk seo"><div class="wrap"><h2>Tuition academies and centers across Lahore</h2><p>Compare tuition academies and learning centers in Lahore for Matric, FSc, O Level, A Level, MDCAT, ECAT and other courses. Type your area to see centers near you on the map, then filter by course and distance.</p><p>Run an academy? Use the Register my Academy or Education Center form so Lahore families can find you.</p><h3 style="margin:18px 0 8px">Popular tutor searches</h3><div class="rel"><a href="/home-tutor-lahore/">Home tutors in Lahore</a><a href="/montessori-primary-tutor-lahore/">Montessori &amp; kids tutors</a><a href="/matric-fsc-tutor-lahore/">Matric &amp; FSc tutors</a><a href="/o-level-tutor-lahore/">O Level tutors</a><a href="/a-level-tutor-lahore/">A Level tutors</a><a href="/academies/">Academies &amp; centers</a></div><h2>Questions parents ask</h2><details><summary><h3>How do I find a tuition academy near me in Lahore?</h3></summary><p>Type your area, choose a distance and filter by course to see academies and centers near you.</p></details><details><summary><h3>Which courses do Lahore academies offer?</h3></summary><p>Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses.</p></details><details><summary><h3>How can I register my academy?</h3></summary><p>Use the Register my Academy or Education Center form on this page.</p></details></div></section>
 <div id="site-footer"></div>
 <script src="/assets/site.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -279,14 +280,14 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     }).then(function () { busy--; draw(); });
   }
 
-  var GROUP = function (cls) { var t = []; cls.forEach(function (c) { if (/Primary|Middle|Matric|Intermediate|O Level|A Level|IGCSE/.test(c) && t.indexOf('school') < 0) t.push('school'); if (/MDCAT/.test(c)) t.push('entry'); if (/SAT/.test(c)) t.push('intl'); }); return t; };
-  var TEACH = { '1': 'One teacher', '2-5': '2–5 teachers', '6-10': '6–10 teachers', '11-20': '11–20 teachers', '20+': '20+ teachers' };
+  var GROUP = function (cls) { var t = []; cls.forEach(function (c) { if (/Montessori|Aitchison|Primary|Middle|Matric|Intermediate|O Level|A Level|IGCSE/.test(c) && t.indexOf('school') < 0) t.push('school'); if (/MDCAT/.test(c)) t.push('entry'); if (/SAT/.test(c)) t.push('intl'); }); return t; };
+  var TEACH = { '1': '1 teacher', '2-5': '2–5 teachers', '6-10': '6–10 teachers', '11-20': '11–20 teachers', '20+': '20+ teachers' };
   var approved = fetch(TB.URL + '/rest/v1/rpc/public_academies_v2', { method: 'POST', headers: TB.authHeaders(), body: '{}' })
     .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   Promise.all([fetch('/data/academies.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }), approved]).then(function (res) {
     curated = (res[0].academies || []).concat((res[1] || []).map(function (a) {
       return { name: a.academy_name, area: a.area, address: a.address, phone: a.phone || '', website: a.website || '', offers: a.classes.concat(a.subjects ? [a.subjects] : []),
-        types: GROUP(a.classes), lat: a.lat, lng: a.lng, exact: a.lat != null, teachers: TEACH[a.teachers_count], verified: true, star: a.is_star, why: a.star_reason };
+        types: GROUP(a.classes), lat: a.lat, lng: a.lng, exact: a.lat != null, teachers: TEACH[a.teachers_count] || a.teachers_count + ' teachers', verified: true, star: a.is_star, why: a.star_reason };
     }));
     draw();
   })
@@ -312,8 +313,8 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   $('#where').addEventListener('change', geocodeArea);
   $('#where').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); geocodeArea(); } });
   $('#where').addEventListener('input', function () { clearTimeout(t); if (AREA_NAMES.indexOf($('#where').value) >= 0) t = setTimeout(geocodeArea, 50); });
-  /* ---------- List my academy form ---------- */
-  var CLASSES = ['Primary (Playgroup–Grade 5)', 'Middle (Grade 6–8)', 'Matric (9–10)', 'Intermediate (FSc, FA, ICS, ICom)', 'O Level', 'A Level', 'IGCSE', 'MDCAT / ECAT entry tests', 'SAT / IELTS', 'Quran', 'Computer & IT', 'Other'];
+  /* ---------- Academy registration form ---------- */
+  var CLASSES = ['Montessori / Early Years', 'Primary (Grades 1–5)', 'Sports Academy', 'Aitchison / Preparatory', 'O Level', 'A Level', 'Middle (Grade 6–8)', 'Matric (9–10)', 'Intermediate (FSc, FA, ICS, ICom)', 'IGCSE', 'MDCAT / ECAT entry tests', 'SAT / IELTS', 'Quran', 'Computer & IT', 'Other'];
   var dlg = $('#join'), jf = $('#jform'), jpos = null, picked = [];
   $('#jclasses').innerHTML = CLASSES.map(function (c) { return '<button type="button" class="chip" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
   $('#jclasses').addEventListener('click', function (e) {
@@ -321,7 +322,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     var i = picked.indexOf(b.dataset.c); if (i < 0) picked.push(b.dataset.c); else picked.splice(i, 1);
     b.classList.toggle('on', i < 0);
   });
-  function openJoin() { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+  function openJoin() { if (dlg.open) return; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(initMap, 60); }
   $('#openjoin').addEventListener('click', openJoin);
   $('#list').addEventListener('click', function (e) {
     var l = e.target.closest('[data-join]'); if (!l) return;
@@ -339,11 +340,52 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   jf.owner_cnic.addEventListener('input', function () {
     var d = this.value.replace(/\D/g, '').slice(0, 13); this.value = [d.slice(0, 5), d.slice(5, 12), d.slice(12)].filter(Boolean).join('-');
   });
+  var jmap = null, jpin = null;
+  function initMap() {
+    if (!window.L) return;
+    if (!jmap) {
+      jmap = L.map('jmap', { scrollWheelZoom: false }).setView(LAHORE, 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' }).addTo(jmap);
+      jmap.on('click', function (e) { setPin(e.latlng.lat, e.latlng.lng, true); });
+      if (jpos) setPin(jpos[0], jpos[1], false);
+    }
+    jmap.invalidateSize();
+  }
+  function inLahore(lat, lng) { return lat >= 30.9 && lat <= 32.1 && lng >= 73.7 && lng <= 74.9; }
+  function setPin(lat, lng, relabel) {
+    if (!inLahore(lat, lng)) { $('#jlocmsg').textContent = 'That spot is outside Lahore, so no pin was saved.'; return; }
+    jpos = [lat, lng];
+    if (jmap) {
+      if (!jpin) {
+        jpin = L.marker(jpos, { draggable: true, autoPan: true, icon: pin('me', '📍') }).addTo(jmap);
+        jpin.on('dragend', function () { var p = jpin.getLatLng(); setPin(p.lat, p.lng, true); });
+      } else jpin.setLatLng(jpos);
+      jmap.setView(jpos, Math.max(jmap.getZoom(), 16));
+    }
+    $('#jlocmsg').textContent = '✓ Location saved';
+    $('#jlochint').textContent = '📌 Pin set. Drag it or tap the map to fine-tune your exact spot.';
+    var el = jf.area;
+    if (relabel && (!el.value.trim() || el.dataset.auto === '1')) {
+      fetch('https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&addressdetails=1&accept-language=en&lat=' + lat + '&lon=' + lng)
+        .then(function (r) { return r.json(); }).then(function (d) {
+          var a = d.address || {};
+          var parts = [a.residential || a.neighbourhood || a.quarter, a.suburb || a.city_district].filter(function (x, i, all) { return x && all.indexOf(x) === i; });
+          if (!parts.length && a.road) parts.push(a.road);
+          if (parts.length) { el.value = parts.concat('Lahore').join(', ').slice(0, 120); el.dataset.auto = '1'; }
+        }).catch(function () { /* user can type the area */ });
+    }
+  }
+  jf.area.addEventListener('input', function () { this.dataset.auto = ''; });
+  jf.area.addEventListener('change', function () {
+    var q = this.value.trim(); if (q.length < 3) return;
+    fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pk&viewbox=74.0,31.75,74.65,31.25&q=' + encodeURIComponent(/lahore/i.test(q) ? q : q + ', Lahore'))
+      .then(function (r) { return r.json(); }).then(function (d) { if (d && d.length) setPin(+d[0].lat, +d[0].lon, false); }).catch(function () {});
+  });
   $('#jloc').addEventListener('click', function () {
-    if (!navigator.geolocation) return;
+    if (!navigator.geolocation) { $('#jlocmsg').textContent = 'Location is not available on this device. Type your area instead.'; return; }
     $('#jlocmsg').textContent = 'Getting your location…';
-    navigator.geolocation.getCurrentPosition(function (p) { jpos = [p.coords.latitude, p.coords.longitude]; $('#jlocmsg').textContent = '✓ Exact location saved'; },
-      function () { $('#jlocmsg').textContent = 'Could not get your location. That is fine, we will use your address.'; }, { timeout: 10000 });
+    navigator.geolocation.getCurrentPosition(function (p) { setPin(p.coords.latitude, p.coords.longitude, true); },
+      function () { $('#jlocmsg').textContent = 'Could not get your location. Type your area or tap the map.'; }, { enableHighAccuracy: true, timeout: 10000 });
   });
   function bad(el, on) { el.classList.toggle('bad', !!on); return !!on; }
   jf.addEventListener('submit', function (e) {
@@ -354,12 +396,12 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     var errs = [
       bad(jf.academy_name, v('academy_name').length < 2) && 'Enter the academy name.',
       !picked.length && 'Choose at least one class you teach.',
-      bad(jf.teachers_count, !v('teachers_count')) && 'Choose how many teachers you have.',
+      bad(jf.teachers_count, !/^[1-9]\d{0,2}$/.test(v('teachers_count'))) && 'Enter the number of teachers, like 8.',
       bad(jf.website, v('website') && !/^https?:\/\/\S+\.\S+/i.test(v('website'))) && 'Enter the website starting with https://, or leave it empty.',
       bad(jf.area, v('area').length < 2) && 'Enter your area.',
       bad(jf.address, v('address').length < 5) && 'Enter the full address.',
       bad(jf.owner_name, v('owner_name').length < 2) && "Enter the owner's name.",
-      bad(jf.owner_cnic, !/^\d{5}-\d{7}-\d$/.test(v('owner_cnic'))) && 'Enter the 13-digit CNIC number, like 35202-1234567-1.',
+      bad(jf.owner_cnic, v('owner_cnic') && !/^\d{5}-\d{7}-\d$/.test(v('owner_cnic'))) && 'Enter the 13-digit CNIC number, like 35202-1234567-1, or leave it empty.',
       bad(jf.owner_phone, !/^(\+92|0)\d{9,10}$/.test(phone)) && 'Enter a Pakistani phone number, like 0300 1234567.',
       !jf.consent.checked && 'Please confirm that you own or manage this academy.'
     ].filter(Boolean);
@@ -374,7 +416,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
         method: 'POST', headers: { apikey: TB.KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ academy_name: v('academy_name'), classes: picked, subjects: v('subjects') || null, teachers_count: v('teachers_count'),
           area: v('area'), address: v('address'), lat: pos ? pos[0] : null, lng: pos ? pos[1] : null, website: v('website') || null,
-          owner_name: v('owner_name'), owner_cnic: v('owner_cnic'), owner_phone: v('owner_phone'), show_phone: jf.show_phone.checked, consent: true, star_requested: jf.star_requested.checked, star_reason: jf.star_requested.checked && v('star_reason') ? v('star_reason') : null })
+          owner_name: v('owner_name'), owner_cnic: v('owner_cnic') || null, owner_phone: v('owner_phone'), show_phone: jf.show_phone.checked, consent: true, star_requested: jf.star_requested.checked, star_reason: jf.star_requested.checked && v('star_reason') ? v('star_reason') : null })
       });
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -382,7 +424,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
         '<p class="muted">Our team will check the details, may call the owner to verify, and then add your academy to the map. Questions? Email support@tutobridge.com.</p>' +
         '<button class="btn" type="button" data-close>Done</button></div>';
     }).catch(function () {
-      btn.disabled = false; btn.textContent = 'Submit academy';
+      btn.disabled = false; btn.textContent = 'Submit registration';
       box.hidden = false; box.textContent = '⚠ Could not submit right now. Please check your internet and try again, or email support@tutobridge.com.';
     });
   });

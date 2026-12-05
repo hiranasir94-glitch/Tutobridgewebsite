@@ -20,7 +20,7 @@ Teach with us, join our team, or bring your learning center on board. We're help
 
 - [Register as a teacher](https://tutobridge.com/app/#/signup/teacher): create your free teacher profile with early access and get tuition requests near you.
 - Work for Tutobridge: join our team in Lahore. Open roles are listed on the [Jobs page](https://tutobridge.com/jobs/).
-- [Register my Learning Center](https://tutobridge.com/academies/#list): list your academy or tuition center on our map for free.
+- [Register my Academy or Education Center](https://tutobridge.com/academies/#list): list your academy or tuition center on our map for free.
 
 ## Open roles at Tutobridge
 

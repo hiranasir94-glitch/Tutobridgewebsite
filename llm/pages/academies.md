@@ -34,7 +34,7 @@ Details come from each academy's website and public education directories, and c
 
 Compare tuition academies and learning centers in Lahore for Matric, FSc, O Level, A Level, MDCAT, ECAT and other courses. Type your area to see centers near you on the map, then filter by course and distance.
 
-Run an academy? Use the [List my academy](https://tutobridge.com/academies/#list) form so Lahore families can find you.
+Run an academy? Use the [Register my Academy or Education Center](https://tutobridge.com/academies/#list) form so Lahore families can find you.
 
 ### Popular tutor searches
 
@@ -52,4 +52,4 @@ Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT an
 
 ### How can I list my academy?
 
-Use the free [List my academy](https://tutobridge.com/academies/#list) form. Our team checks every submission before it appears on the map.
+Use the free [Register my Academy or Education Center](https://tutobridge.com/academies/#list) form. Our team checks every submission before it appears on the map.

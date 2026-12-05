@@ -22,7 +22,7 @@ Verified teachers picked as Star Teachers by the Tutobridge team, based on paren
 
 Every teacher here has passed our document check and been picked as a Star Teacher by the Tutobridge team.
 
-1. **Teacher applies:** Registers and uploads CNIC and degree.
+1. **Teacher applies:** Registers and completes a profile; documents are optional.
 2. **We verify:** Our team checks the documents and approves the profile.
 3. **Star Teacher:** Top teachers, based on parent ratings and our review, get the badge.
 

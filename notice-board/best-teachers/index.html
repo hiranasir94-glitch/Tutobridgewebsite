@@ -58,7 +58,7 @@
   <h2>How a teacher becomes a Star Teacher</h2>
   <p class="sub">Every teacher here has passed our document check and been picked as a Star Teacher by the Tutobridge team.</p>
   <div class="how">
-    <div><b>1. Teacher applies</b>Registers and uploads CNIC and degree.</div>
+    <div><b>1. Teacher applies</b>Registers and completes a profile; documents are optional.</div>
     <div><b>2. We verify</b>Our team checks the documents and approves the profile.</div>
     <div><b>3. Star Teacher</b>Top teachers, based on parent ratings and our review, get the ★ badge.</div>
   </div>
@@ -79,7 +79,7 @@
     document.getElementById('teachers').innerHTML = stars.length ? '<div class="grid">' + stars.map(function (t) {
       return '<div class="card"><div class="tc-top"><div class="av">' + TB.ini(t.display_name) + '</div><div><h3>' + TB.esc(t.display_name) + '</h3><span class="pill ink">★ Star Teacher</span></div></div>' +
         '<div class="pills">' + (t.subjects || []).map(function (s) { return '<span class="pill">' + TB.esc(s) + '</span>'; }).join('') + '</div>' +
-        '<div>' + TB.stars(t.rating_avg, t.reviews_count) + '</div>' + (TB.session() ? '<a class="btn sm" href="/app/#/home" style="align-self:flex-start">See profile &amp; chat in the app →</a>' : '<div style="display:flex;gap:8px;align-items:center"><a class="btn sm" href="/app/#/signup/parent">Sign up free to see profile</a><a class="small" href="/app/#/login"><b>Log in</b></a></div>') + '</div>';
+        '<div class="pills">' + TB.stars(t.rating_avg, t.reviews_count) + TB.docs(t.doc_stars) + '</div>' + (TB.session() ? '<a class="btn sm" href="/app/#/home" style="align-self:flex-start">See profile &amp; chat in the app →</a>' : '<div style="display:flex;gap:8px;align-items:center"><a class="btn sm" href="/app/#/signup/parent">Sign up free to see profile</a><a class="small" href="/app/#/login"><b>Log in</b></a></div>') + '</div>';
     }).join('') + '</div>' : '<div class="empty"><b>⭐</b><b style="font-size:17px;color:var(--ink)">Our first Star Teachers will be announced here soon.</b>Teachers are added after our team verifies their documents and approves them.<div style="margin-top:14px"><a class="btn" href="/app/#/signup/teacher">Register as a teacher</a></div></div>';
   }).catch(function () { document.getElementById('teachers').innerHTML = '<div class="empty"><b>⚠️</b>Could not load teachers. Please refresh.</div>'; });
 })();
