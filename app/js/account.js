@@ -646,13 +646,26 @@ async function adminTeachers(a) {
   let tab = 'pending';
   a.innerHTML = `<p class="muted">Verify teachers so parents can find them, and mark Star Teachers.</p>
     <div class="seg" id="tabs" style="margin:8px 0 14px"></div><div id="list"><div class="spin"></div></div>`;
-  let rows = [];
+  let rows = [], incomplete = [];
   const draw = () => {
     const n = (s) => rows.filter((r) => r.verification_status === s).length;
-    $('#tabs', a).innerHTML = ['pending', 'verified', 'rejected'].map((s) => `<button data-tab="${s}" class="${tab === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)} ${n(s)}</button>`).join('');
+    $('#tabs', a).innerHTML = ['pending', 'verified', 'rejected'].map((s) => `<button data-tab="${s}" class="${tab === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)} ${n(s)}</button>`).join('') + `<button data-tab="incomplete" class="${tab === 'incomplete' ? 'on' : ''}">Not finished ${incomplete.length}</button>`;
+    if (tab === 'incomplete') {
+      $('#list', a).innerHTML = incomplete.length ? `<p class="small muted">These teachers created an account but have not saved their teacher profile yet, so students cannot see them.</p><div class="tgrid">${incomplete.map((u) => `<div class="card"><div class="row"><div class="grow"><b>${esc(u.full_name)}</b><div class="small muted">Signed up ${fmtDate(u.created_at)} · last login ${fmtDate(u.last_sign_in_at)}</div></div></div>
+        <div class="tc-line"><i>✉️</i><span>${esc(u.email)}</span></div>
+        <div class="tc-line"><i>📞</i><span>${u.phone_number ? `<a href="https://wa.me/${toIntl(u.phone_number)}" target="_blank" rel="noopener">${esc(u.phone_number)}</a>` : '—'}</span></div>
+        <div class="tc-line"><i>🏠</i><span>${esc(u.address || '—')}</span></div></div>`).join('')}</div>` : '<div class="empty"><b>🎉</b><span class="muted">Everyone has finished their profile.</span></div>';
+      return;
+    }
     const shown = rows.filter((r) => r.verification_status === tab);
     $('#list', a).innerHTML = shown.length ? `<div class="tgrid">${shown.map((t) => `<div class="card ${t.is_star_teacher ? 'star' : ''}">
-      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow"><b>${esc(t.profiles?.full_name)}</b><div class="small muted">${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}</div></div></div>
+      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow"><b>${esc(t.profiles?.full_name)}</b><div class="small muted">${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}${t.u?.created_at ? ' · signed up ' + fmtDate(t.u.created_at) : ''}</div></div></div>
+      <div class="tc-line"><i>✉️</i><span>${esc(t.u?.email || '—')}</span></div>
+      <div class="tc-line"><i>📞</i><span>${t.u?.phone_number ? `<a href="https://wa.me/${toIntl(t.u.phone_number)}" target="_blank" rel="noopener">${esc(t.u.phone_number)}</a>` : '—'}</span></div>
+      <div class="tc-line"><i>🏠</i><span>${esc(t.u?.address || '—')}</span></div>
+      <div class="tc-line"><i>💻</i><span>${esc((t.teaching_modes || []).join(', ') || '—')}${t.is_immediately_available ? ' · available now' : ''}</span></div>
+      <div class="tc-line"><i>💰</i><span>${t.rate_amount ? esc(t.rate_type) + ': Rs ' + esc(t.rate_amount) : 'Rate not set'}${t.current_salary ? ' · current salary Rs ' + esc(t.current_salary) : ''}${t.estimated_monthly_salary ? ' · expects Rs ' + esc(t.estimated_monthly_salary) + '/month (school)' : ''}</span></div>
+      <div class="tc-line"><i>🎯</i><span>${esc((t.expertise_categories || []).join(', ') || '—')}</span></div>
       <div class="tc-line"><i>🏅</i><span>${esc((t.qualifications || []).join('; '))}</span></div>
       <div class="tc-line"><i>📚</i><span>${esc((t.subjects || []).join(', '))} · ${esc((t.curricula || []).join(', '))}</span></div>
       <div class="tc-line"><i>📍</i><span>${esc((t.neighborhoods || []).join(', '))}</span></div>
@@ -673,7 +686,11 @@ async function adminTeachers(a) {
     if (error) { $('#list', a).innerHTML = `<p>${esc(errText(error))}</p>`; return; }
     const ver = await sb.from('teacher_verification').select('*');
     const byId = Object.fromEntries((ver.data || []).map((x) => [x.id, x]));
-    rows = (data || []).map((r) => ({ ...r, v: byId[r.id] || {} }));
+    const au = await sb.rpc('admin_users');
+    const users = au.data || [], uById = Object.fromEntries(users.map((x) => [x.id, x]));
+    rows = (data || []).map((r) => ({ ...r, v: byId[r.id] || {}, u: uById[r.id] }));
+    const have = new Set(rows.map((r) => r.id));
+    incomplete = users.filter((x) => x.role === 'teacher' && !have.has(x.id));
     draw();
   };
   await load();
