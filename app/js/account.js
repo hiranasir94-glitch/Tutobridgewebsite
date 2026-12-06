@@ -583,7 +583,7 @@ ROUTES.admin = () => {
     <form id="f" novalidate style="margin-top:16px">
       <label class="f"><span>Email</span><input class="inp" name="email" type="email" autocomplete="username"></label>
       <label class="f"><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password"></label>
-      <button class="btn full" id="go">Log in to admin panel</button></form></div>`);
+      <button class="btn full" id="go" data-pwgate>Log in to admin panel</button></form></div>`);
   $('#f', a).onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target, email = f.email.value.trim();

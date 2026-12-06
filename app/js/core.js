@@ -415,7 +415,7 @@ ROUTES.login = () => {
     <form id="f" class="st" style="--i:2;margin-top:18px" novalidate>
       <label class="f"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email"></label>
       <label class="f"><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password"></label>
-      <button class="btn full" id="go">Log in</button>
+      <button class="btn full" id="go" data-pwgate>Log in</button>
       <p class="center"><a href="#/forgot" style="font-weight:800">Forgot password?</a></p>
       <p class="center muted">New here? <a href="#/signup/parent" style="font-weight:800">Sign up as a parent</a> · <a href="#/signup/teacher" style="font-weight:800">Register as a teacher</a></p>
     </form></div>`);
