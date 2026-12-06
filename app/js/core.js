@@ -117,6 +117,14 @@ function toIntl(raw) {
   if (d.startsWith('0')) return '92' + d.slice(1);
   return '92' + d;
 }
+const isUsername = (v) => /^[a-z0-9._]{3,20}$/.test(String(v || '').trim().toLowerCase());
+// Accepts an email or a username and returns the email to sign in with (null if no such username).
+async function loginEmail(idText) {
+  const v = String(idText || '').trim();
+  if (v.includes('@')) return v;
+  const { data, error } = await sb.rpc('login_email_for', { u: v });
+  return error ? null : data || null;
+}
 function isEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v || '').trim()); }
 function num(v) { const n = parseFloat(String(v ?? '').replace(/,/g, '').trim()); return Number.isFinite(n) ? n : null; }
 function setBusy(btn, busy, label) {
@@ -413,7 +421,7 @@ ROUTES.login = () => {
   const a = view(`<div class="narrow" style="padding-top:20px">
     <h1 class="st">Welcome back</h1><p class="muted st" style="--i:1">Log in to continue to Tutobridge.</p>
     <form id="f" class="st" style="--i:2;margin-top:18px" novalidate>
-      <label class="f"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email"></label>
+      <label class="f"><span>Email or username</span><input class="inp" name="email" data-gate autocapitalize="none" autocomplete="username" spellcheck="false"></label>
       <label class="f"><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password"></label>
       <button class="btn full" id="go" data-pwgate>Log in</button>
       <p class="center"><a href="#/forgot" style="font-weight:800">Forgot password?</a></p>
@@ -422,12 +430,15 @@ ROUTES.login = () => {
   $('#f', a).onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target;
-    const email = f.email.value.trim();
-    fieldError(f.email, isEmail(email) ? '' : 'Enter a valid email address');
+    const idText = f.email.value.trim();
+    const okId = idText.includes('@') ? isEmail(idText) : isUsername(idText);
+    fieldError(f.email, okId ? '' : 'Enter your email or username');
     fieldError(f.password, f.password.value ? '' : 'Enter your password');
-    if (!isEmail(email) || !f.password.value) return;
+    if (!okId || !f.password.value) return;
     const b = $('#go', a);
     setBusy(b, true, 'Logging in...');
+    const email = await loginEmail(idText);
+    if (!email) { setBusy(b, false); return toast('That email or username and password do not match.', true); }
     const { error } = await sb.auth.signInWithPassword({ email, password: f.password.value });
     setBusy(b, false);
     if (error) return toast(errText(error), true);
@@ -448,6 +459,7 @@ ROUTES.signup = ([role]) => {
       <label class="f"><span>${isT ? 'Current Address' : 'Residential / Street Address'}</span><textarea class="inp" name="address" maxlength="300" placeholder="House, street, area, city" autocomplete="street-address"></textarea></label>
       ${locationField('loc')}
       <label class="f"><span>Email</span><input class="inp" name="email" type="email" autocomplete="email"></label>
+      <label class="f"><span>Username (optional)</span><input class="inp" name="username" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="20"><div class="help">3-20 letters, numbers, dots or underscores. You can log in with it instead of your email.</div></label>
       <label class="f"><span>Password</span><input class="inp" name="password" type="password" autocomplete="new-password"><div class="help">At least 6 characters</div></label>
       <p class="small muted">By creating an account you agree to the <a href="#/terms">Terms and Privacy Policy</a>.</p>
       <button class="btn full" id="go">${isT ? 'Create Teacher Account' : 'Create Account'}</button>
@@ -463,6 +475,12 @@ ROUTES.signup = ([role]) => {
       [f.email, isEmail(f.email.value) ? '' : 'Enter a valid email address'],
       [f.password, f.password.value.length >= 6 ? '' : 'Use at least 6 characters'],
     ];
+    const uname = f.username.value.trim().toLowerCase();
+    if (uname) {
+      let msg = isUsername(uname) ? '' : 'Use 3-20 letters, numbers, dots or underscores';
+      if (!msg) { const r = await sb.rpc('username_available', { u: uname }); if (!r.error && r.data === false) msg = 'That username is taken. Try another.'; }
+      checks.push([f.username, msg]);
+    } else fieldError(f.username, '');
     checks.forEach(([i, m]) => fieldError(i, m));
     if (checks.some(([, m]) => m)) return toast('Please fix the highlighted fields.', true);
     const loc = readLocation(a, 'loc');
@@ -476,6 +494,7 @@ ROUTES.signup = ([role]) => {
         data: {
           role: isT ? 'teacher' : 'parent',
           full_name: f.name.value.trim(),
+          ...(uname ? { username: uname } : {}),
           phone_number: f.phone.value.trim(),
           address: f.address.value.trim(),
           current_location_label: loc.label,

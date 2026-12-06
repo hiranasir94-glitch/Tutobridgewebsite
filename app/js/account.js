@@ -581,14 +581,16 @@ ROUTES.admin = () => {
   }
   const a = view(`<div class="narrow" style="padding-top:30px"><div style="font-size:44px">🛡️</div><h1>Admin login</h1><p class="muted">Tutobridge staff only.</p>
     <form id="f" novalidate style="margin-top:16px">
-      <label class="f"><span>Email</span><input class="inp" name="email" type="email" autocomplete="username"></label>
+      <label class="f"><span>Email or username</span><input class="inp" name="email" data-gate autocapitalize="none" autocomplete="username" spellcheck="false"></label>
       <label class="f"><span>Password</span><input class="inp" name="password" type="password" autocomplete="current-password"></label>
       <button class="btn full" id="go" data-pwgate>Log in to admin panel</button></form></div>`);
   $('#f', a).onsubmit = async (e) => {
     e.preventDefault();
-    const f = e.target, email = f.email.value.trim();
-    if (!isEmail(email) || !f.password.value) return toast('Enter your email and password.', true);
+    const f = e.target, idText = f.email.value.trim();
+    if (!idText || !f.password.value) return toast('Enter your email or username and password.', true);
     const b = $('#go', a); setBusy(b, true, 'Logging in...');
+    const email = await loginEmail(idText);
+    if (!email) { setBusy(b, false); return toast('That email or username and password do not match.', true); }
     const { error } = await sb.auth.signInWithPassword({ email, password: f.password.value });
     setBusy(b, false);
     if (error) return toast(errText(error), true);

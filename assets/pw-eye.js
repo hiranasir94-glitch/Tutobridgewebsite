@@ -43,7 +43,7 @@
 
   function scopeOf(btn) { return btn.closest('form') || btn.closest('.scroll') || btn.parentNode; }
   function gate(btn) {
-    var fields = scopeOf(btn).querySelectorAll('input[type=email],input[type=password],input[data-pw-eye],input[data-pw-eye-gate]');
+    var fields = scopeOf(btn).querySelectorAll('input[type=email],input[type=password],input[data-gate]');
     var all = fields.length > 0;
     fields.forEach(function (f) { if (!f.value.trim()) all = false; });
     var was = btn.classList.contains('pw-hidden');
