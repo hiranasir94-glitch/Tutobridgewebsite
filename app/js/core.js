@@ -388,6 +388,7 @@ function openDrawer() {
   const items = [
     p.role !== 'admin' && ['💬', 'Chats', `Your conversations with ${isT ? 'parents' : 'teachers'}`, '#/chats'],
     isT && ['✏️', 'Edit profile & rates', 'Subjects, teaching modes, fees and documents', '#/edit'],
+    ['📷', 'Profile photo', 'Add or change your picture', '#/photo'],
     ['🏠', 'Address', 'Current and saved addresses', '#/address'],
     p.role !== 'admin' && ['⭐', 'Subscription', 'Plans and pricing', '#/plans'],
     ['❓', 'General', 'Help Center and FAQs', '#/help'],

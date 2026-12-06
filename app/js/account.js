@@ -79,6 +79,41 @@ ROUTES.chat = async ([id]) => {
 };
 
 /* ------------------------------------------------------------------ address book */
+ROUTES.photo = () => {
+  const me = S.profile;
+  const a = view(`<div class="mid"><button class="back" data-a="go" data-v="#/home">← Back</button><h1>Profile photo</h1>
+    <p class="muted">A clear, friendly photo helps ${me.role === 'teacher' ? 'parents trust your profile' : 'teachers know who they are talking to'}. JPG, PNG or WebP, up to 2 MB.</p>
+    <div class="center" style="margin:18px 0" id="prev">${avatar(me.full_name, me.avatar_url, 120)}</div>
+    <div class="center"><label class="btn out" style="cursor:pointer">📷 ${me.avatar_url ? 'Choose a different photo' : 'Choose a photo'}<input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden></label></div>
+    <button class="btn full" id="save" style="margin-top:18px;display:none">Save photo</button></div>`);
+  let picked = null;
+  $('#file', a).onchange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { e.target.value = ''; return toast('Choose a JPG, PNG or WebP picture.', true); }
+    if (file.size > 2 * 1048576) { e.target.value = ''; return toast('Choose a picture under 2 MB.', true); }
+    picked = file;
+    $('#prev', a).innerHTML = avatar(me.full_name, URL.createObjectURL(file), 120);
+    $('#save', a).style.display = '';
+  };
+  $('#save', a).onclick = async (e) => {
+    if (!picked) return;
+    const b = e.currentTarget;
+    setBusy(b, true, 'Saving...');
+    try {
+      const path = `${me.id}/avatar`;
+      const up = await sb.storage.from('avatars').upload(path, picked, { upsert: true, contentType: picked.type });
+      if (up.error) throw up.error;
+      const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl + `?v=${Date.now()}`;
+      const pr = await sb.from('profiles').update({ avatar_url: url }).eq('id', me.id);
+      if (pr.error) throw pr.error;
+      S.profile.avatar_url = url;
+      toast('Photo saved.');
+      go('#/home');
+    } catch (err) { setBusy(b, false); toast(errText(err), true); }
+  };
+};
+
 ROUTES.address = async () => {
   const a = view(`<div class="mid"><button class="back" data-a="go" data-v="#/home">← Back</button><h1>Address</h1><div id="body"><div class="spin"></div></div></div>`);
   const load = async () => {
