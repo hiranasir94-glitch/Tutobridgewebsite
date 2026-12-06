@@ -338,11 +338,21 @@ const ADMIN_PANES = {
     const draw = () => {
       const s = q.toLowerCase();
       const shown = rows.filter((x) => (f === 'all' || x.role === f) && (!s || [x.full_name, x.email, x.phone_number].some((v) => String(v || '').toLowerCase().includes(s))));
-      $('#ut', p).innerHTML = `<p class="small muted">${shown.length} of ${rows.length} users</p>` + table(['Name', 'Email', 'Phone', 'Role', 'Plan', 'Joined', 'Last login'],
+      $('#ut', p).innerHTML = `<p class="small muted">${shown.length} of ${rows.length} users</p>` + table(['Name', 'Email', 'Phone', 'Role', 'Plan', 'Joined', 'Last login', 'Password'],
         shown.map((x) => [`<b>${esc(x.full_name)}</b>`, esc(x.email), x.phone_number ? `<a href="https://wa.me/${toIntl(x.phone_number)}" target="_blank" rel="noopener">${esc(x.phone_number)}</a>` : '—',
-          esc(x.role) + (x.role === 'teacher' ? ' ' + statusPill(x.verification_status) : ''), x.plan_id ? `${esc(x.plan_id)} ${statusPill(x.plan_status)}` : '—', fmtDate(x.created_at), fmtDate(x.last_sign_in_at)]));
+          esc(x.role) + (x.role === 'teacher' ? ' ' + statusPill(x.verification_status) : ''), x.plan_id ? `${esc(x.plan_id)} ${statusPill(x.plan_status)}` : '—', fmtDate(x.created_at), fmtDate(x.last_sign_in_at), x.email ? `<button class="btn sm out" data-reset="${esc(x.email)}">Send reset link</button>` : '—']));
     };
     $('#uq', p).oninput = (e) => { q = e.target.value; draw(); };
+    $('#ut', p).addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-reset]'); if (!b) return;
+      const email = b.dataset.reset;
+      if (!(await confirmBox('Send reset link?', `We will email a password reset link to ${email}. They choose their own new password.`, 'Send link', 'Cancel'))) return;
+      setBusy(b, true, 'Sending...');
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: APP_URL });
+      setBusy(b, false);
+      if (error) return toast(errText(error), true);
+      toast('Reset link sent to ' + email);
+    });
     $('#uf', p).onclick = (e) => { const b = e.target.closest('[data-uf]'); if (!b) return; f = b.dataset.uf; $$('[data-uf]', p).forEach((x) => x.classList.toggle('on', x === b)); draw(); };
     draw();
   },
