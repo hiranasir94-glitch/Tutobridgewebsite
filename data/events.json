@@ -1,27 +1,16 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "events": [
     {
-      "title": "DIDAC Skills",
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "venue": "Lahore",
-      "category": "Expo",
-      "audience": "Teachers & school leaders",
-      "description": "Education and training trade show covering classroom technology, teaching resources and skills development.",
-      "url": "https://10times.com/lahore-pk",
-      "source": "10times"
-    },
-    {
-      "title": "International Youth Summit Pakistan",
-      "start": "2026-12-02",
-      "end": "2026-12-03",
-      "venue": "Lahore",
-      "category": "Conference",
-      "audience": "Students",
-      "description": "Youth summit for students on leadership, education and careers.",
-      "url": "https://10times.com/lahore-pk",
-      "source": "10times"
+      "title": "Designing and Teaching Effective Law Courses: Pedagogical Workshop",
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "venue": "SAHSOL, LUMS, Lahore",
+      "category": "Workshop",
+      "audience": "Teachers",
+      "description": "Two-day workshop run by LUMS's law school that teaches legal academics how to design student-centred courses, assess learning and use technology and AI in class.",
+      "url": "https://lums.edu.pk/events/designing-and-teaching-effective-law-courses-pedagogical-workshop-legal-academics",
+      "source": "LUMS"
     },
     {
       "title": "40th Lahore International Book Fair",
