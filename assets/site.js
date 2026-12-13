@@ -7,18 +7,10 @@
       ['/tutors/?mode=home', '🏠 Home tutor', 'Tutor comes to your home'],
       ['/academies/', '🏫 Academies / Centers near me', 'Tuition centers on a map']
     ]],
-    ['/notice-board/', 'Notice Board', 'notice', [
-      ['/notice-board/best-teachers/', '⭐ Best Teachers in Lahore', 'Star Teachers picked by our team'],
-      ['/notice-board/', '📅 Upcoming events', 'Expos, fairs and conferences'],
-      ['/tools/', '🤖 AI Tool Magazine', 'The latest AI tools for learning'],
-      ['/notice-board/best-centers/', '🏆 Best Learning Centers', 'Starred centers, approved by us']
-    ]],
     ['/jobs/', 'Jobs', 'jobs', [
-      ['/app/#/signup/teacher', '👩‍🏫 Register as a teacher', 'Join free with early access'],
       ['/tutor-jobs-lahore/', '📚 Tutor Jobs', 'Home and online tuition in Lahore'],
       ['/jobs/', '💼 Work for Tutobridge', 'Open roles in our team'],
-      ['/academies/#list', '🏫 Register my Academy or Center', 'Get your academy on the map'],
-      ['/tools/cv-maker/', '📄 Free CV Maker', 'Professional CV as a PDF, no sign-up']
+      ['/academies/#list', '🏫 Register my Academy or Center', 'Get your academy on the map']
     ]],
     ['/tools/lesson-planner/', 'Tools', 'toolsnav', [
       ['/tools/lesson-planner/', '📝 Free Lesson Plan Generator', 'Timed, printable lesson plans'],
@@ -28,6 +20,12 @@
     ]],
     ['/subscriptions/', 'Subscriptions', 'subs'],
     ['/#faq', 'FAQ', 'faq'],
+    ['/notice-board/', 'Notice Board', 'notice', [
+      ['/notice-board/best-teachers/', '⭐ Best Teachers in Lahore', 'Star Teachers picked by our team'],
+      ['/notice-board/', '📅 Upcoming events', 'Expos, fairs and conferences'],
+      ['/tools/', '🤖 AI Tool Magazine', 'The latest AI tools for learning'],
+      ['/notice-board/best-centers/', '🏆 Best Learning Centers', 'Starred centers, approved by us']
+    ]],
     ['/app/#/login', 'Log in', 'login']
   ];
   var page = document.body.getAttribute('data-page') || '';
@@ -47,7 +45,7 @@
   if (h) h.outerHTML = '<header class="tnav"><div class="wrap"><div class="row1"><a class="brand" href="/"><i>' + LOGO + '</i>Tutobridge</a>' +
     '<nav class="mnav d-only">' + nav + '</nav></div><nav class="mnav m-only">' + nav + '</nav></div></header>' +
     '<style>@media(min-width:900px){.m-only{display:none!important}}@media(max-width:899px){.d-only{display:none!important}}</style>';
-  var GROUPS = [[NAV[1][3], ['best-teachers', 'notice', 'tools', 'best-centers']]];
+  var GROUPS = [[NAV.filter(function (n) { return n[2] === 'notice'; })[0][3], ['best-teachers', 'notice', 'tools', 'best-centers']]];
   var hd = document.querySelector('header.tnav');
   GROUPS.forEach(function (g) {
     if (hd && page && g[1].indexOf(page) > -1) hd.insertAdjacentHTML('afterend', '<nav class="subtabs"><div class="wrap">' + g[0].map(function (m, i) {
