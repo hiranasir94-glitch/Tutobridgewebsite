@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "events": [
+    {
+      "title": "LUMUN 2027: LUMS Model United Nations",
+      "start": "2027-01-04",
+      "end": "2027-01-07",
+      "venue": "LUMS, Lahore",
+      "category": "Competition",
+      "audience": "Students",
+      "description": "Four-day Model United Nations conference for school and university students, who can attend in delegations or as individual delegates.",
+      "url": "https://mymun.com/conferences/lumun-2027",
+      "source": "MyMUN"
+    },
     {
       "title": "Designing and Teaching Effective Law Courses: Pedagogical Workshop",
       "start": "2027-01-09",
@@ -33,6 +44,17 @@
       "description": "Universities and colleges from Pakistan and abroad under one roof. Meet admissions teams and ask about programmes and scholarships.",
       "url": "https://educationexpo.dawn.com/",
       "source": "Dawn Education Expo"
+    },
+    {
+      "title": "LUMS undergraduate admissions: online application deadline",
+      "start": "2027-01-27",
+      "end": "2027-01-27",
+      "venue": "Online (LUMS, Lahore)",
+      "category": "Admissions",
+      "audience": "Students & parents",
+      "description": "Last day to apply online for LUMS undergraduate programmes for Fall 2027, with the deadline at 5:00 PM Pakistan time.",
+      "url": "https://admission.lums.edu.pk/critical-dates-all-programmes",
+      "source": "LUMS"
     }
   ]
 }
