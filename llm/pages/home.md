@@ -27,6 +27,7 @@ Tutobridge connects parents and students in Lahore with verified teachers nearby
 
 - [Find a tutor](https://tutobridge.com/tutors/): browse home tutors and online tutors in Lahore by subject and rating. Sign up free to see full profiles, fees and chat.
 - [Academies / Centers near me](https://tutobridge.com/academies/): tuition centers and academies in Lahore on a map, filtered by course and distance.
+- [Blog and news](https://tutobridge.com/blog/): Lahore education news.
 - [Notice Board](https://tutobridge.com/notice-board/): [Best Teachers in Lahore](https://tutobridge.com/notice-board/best-teachers/), upcoming education events, the [AI Tool Magazine](https://tutobridge.com/tools/) and [Best Learning Centers](https://tutobridge.com/notice-board/best-centers/).
 - Free tools: [CV Maker](https://tutobridge.com/tools/cv-maker/) and [Lesson Planner](https://tutobridge.com/tools/lesson-planner/), no sign-up.
 - [Jobs](https://tutobridge.com/jobs/): register as a teacher, work for Tutobridge, or register a learning center.

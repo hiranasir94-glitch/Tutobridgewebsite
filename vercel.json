@@ -49,6 +49,15 @@
       ]
     },
     {
+      "source": "/llm/pages/blog.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/blog/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/llm/pages/home.md",
       "headers": [
         {
