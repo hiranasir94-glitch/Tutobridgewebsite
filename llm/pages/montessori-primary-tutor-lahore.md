@@ -1,6 +1,6 @@
 # Montessori and Primary tutors in Lahore
 
-Canonical: [Montessori and Primary tutors in Lahore](https://tutobridge.com/montessori-primary-tutor-lahore/)
+Canonical: [Montessori and Primary tutors in Lahore](https://tutobridge.com/tutors/montessori-lahore/)
 
 Locale: en-PK
 

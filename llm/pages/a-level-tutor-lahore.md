@@ -263,4 +263,4 @@ Register free with early access and get found by Lahore families looking for A L
 
 ## Also on Tutobridge
 
-[Home tutors in Lahore](https://tutobridge.com/home-tutor-lahore/) [Montessori & kids tutors](https://tutobridge.com/montessori-primary-tutor-lahore/) [Matric & FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/) [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/) [Academies & centers in Lahore](https://tutobridge.com/academies/) [Best Teachers in Lahore](https://tutobridge.com/notice-board/best-teachers/) [Guides for Lahore parents](https://tutobridge.com/guides/)
+[Home tutors in Lahore](https://tutobridge.com/home-tutor-lahore/) [Montessori & kids tutors](https://tutobridge.com/tutors/montessori-lahore/) [Matric & FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/) [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/) [Academies & centers in Lahore](https://tutobridge.com/academies/) [Best Teachers in Lahore](https://tutobridge.com/notice-board/best-teachers/) [Guides for Lahore parents](https://tutobridge.com/guides/)

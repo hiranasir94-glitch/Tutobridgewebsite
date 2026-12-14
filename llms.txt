@@ -8,9 +8,9 @@ Lahore, Punjab, Pakistan, including DHA, Gulberg, Johar Town, Model Town, Bahria
 
 ## Core categories
 
-- [Montessori teachers](https://tutobridge.com/montessori-primary-tutor-lahore/): Playgroup, Nursery, KG and Prep.
-- [Primary level teachers](https://tutobridge.com/primary-tutor-lahore/): Grades 1 to 5.
-- [Sports coaches](https://tutobridge.com/sports-coaches-lahore/): coaching for children and students.
+- [Montessori teachers](https://tutobridge.com/tutors/montessori-lahore/): Playgroup, Nursery, KG and Prep.
+- [Primary level teachers](https://tutobridge.com/tutors/primary-lahore/): Grades 1 to 5.
+- [Sports coaches](https://tutobridge.com/tutors/sports-coaches-lahore/): coaching for children and students.
 - [Academic tutors](https://tutobridge.com/tutors/): Matric, FSc, O Level, A Level, IB and more.
 - [Middle school](https://tutobridge.com/middle-school-tutor-lahore/)
 - [Matric and FSc](https://tutobridge.com/matric-fsc-tutor-lahore/)
@@ -19,6 +19,20 @@ Lahore, Punjab, Pakistan, including DHA, Gulberg, Johar Town, Model Town, Bahria
 - [Test prep](https://tutobridge.com/test-prep-tutor-lahore/)
 - [Qari Sahibs and Quran teachers](https://tutobridge.com/quran-teacher-lahore/)
 - [Aitchison Prep](https://tutobridge.com/aitchison-prep-tutor-lahore/)
+
+## Category and area pages
+
+- [Montessori teachers in Lahore](https://tutobridge.com/tutors/montessori-lahore/): Playgroup, Nursery, KG and Prep tutors.
+- [Primary level teachers in Lahore](https://tutobridge.com/tutors/primary-lahore/): Grades 1 to 5 tutors.
+- [Sports coaches in Lahore](https://tutobridge.com/tutors/sports-coaches-lahore/): Coaching for children and students.
+- [Home tutors in DHA, Lahore](https://tutobridge.com/tutors/dha-lahore/): DHA covers many numbered phases that are far apart, so say which phase and block you live in.
+- [Home tutors in Gulberg, Lahore](https://tutobridge.com/tutors/gulberg-lahore/): Gulberg is central, with busy roads around Main Boulevard, MM Alam Road and Liberty at peak hours.
+- [Home tutors in Johar Town, Lahore](https://tutobridge.com/tutors/johar-town-lahore/): Johar Town is large and split into many blocks across its phases.
+- [Home tutors in Bahria Town, Lahore](https://tutobridge.com/tutors/bahria-town-lahore/): Bahria Town is on the southern side of the city, a long trip from central Lahore.
+
+## Fees
+
+Each teacher sets their own fee, agreed directly with you. It depends on the class, subjects, days per week, area, experience and whether lessons are at home or online. A trial can be requested; whether it is free is agreed with the teacher.
 
 ## How booking works
 
@@ -29,7 +43,12 @@ Lahore, Punjab, Pakistan, including DHA, Gulberg, Johar Town, Model Town, Bahria
 
 ## How verification works
 
-The teacher registers: They enter their qualifications, subjects, teaching areas and fee. A CV, degree certificate and other documents are optional uploads. The Tutobridge team reviews the profile: A new profile stays in Pending Verification until the team has looked at it. Parents see verified teachers only: An approved profile can be found in search. Document stars show that files were added, not that each one was checked. You make your own checks: Chat, book a trial, and for home lessons ask to see the CNIC and a reference. Verification is not a police or criminal background check, and it is not a guarantee of a teacher's performance or conduct. Sports coaches go through the same review.
+1. Identity and contact details: Every teacher registers with a name and contact details. A CNIC number is optional, so ask to see the CNIC before home lessons.
+2. Qualifications and certificates: Teachers enter their degrees and may upload a CV, degree or coaching certificate and other documents. Uploads are optional.
+3. Profile review by the team: The Tutobridge team reviews each profile. Parents see a teacher only after the profile is marked verified.
+4. Follow-up on concerns: Parents can report concerns to support@tutobridge.com, and Tutobridge can remove a teacher.
+
+Verified does not mean a police or criminal background check or a teaching demo, and it does not guarantee conduct or results. Use a trial to judge the teaching.
 
 ## Main pages
 

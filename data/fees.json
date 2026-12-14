@@ -1,0 +1,11 @@
+{
+  "_note": "Unpublished estimates: monthly PKR, one student, one to one. Nothing is shown while confirmed is false. Edit the numbers, set confirmed to true, then run: python3 scripts/build_seo.py",
+  "confirmed": false,
+  "reviewed": "2026-12-14",
+  "rows": [
+    {"id": "montessori", "name": "Montessori (Playgroup to Prep)", "sessions": "3–5 a week", "home": [12000, 18000], "online": [8000, 14000]},
+    {"id": "primary", "name": "Primary (Grades 1–5)", "sessions": "3–5 a week", "home": [12000, 20000], "online": [8000, 15000]},
+    {"id": "sports", "name": "Sports coaching", "sessions": "2–3 a week", "home": [10000, 25000], "online": null},
+    {"id": "academic", "name": "Academic (Grade 6 to FSc)", "sessions": "3–5 a week", "home": [15000, 28000], "online": [10000, 22000]}
+  ]
+}

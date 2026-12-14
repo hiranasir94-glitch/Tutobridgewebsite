@@ -41,9 +41,9 @@ Tutobridge is a tutor-finding platform for parents and students in Lahore, Pakis
 ## Subjects and classes
 
 - Subjects: Mathematics, English, Urdu, Science, Physics, Chemistry, Biology, Computer Science, Islamiat, Art and Crafts.
-- Sports coaching: [sports coaches in Lahore](https://tutobridge.com/sports-coaches-lahore/).
+- Sports coaching: [sports coaches in Lahore](https://tutobridge.com/tutors/sports-coaches-lahore/).
 - Classes and curricula: Montessori and Early Years, Primary, Matric and FSc, O Level, A Level and IB.
-- Detailed pages: [home tutors](https://tutobridge.com/home-tutor-lahore/), [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/), [A Level tutors](https://tutobridge.com/a-level-tutor-lahore/), [Matric and FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/), [Montessori and Primary tutors](https://tutobridge.com/montessori-primary-tutor-lahore/).
+- Detailed pages: [home tutors](https://tutobridge.com/home-tutor-lahore/), [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/), [A Level tutors](https://tutobridge.com/a-level-tutor-lahore/), [Matric and FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/), [Montessori and Primary tutors](https://tutobridge.com/tutors/montessori-lahore/).
 
 ## Areas
 
@@ -64,12 +64,12 @@ Create a profile in four steps, set your own teaching modes and fees, and accept
 
 ## How verification works
 
-1. **The teacher registers:** They enter their qualifications, subjects, teaching areas and fee. A CV, degree certificate and other documents are optional uploads.
-2. **The Tutobridge team reviews the profile:** A new profile stays in Pending Verification until the team has looked at it.
-3. **Parents see verified teachers only:** An approved profile can be found in search. Document stars show that files were added, not that each one was checked.
-4. **You make your own checks:** Chat, book a trial, and for home lessons ask to see the CNIC and a reference.
+1. **Identity and contact details:** Every teacher registers with a name and contact details. A CNIC number is optional, so ask to see the CNIC before home lessons.
+2. **Qualifications and certificates:** Teachers enter their degrees and may upload a CV, degree or coaching certificate and other documents. Uploads are optional.
+3. **Profile review by the team:** The Tutobridge team reviews each profile. Parents see a teacher only after the profile is marked verified.
+4. **Follow-up on concerns:** Parents can report concerns to support@tutobridge.com, and Tutobridge can remove a teacher.
 
-Verification is not a police or criminal background check, and it is not a guarantee of a teacher's performance or conduct. Sports coaches go through the same review.
+Verified does not mean a police or criminal background check or a teaching demo, and it does not guarantee conduct or results. Use a trial to judge the teaching.
 
 ## Frequently asked questions
 

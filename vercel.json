@@ -116,7 +116,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://tutobridge.com/montessori-primary-tutor-lahore/>; rel=\"canonical\""
+          "value": "<https://tutobridge.com/tutors/montessori-lahore/>; rel=\"canonical\""
         }
       ]
     },
@@ -224,7 +224,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://tutobridge.com/sports-coaches-lahore/>; rel=\"canonical\""
+          "value": "<https://tutobridge.com/tutors/sports-coaches-lahore/>; rel=\"canonical\""
         }
       ]
     },
@@ -233,7 +233,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "<https://tutobridge.com/primary-tutor-lahore/>; rel=\"canonical\""
+          "value": "<https://tutobridge.com/tutors/primary-lahore/>; rel=\"canonical\""
         }
       ]
     },
@@ -284,6 +284,21 @@
       "source": "/teach/",
       "destination": "/app/#/signup/teacher",
       "permanent": false
+    },
+    {
+      "source": "/montessori-primary-tutor-lahore/",
+      "destination": "/tutors/montessori-lahore/",
+      "permanent": true
+    },
+    {
+      "source": "/primary-tutor-lahore/",
+      "destination": "/tutors/primary-lahore/",
+      "permanent": true
+    },
+    {
+      "source": "/sports-coaches-lahore/",
+      "destination": "/tutors/sports-coaches-lahore/",
+      "permanent": true
     }
   ]
 }

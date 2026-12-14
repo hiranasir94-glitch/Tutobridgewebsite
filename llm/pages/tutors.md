@@ -36,7 +36,7 @@ Home tutors visit areas such as DHA, Gulberg, Johar Town, Model Town, Bahria Tow
 
 ### Popular tutor searches
 
-[Home tutors in Lahore](https://tutobridge.com/home-tutor-lahore/) [Montessori & kids tutors](https://tutobridge.com/montessori-primary-tutor-lahore/) [Matric & FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/) [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/) [A Level tutors](https://tutobridge.com/a-level-tutor-lahore/) [Academies & centers](https://tutobridge.com/academies/)
+[Home tutors in Lahore](https://tutobridge.com/home-tutor-lahore/) [Montessori & kids tutors](https://tutobridge.com/tutors/montessori-lahore/) [Matric & FSc tutors](https://tutobridge.com/matric-fsc-tutor-lahore/) [O Level tutors](https://tutobridge.com/o-level-tutor-lahore/) [A Level tutors](https://tutobridge.com/a-level-tutor-lahore/) [Academies & centers](https://tutobridge.com/academies/)
 
 ## Questions parents ask
 

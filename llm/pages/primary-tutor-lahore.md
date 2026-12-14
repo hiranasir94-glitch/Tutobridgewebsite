@@ -1,6 +1,6 @@
 # Primary tutors in Lahore
 
-Canonical: [Primary tutors in Lahore](https://tutobridge.com/primary-tutor-lahore/)
+Canonical: [Primary tutors in Lahore](https://tutobridge.com/tutors/primary-lahore/)
 
 Locale: en-PK
 

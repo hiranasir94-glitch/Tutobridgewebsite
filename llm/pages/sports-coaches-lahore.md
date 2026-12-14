@@ -1,6 +1,6 @@
 # Sports coaches in Lahore
 
-Canonical: [Sports coaches in Lahore](https://tutobridge.com/sports-coaches-lahore/)
+Canonical: [Sports coaches in Lahore](https://tutobridge.com/tutors/sports-coaches-lahore/)
 
 Locale: en-PK
 
