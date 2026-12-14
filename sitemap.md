@@ -1,6 +1,6 @@
 # Tutobridge content map
 
-Inventory scope: complete. Public documents: 18.
+Inventory scope: complete. Public documents: 24.
 
 Tutobridge helps parents and students in Lahore, Pakistan find trusted home tutors, online tutors and tuition academies, and helps teachers find students.
 
@@ -36,3 +36,9 @@ Tutobridge helps parents and students in Lahore, Pakistan find trusted home tuto
 - [Subscriptions and pricing](https://tutobridge.com/llm/pages/subscriptions.md): Plan names, PKR prices, features, and teacher early access (en-PK); [canonical page](https://tutobridge.com/subscriptions/).
 - [Jobs at Tutobridge](https://tutobridge.com/llm/pages/jobs.md): Ways to work with Tutobridge: teach, join the team, list a center (en-PK); [canonical page](https://tutobridge.com/jobs/).
 - [Tutor guides for Lahore](https://tutobridge.com/llm/pages/guides.md): Finding a tutor, home vs online vs academy, questions to ask, fees, safety, teachers, academies (en-PK); [canonical page](https://tutobridge.com/guides/).
+- [Sports coaches in Lahore](https://tutobridge.com/llm/pages/sports-coaches-lahore.md): Finding, checking and booking a sports coach in Lahore (en-PK); [canonical page](https://tutobridge.com/sports-coaches-lahore/).
+- [Primary tutors in Lahore](https://tutobridge.com/llm/pages/primary-tutor-lahore.md): Primary tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/primary-tutor-lahore/).
+- [Middle school tutors in Lahore](https://tutobridge.com/llm/pages/middle-school-tutor-lahore.md): Middle school tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/middle-school-tutor-lahore/).
+- [Test prep tutors in Lahore](https://tutobridge.com/llm/pages/test-prep-tutor-lahore.md): Test prep tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/test-prep-tutor-lahore/).
+- [Quran teachers in Lahore](https://tutobridge.com/llm/pages/quran-teacher-lahore.md): Quran teachers: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/quran-teacher-lahore/).
+- [Aitchison prep tutors in Lahore](https://tutobridge.com/llm/pages/aitchison-prep-tutor-lahore.md): Aitchison prep tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/aitchison-prep-tutor-lahore/).

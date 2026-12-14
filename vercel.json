@@ -218,6 +218,60 @@
           "value": "<https://tutobridge.com/guides/>; rel=\"canonical\""
         }
       ]
+    },
+    {
+      "source": "/llm/pages/sports-coaches-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/sports-coaches-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/primary-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/primary-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/middle-school-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/middle-school-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/test-prep-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/test-prep-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/quran-teacher-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/quran-teacher-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/llm/pages/aitchison-prep-tutor-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/aitchison-prep-tutor-lahore/>; rel=\"canonical\""
+        }
+      ]
     }
   ],
   "redirects": [
