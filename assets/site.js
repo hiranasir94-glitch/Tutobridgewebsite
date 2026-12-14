@@ -27,6 +27,7 @@
       ['/tools/', '🤖 AI Tool Magazine', 'The latest AI tools for learning'],
       ['/notice-board/best-centers/', '🏆 Best Learning Centers', 'Starred centers, approved by us']
     ]],
+    ['/app/#/signup/teacher', 'Register as a teacher', 'teach'],
     ['/app/#/login', 'Log in', 'login']
   ];
   var page = document.body.getAttribute('data-page') || '';
@@ -36,7 +37,7 @@
       return '<details class="dd"><summary class="' + (on ? 'on' : '') + '">' + n[1] + ' <i>▾</i></summary><div class="ddm">' +
         n[3].map(function (m) { return '<a href="' + m[0] + '"><b>' + m[1] + '</b><span>' + m[2] + '</span></a>'; }).join('') + '</div></details>';
     }
-    var cls = (n[2] === page ? 'on' : '') + (n[2] === 'login' ? ' login' : '') + (n[2] === 'faq' ? ' faq' : '');
+    var cls = (n[2] === page ? 'on' : '') + (n[2] === 'login' ? ' login' : '') + (n[2] === 'faq' ? ' faq' : '') + (n[2] === 'teach' ? ' navteach' : '');
     return '<a class="' + cls.trim() + '" href="' + n[0] + '">' + n[1] + '</a>';
   }).join('');
   document.addEventListener('click', function (e) {

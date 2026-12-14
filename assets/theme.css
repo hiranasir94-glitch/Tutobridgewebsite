@@ -1,0 +1,48 @@
+/* Same colours as the home page, for every other page. Screen only, so printed CVs and lesson plans stay as they were. */
+@media screen{
+:root{--coral:#FF6B57;--sun:#FFC93C;--mint:#22C3A6;--violet:#7B5CFA;--sky:#3D8BFF;--pink:#FF7EB6;--navy:#15277A}
+body{background:#FFFDF8}
+/* page header: warm cream with soft circles */
+body :is(.phero,body>.hero){position:relative;overflow:hidden;background:#FFF1D6;border-bottom:0}
+body :is(.phero,body>.hero)::before,body :is(.phero,body>.hero)::after{content:"";position:absolute;border-radius:50%;opacity:.3;pointer-events:none}
+body :is(.phero,body>.hero)::before{width:220px;height:220px;left:-90px;bottom:-80px;background:var(--pink)}
+body :is(.phero,body>.hero)::after{width:280px;height:280px;right:-70px;top:-90px;background:var(--mint)}
+body :is(.phero .wrap,body>.hero .in){position:relative;z-index:1}
+body .phero .lab,body>.hero .lab{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* header buttons */
+body .mnav a.navteach{background:var(--sun);color:var(--navy)}
+/* sections */
+body section.pblk.soft{background:#F1EDFF}
+body section.pblk.soft~section.pblk.soft{background:#E9FBF6}
+body section.pblk.soft~section.pblk.soft~section.pblk.soft{background:#EEF5FF}
+body section.pblk.soft~section.pblk.soft~section.pblk.soft~section.pblk.soft{background:#FFEFF6}
+/* cards: coloured tops in turn */
+body :is(.grid,.board,.posts,.how)>:nth-child(6n+1){--a:var(--coral);--t:#FFE4DF}
+body :is(.grid,.board,.posts,.how)>:nth-child(6n+2){--a:var(--violet);--t:#E9E3FF}
+body :is(.grid,.board,.posts,.how)>:nth-child(6n+3){--a:var(--mint);--t:#D5F6EE}
+body :is(.grid,.board,.posts,.how)>:nth-child(6n+4){--a:var(--sun);--t:#FFF0C2}
+body :is(.grid,.board,.posts,.how)>:nth-child(6n+5){--a:var(--sky);--t:#DDEBFF}
+body :is(.grid,.board,.posts,.how)>:nth-child(6n){--a:var(--pink);--t:#FFE1EF}
+body .card{border:0;border-top:7px solid var(--a,var(--violet));box-shadow:0 10px 26px rgba(21,39,122,.1)}
+body .post{border:0;border-top:7px solid var(--a);box-shadow:0 10px 26px rgba(21,39,122,.1)}
+body .ev{box-shadow:0 6px 0 var(--a,var(--violet))}
+body .how>div{background:var(--t);border-color:var(--a)}
+body .pill.lime{background:var(--t,#FFF0C2)}
+/* buttons and tabs */
+body .btn:not(.out){background:var(--sun)}
+body .btn:not(.out):hover{background:#FFD666}
+body .subtabs a.on{background:var(--sun)}
+body .note{background:#EEF5FF;border-color:var(--sky)}
+body .cta-band{border:0;background:linear-gradient(125deg,#15277A,#5236C4)}
+/* footer */
+body footer.pfoot{background:var(--navy);color:#E9EAF6;border-top:0}
+body footer.pfoot a:hover{color:var(--sun)}
+/* tiles on Jobs and Resources */
+body :is(.paths,.packs,.g2,.free)>:nth-child(4n+1){--a:var(--coral);--t:#FFE4DF}
+body :is(.paths,.packs,.g2,.free)>:nth-child(4n+2){--a:var(--violet);--t:#E9E3FF}
+body :is(.paths,.packs,.g2,.free)>:nth-child(4n+3){--a:var(--mint);--t:#D5F6EE}
+body :is(.paths,.packs,.g2,.free)>:nth-child(4n){--a:var(--sun);--t:#FFF0C2}
+body :is(.paths,.packs,.g2,.free)>*{background:var(--t);border-color:var(--a);box-shadow:0 6px 0 var(--a)}
+@media(min-width:900px){body .tnav .wrap{max-width:1240px}body .tnav .row1{gap:10px}body .tnav .mnav{gap:2px}body .tnav .mnav>a,body .tnav .dd summary{padding:8px 9px;font-size:13.5px}body .tnav .brand{font-size:26px;letter-spacing:0}}
+@media(min-width:900px) and (max-width:1199px){body .tnav .row1{flex-wrap:wrap;height:auto;padding:10px 0}}
+}

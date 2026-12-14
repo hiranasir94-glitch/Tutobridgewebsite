@@ -1,0 +1,9 @@
+/* Home page colours for the web app and demo. */
+:root{--sun:#FFC93C;--navy:#15277A}
+body .top{background:rgba(255,241,214,.96);border-bottom:0}
+body .btn:not(.out):not(.ghost){background:var(--sun);color:var(--navy)}
+body .btn:not(.out):not(.ghost):hover{background:#FFD666}
+body .chip.on{background:var(--sun)}
+body #app .card{border-top:6px solid #7B5CFA}
+body #app .card:nth-of-type(3n+1){border-top-color:#FF6B57}
+body #app .card:nth-of-type(3n+2){border-top-color:#22C3A6}
