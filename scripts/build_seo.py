@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Writes fee tables, verification steps, area pages, schema and llms.txt. Safe to run again."""
 import json, re, html, pathlib, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); import footer_links
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://tutobridge.com"
 E = lambda s: html.escape(s, quote=False)
@@ -126,7 +127,7 @@ for slug, (name, local, tip) in AREAS.items():
 {CSS}{fee_block(list(ROW))}{verify_block()}
 <section class="pblk seo"><div class="wrap"><h2>Questions parents in {name} ask</h2>{"".join(f"<details><summary><h3>{E(q)}</h3></summary><p>{E(a)}</p></details>" for q, a in faq)}<p>Other areas: {others}</p></div></section>
 </main>
-<div id="site-footer"><nav aria-label="Site pages"><a href="/">Home</a> <a href="/tutors/">Find a tutor</a></nav></div>
+<div id="site-footer">{footer_links.nav_html(f"/tutors/{slug}-lahore/")}</div>
 <script src="/assets/site.js"></script>
 </body>
 </html>
