@@ -1,0 +1,15 @@
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**/index.html']
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Wait for Vercel to deploy
+        run: sleep 120
+      - run: python3 scripts/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
