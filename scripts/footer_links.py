@@ -11,7 +11,7 @@ LINKS = [
  ("/middle-school-tutor-lahore/", "Middle school tutors"), ("/matric-fsc-tutor-lahore/", "Matric & FSc tutors"),
  ("/o-level-tutor-lahore/", "O Level tutors"), ("/a-level-tutor-lahore/", "A Level tutors"),
  ("/aitchison-prep-tutor-lahore/", "Aitchison Prep tutors"), ("/test-prep-tutor-lahore/", "Test prep tutors"),
- ("/quran-teacher-lahore/", "Quran teachers"), ("/tutors/sports-coaches-lahore/", "Sports coaches in Lahore"),
+ ("/quran-teacher-lahore/", "Quran teachers"), ("/tutors/sports-coaches-lahore/", "Sports coaches in Lahore"), ("/music-teacher-lahore/", "Music teachers"),
  ("/tutors/dha-lahore/", "Tutors in DHA"), ("/tutors/gulberg-lahore/", "Tutors in Gulberg"),
  ("/tutors/johar-town-lahore/", "Tutors in Johar Town"), ("/tutors/bahria-town-lahore/", "Tutors in Bahria Town"),
  ("/tutor-jobs-lahore/", "Tutor jobs in Lahore"), ("/jobs/", "Work for Tutobridge"),

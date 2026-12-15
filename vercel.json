@@ -265,6 +265,15 @@
       ]
     },
     {
+      "source": "/llm/pages/music-teacher-lahore.md",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://tutobridge.com/music-teacher-lahore/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/llm/pages/aitchison-prep-tutor-lahore.md",
       "headers": [
         {

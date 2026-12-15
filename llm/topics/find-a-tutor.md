@@ -13,4 +13,5 @@
 - [Middle school tutors in Lahore](https://tutobridge.com/llm/pages/middle-school-tutor-lahore.md): Middle school tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/middle-school-tutor-lahore/).
 - [Test prep tutors in Lahore](https://tutobridge.com/llm/pages/test-prep-tutor-lahore.md): Test prep tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/test-prep-tutor-lahore/).
 - [Quran teachers in Lahore](https://tutobridge.com/llm/pages/quran-teacher-lahore.md): Quran teachers: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/quran-teacher-lahore/).
+- [Music teachers in Lahore](https://tutobridge.com/llm/pages/music-teacher-lahore.md): Music teachers: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/music-teacher-lahore/).
 - [Aitchison Prep tutors in Lahore](https://tutobridge.com/llm/pages/aitchison-prep-tutor-lahore.md): Aitchison Prep tutors: what they help with, checks and FAQs (en-PK); [canonical page](https://tutobridge.com/aitchison-prep-tutor-lahore/).

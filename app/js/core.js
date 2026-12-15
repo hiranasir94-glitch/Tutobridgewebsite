@@ -44,6 +44,7 @@ const EXPERTISE = [
   { slug: 'university_test_prep', label: 'University & Test Prep', short: 'Test Prep', hint: 'Undergraduate courses, SAT, GRE, IELTS, MDCAT, ECAT' },
   { slug: 'quran_nazra', label: 'Quran / Nazra', short: 'Quran / Nazra' },
   { slug: 'sports', label: 'Sports', short: 'Sports' },
+  { slug: 'music', label: 'Music', short: 'Music', hint: 'Vocals, harmonium, tabla, guitar, piano, keyboard' },
   { slug: 'aitchison_prep', label: 'Aitchison Preparatory', short: 'Aitchison Prep' },
 ];
 const QUICK = [
@@ -55,6 +56,7 @@ const QUICK = [
   { label: 'Quran / Nazra', icon: '📖', slugs: ['quran_nazra'] },
   { label: 'Test Prep', icon: '📝', slugs: ['university_test_prep'] },
   { label: 'Sports', icon: '⚽', slugs: ['sports'] },
+  { label: 'Music', icon: '🎵', slugs: ['music'] },
 ];
 const RATE_TYPES = { per_day: { label: 'Per Day', unit: 'day' }, per_month: { label: 'Per Month', unit: 'month' } };
 
