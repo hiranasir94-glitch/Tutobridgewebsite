@@ -377,7 +377,7 @@ const ADMIN_PANES = {
         ${x.website ? `<div class="tc-line"><i>🌐</i><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(x.website)}</a></div>` : ''}
         <div class="card" style="margin:10px 0 0;background:#F6F5F0"><b>Owner (private)</b>
           <div class="tc-line"><i>👤</i><span>${esc(x.owner_name)}</span></div>
-          <div class="tc-line"><i>🪪</i><span>CNIC: ${x.owner_cnic ? `<b>${esc(x.owner_cnic)}</b>` : '<span class="muted">not given</span>'}</span></div>
+          ${x.owner_cnic ? `<div class="tc-line"><i>🪪</i><span>CNIC: <b>${esc(x.owner_cnic)}</b></span></div>` : ''}
           <div class="tc-line"><i>📞</i><span><a href="tel:${esc(x.owner_phone.replace(/[^0-9+]/g, ''))}">${esc(x.owner_phone)}</a> · <a href="https://wa.me/${toIntl(x.owner_phone)}" target="_blank" rel="noopener">WhatsApp</a> ${x.show_phone ? '· shown to parents' : '· hidden from parents'}</span></div></div>
         <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve</button>` : ''}
           ${x.status !== 'rejected' ? `<button class="btn out sm" data-acset="rejected" data-id="${x.id}">${x.status === 'approved' ? 'Remove from map' : 'Reject'}</button>` : ''}

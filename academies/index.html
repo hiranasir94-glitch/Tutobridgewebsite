@@ -50,6 +50,7 @@
 .status{font-weight:800;margin:6px 0 14px}
 .listcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--lime);border:2px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:0 6px 0 var(--ink);margin-top:28px}
 .listcta h3{margin:0 0 4px}
+.ctabtns{display:flex;flex-wrap:wrap;gap:10px}
 dialog.jf{border:2px solid var(--ink);border-radius:22px;padding:0;width:min(640px,calc(100% - 20px));max-height:calc(100dvh - 30px);box-shadow:0 10px 0 var(--ink)}
 dialog.jf::backdrop{background:rgba(21,39,122,.55)}
 .jf .jh{position:sticky;top:0;background:var(--lime);border-bottom:2px solid var(--ink);padding:14px 18px;display:flex;align-items:center;gap:10px;z-index:2}
@@ -102,8 +103,8 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   <div id="list"><div class="spin"></div></div>
 
   <div class="listcta">
-    <div><h3>Run a tuition center or academy in Lahore?</h3><div>Get listed on Tutobridge for free. Fill in a short form and our team will check it and add you to the map. You can also apply for the ⭐ <a href="/notice-board/best-centers/">Best Learning Center</a> star.</div></div>
-    <button class="btn" id="openjoin">Register my Academy or Center</button>
+    <div><h3>Run a tuition center or academy in Lahore?</h3><div>Get listed on Tutobridge for free. Fill in a short form and our team will check it and add you to the map. You can also apply for the ⭐ <a href="/notice-board/best-centers/">Best Learning Center</a> star. <a href="/register-academy-lahore/">How registration works</a>.</div></div>
+    <div class="ctabtns"><button class="btn" id="openjoin">Register my Academy or Center</button><button class="btn" type="button" id="sharejoin" style="background:#fff">🔗 Share registration link</button></div>
   </div>
   <p class="muted small" style="margin-top:18px">Details come from each academy's website and public education directories, and can change. Please call the academy to confirm courses, timings and fees before you visit. Academies marked "From OpenStreetMap" come from the free community map and have not been checked by our team. Distances are straight-line. Spotted a mistake? Email support@tutobridge.com.</p>
 </div></section>
@@ -127,10 +128,8 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     <div class="sec">Academy owner</div>
     <label class="f">Owner's full name<input class="inp" name="owner_name" maxlength="80" required autocomplete="name"></label>
     <div class="grid2">
-      <label class="f">Owner's CNIC number <span class="help">Optional</span><input class="inp" name="owner_cnic" inputmode="numeric" maxlength="15" placeholder="35202-1234567-1" autocomplete="off"></label>
       <label class="f">Owner's contact number<input class="inp" name="owner_phone" type="tel" maxlength="16" required placeholder="03XX XXXXXXX" autocomplete="tel"></label>
     </div>
-    <div class="help">Your CNIC number is kept private and never shown publicly. It is used only to help keep students safe and to protect teachers' data.</div>
     <label class="chk"><input type="checkbox" name="show_phone"> Show this contact number to parents on the map</label>
     <div class="starbox">
       <label class="chk"><input type="checkbox" name="star_requested" id="jstar"> <span><b>⭐ Apply for Best Learning Center</b><br><span class="help">Our team checks your center and, if approved, shows it on the Notice Board and with a star on the map. Free during early access.</span></span></label>
@@ -144,7 +143,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
 </dialog>
 <section class="pblk seo"><div class="wrap"><h2>Tuition academies and centers across Lahore</h2><p>Compare tuition academies and learning centers in Lahore for Matric, FSc, O Level, A Level, MDCAT, ECAT and other courses. Type your area to see centers near you on the map, then filter by course and distance.</p><p>Run an academy? Use the Register my Academy or Education Center form so Lahore families can find you.</p><h3 style="margin:18px 0 8px">Popular tutor searches</h3><div class="rel"><a href="/home-tutor-lahore/">Home tutors in Lahore</a><a href="/tutors/montessori-lahore/">Montessori &amp; kids tutors</a><a href="/matric-fsc-tutor-lahore/">Matric &amp; FSc tutors</a><a href="/o-level-tutor-lahore/">O Level tutors</a><a href="/a-level-tutor-lahore/">A Level tutors</a><a href="/academies/">Academies &amp; centers</a></div><h2>Questions parents ask</h2><details><summary><h3>How do I find a tuition academy near me in Lahore?</h3></summary><p>Type your area, choose a distance and filter by course to see academies and centers near you.</p></details><details><summary><h3>Which courses do Lahore academies offer?</h3></summary><p>Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses.</p></details><details><summary><h3>How can I register my academy?</h3></summary><p>Use the Register my Academy or Education Center form on this page.</p></details></div></section>
 </main>
-<div id="site-footer"><nav aria-label="Site pages"><a href="/">Home</a> <a href="/tutors/">Find a tutor</a> <a href="/tutors/?mode=online">Online tutors</a> <a href="/tutors/?mode=home">Home tutors</a> <a href="/home-tutor-lahore/">Home tutor in Lahore</a> <a href="/tutors/montessori-lahore/">Montessori &amp; Primary tutors</a> <a href="/tutors/primary-lahore/">Primary tutors</a> <a href="/middle-school-tutor-lahore/">Middle school tutors</a> <a href="/matric-fsc-tutor-lahore/">Matric &amp; FSc tutors</a> <a href="/o-level-tutor-lahore/">O Level tutors</a> <a href="/a-level-tutor-lahore/">A Level tutors</a> <a href="/aitchison-prep-tutor-lahore/">Aitchison Prep tutors</a> <a href="/test-prep-tutor-lahore/">Test prep tutors</a> <a href="/quran-teacher-lahore/">Quran teachers</a> <a href="/tutors/sports-coaches-lahore/">Sports coaches in Lahore</a> <a href="/tutors/dha-lahore/">Tutors in DHA</a> <a href="/tutors/gulberg-lahore/">Tutors in Gulberg</a> <a href="/tutors/johar-town-lahore/">Tutors in Johar Town</a> <a href="/tutors/bahria-town-lahore/">Tutors in Bahria Town</a> <a href="/tutor-jobs-lahore/">Tutor jobs in Lahore</a> <a href="/jobs/">Work for Tutobridge</a> <a href="/notice-board/">Upcoming events</a> <a href="/notice-board/best-teachers/">Best Teachers in Lahore</a> <a href="/notice-board/best-centers/">Best Learning Centers</a> <a href="/tools/">AI Tool Magazine</a> <a href="/tools/lesson-planner/">Lesson Planner</a> <a href="/tools/cv-maker/">Free CV Maker</a> <a href="/resources/">Resources</a> <a href="/guides/">Guides</a> <a href="/blog/">Blog &amp; News</a> <a href="/subscriptions/">Subscriptions</a></nav></div>
+<div id="site-footer"><nav aria-label="Site pages"><a href="/">Home</a> <a href="/tutors/">Find a tutor</a> <a href="/tutors/?mode=online">Online tutors</a> <a href="/tutors/?mode=home">Home tutors</a> <a href="/register-academy-lahore/">Register your academy</a> <a href="/home-tutor-lahore/">Home tutor in Lahore</a> <a href="/tutors/montessori-lahore/">Montessori &amp; Primary tutors</a> <a href="/tutors/primary-lahore/">Primary tutors</a> <a href="/middle-school-tutor-lahore/">Middle school tutors</a> <a href="/matric-fsc-tutor-lahore/">Matric &amp; FSc tutors</a> <a href="/o-level-tutor-lahore/">O Level tutors</a> <a href="/a-level-tutor-lahore/">A Level tutors</a> <a href="/aitchison-prep-tutor-lahore/">Aitchison Prep tutors</a> <a href="/test-prep-tutor-lahore/">Test prep tutors</a> <a href="/quran-teacher-lahore/">Quran teachers</a> <a href="/tutors/sports-coaches-lahore/">Sports coaches in Lahore</a> <a href="/tutors/dha-lahore/">Tutors in DHA</a> <a href="/tutors/gulberg-lahore/">Tutors in Gulberg</a> <a href="/tutors/johar-town-lahore/">Tutors in Johar Town</a> <a href="/tutors/bahria-town-lahore/">Tutors in Bahria Town</a> <a href="/tutor-jobs-lahore/">Tutor jobs in Lahore</a> <a href="/jobs/">Work for Tutobridge</a> <a href="/notice-board/">Upcoming events</a> <a href="/notice-board/best-teachers/">Best Teachers in Lahore</a> <a href="/notice-board/best-centers/">Best Learning Centers</a> <a href="/tools/">AI Tool Magazine</a> <a href="/tools/lesson-planner/">Lesson Planner</a> <a href="/tools/cv-maker/">Free CV Maker</a> <a href="/resources/">Resources</a> <a href="/guides/">Guides</a> <a href="/blog/">Blog &amp; News</a> <a href="/subscriptions/">Subscriptions</a></nav></div>
 <script src="/assets/site.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -327,6 +326,16 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   });
   function openJoin() { if (dlg.open) return; if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); setTimeout(initMap, 60); }
   $('#openjoin').addEventListener('click', openJoin);
+  $('#sharejoin').addEventListener('click', function () {
+    var btn = this, url = 'https://tutobridge.com/academies/#list', text = 'Register your academy or education center on Tutobridge for free:';
+    function done(msg) { var o = btn.textContent; btn.textContent = msg; setTimeout(function () { btn.textContent = o; }, 2200); }
+    function copy() {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { done('✓ Link copied'); }, function () { window.prompt('Copy this link:', url); });
+      else window.prompt('Copy this link:', url);
+    }
+    if (navigator.share) navigator.share({ title: 'Register your academy on Tutobridge', text: text, url: url }).catch(function (e) { if (e && e.name !== 'AbortError') copy(); });
+    else copy();
+  });
   $('#list').addEventListener('click', function (e) {
     var l = e.target.closest('[data-join]'); if (!l) return;
     e.preventDefault(); var h = l.closest('.ac').querySelector('h3'); if (h && jf.academy_name) jf.academy_name.value = h.textContent; openJoin();
@@ -340,9 +349,6 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     if (location.hash === '#star') { $('#jstar').checked = true; syncStar(); openJoin(); }
   });
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  jf.owner_cnic.addEventListener('input', function () {
-    var d = this.value.replace(/\D/g, '').slice(0, 13); this.value = [d.slice(0, 5), d.slice(5, 12), d.slice(12)].filter(Boolean).join('-');
-  });
   var jmap = null, jpin = null;
   function initMap() {
     if (!window.L) return;
@@ -404,7 +410,6 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
       bad(jf.area, v('area').length < 2) && 'Enter your area.',
       bad(jf.address, v('address').length < 5) && 'Enter the full address.',
       bad(jf.owner_name, v('owner_name').length < 2) && "Enter the owner's name.",
-      bad(jf.owner_cnic, v('owner_cnic') && !/^\d{5}-\d{7}-\d$/.test(v('owner_cnic'))) && 'Enter the 13-digit CNIC number, like 35202-1234567-1, or leave it empty.',
       bad(jf.owner_phone, !/^(\+92|0)\d{9,10}$/.test(phone)) && 'Enter a Pakistani phone number, like 0300 1234567.',
       !jf.consent.checked && 'Please confirm that you own or manage this academy.'
     ].filter(Boolean);
@@ -419,7 +424,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
         method: 'POST', headers: { apikey: TB.KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ academy_name: v('academy_name'), classes: picked, subjects: v('subjects') || null, teachers_count: v('teachers_count'),
           area: v('area'), address: v('address'), lat: pos ? pos[0] : null, lng: pos ? pos[1] : null, website: v('website') || null,
-          owner_name: v('owner_name'), owner_cnic: v('owner_cnic') || null, owner_phone: v('owner_phone'), show_phone: jf.show_phone.checked, consent: true, star_requested: jf.star_requested.checked, star_reason: jf.star_requested.checked && v('star_reason') ? v('star_reason') : null })
+          owner_name: v('owner_name'), owner_phone: v('owner_phone'), show_phone: jf.show_phone.checked, consent: true, star_requested: jf.star_requested.checked, star_reason: jf.star_requested.checked && v('star_reason') ? v('star_reason') : null })
       });
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);

@@ -6,7 +6,7 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LINKS = [
  ("/", "Home"), ("/tutors/", "Find a tutor"), ("/tutors/?mode=online", "Online tutors"), ("/tutors/?mode=home", "Home tutors"),
- ("/academies/", "Academies / Centers near me"), ("/home-tutor-lahore/", "Home tutor in Lahore"),
+ ("/academies/", "Academies / Centers near me"), ("/register-academy-lahore/", "Register your academy"), ("/home-tutor-lahore/", "Home tutor in Lahore"),
  ("/tutors/montessori-lahore/", "Montessori & Primary tutors"), ("/tutors/primary-lahore/", "Primary tutors"),
  ("/middle-school-tutor-lahore/", "Middle school tutors"), ("/matric-fsc-tutor-lahore/", "Matric & FSc tutors"),
  ("/o-level-tutor-lahore/", "O Level tutors"), ("/a-level-tutor-lahore/", "A Level tutors"),
