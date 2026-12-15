@@ -104,7 +104,9 @@ for slug, (name, local, tip) in AREAS.items():
     for k, v in (('name="description"', desc), ('property="og:description"', desc), ('name="twitter:description"', desc), ('property="og:title"', title), ('name="twitter:title"', title)):
         head = re.sub(r"(<meta " + k + r' content=")[^"]*(")', lambda m: m[1] + html.escape(v) + m[2], head)
     head = head.replace(f"{SITE}/tutors/sports-coaches-lahore/", url)
-    lds = (ld({"@context": "https://schema.org", "@type": "Service", "name": h1, "url": url, "serviceType": "Tutoring", "provider": {"@id": SITE + "/#org", "@type": "Organization", "name": "Tutobridge"},
+    lds = (ld({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": url, "description": desc, "inLanguage": "en-PK",
+               "isPartOf": {"@type": "WebSite", "name": "Tutobridge", "url": SITE + "/"}})
+           + ld({"@context": "https://schema.org", "@type": "Service", "name": h1, "url": url, "serviceType": "Tutoring", "provider": {"@id": SITE + "/#org", "@type": "Organization", "name": "Tutobridge"},
                "areaServed": {"@type": "Place", "name": f"{name} Lahore"}, "hasOfferCatalog": catalog(list(ROW))})
            + ld(faq_ld(faq))
            + ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
