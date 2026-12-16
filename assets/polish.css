@@ -1,0 +1,24 @@
+/* Design polish: alignment, focus, gradients, highlights, shadows, quotes */
+@media screen{
+body{hanging-punctuation:first}
+/* one-line buttons */
+body :is(.btn,.chip,.door .acts a,.tcta a,.subtabs a){white-space:nowrap}
+/* keep a visible focus ring */
+body :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #15277A!important;outline-offset:2px}
+body :is(.door.t,.cta-band,footer,#features) :is(a,button,summary):focus-visible{outline-color:#FFC93C!important}
+/* highlight sticks out past the words */
+body .thero h1 em{padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* eased gradients */
+body .thero{background:linear-gradient(180deg,#EAF2FF 0%,#ECF3FF 15%,#F1F6FD 35%,#F8F9FB 60%,#FDFCF9 82%,#FFFDF8 100%)}
+body #features{background:linear-gradient(150deg,#15277A 0%,#192980 18%,#222A89 40%,#31309E 65%,#4234B1 84%,#5236C4 100%)}
+body .cta-band{background:linear-gradient(125deg,#15277A 0%,#192980 18%,#252A8C 40%,#372EA2 65%,#4733B6 84%,#5236C4 100%)}
+/* navy-tinted shadow instead of grey */
+body .ddm{box-shadow:0 14px 34px rgba(21,39,122,.16)}
+/* first screen shares one left edge */
+@media(min-width:821px){
+ body .doors-h{text-align:left}
+ body .tsearch form{max-width:1152px}
+}
+}
+
+@media screen{html:has(body .tnav){overflow-x:clip}}

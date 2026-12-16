@@ -18,7 +18,7 @@
 :root{--brand:#EFEEE8;--brandD:#E2E0D6;--soft:#F2F2F2;--ink:#15277A;--muted:#595959;--line:#E5E5E5;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:#fff;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh}
+body{background:#fff;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100vh;min-height:100svh}
 button,input,textarea,select{font:inherit;color:inherit}
 a{color:inherit}
 .hidden{display:none!important}
@@ -31,7 +31,7 @@ a{color:inherit}
 .top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
 .nb{border:0;background:none;padding:9px 13px;border-radius:12px;font-weight:800;font-size:calc(14px * var(--fs,1));cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none}
 .nb:hover{background:var(--soft)}.nb.on{background:var(--brand)}
-.nb .dot{min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.nb .dot{min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
 @media(max-width:640px){.nb .tx{display:none}.nb{padding:9px 11px;font-size:calc(18px * var(--fs,1))}}
 
 /* layout */
@@ -132,7 +132,7 @@ textarea.inp{resize:vertical;min-height:84px}
 .leaflet-popup-content{font-family:"Plus Jakarta Sans",system-ui,sans-serif;margin:12px 14px}
 .leaflet-popup-content .btn{margin-top:8px;width:100%;min-height:38px;font-size:calc(13px * var(--fs,1))}
 .locmap{height:220px;margin-top:10px;border:2px solid var(--ink);border-radius:16px;overflow:hidden;z-index:0;background:#F3F2EC}
-.locmap .leaflet-control-attribution{font-size:9px}
+.locmap .leaflet-control-attribution{font-size:12px}
 .mpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--brand);border:2.5px solid var(--ink);display:grid;place-items:center}
 .mpin span{transform:rotate(45deg);font-size:calc(13px * var(--fs,1))}
 .mpin.req{background:#fff}.mpin.me{background:var(--ink)}.mpin.me span{color:#fff}
@@ -144,13 +144,13 @@ textarea.inp{resize:vertical;min-height:84px}
 .stat .l{font-size:12px;font-weight:700;color:var(--muted)}.stat .v{font-size:calc(22px * var(--fs,1));font-weight:800;margin-top:4px}
 
 /* chat */
-.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 150px);min-height:420px;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
+.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:420px;border:1.5px solid var(--line);border-radius:22px;overflow:hidden}
 .chathead{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1.5px solid var(--line)}
 .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px;background:#fafafa}
 .bub{max-width:76%;padding:9px 13px;border-radius:18px;font-size:calc(14.5px * var(--fs,1));line-height:1.4;white-space:pre-wrap;word-wrap:break-word;animation:rise .3s var(--ease)}
 .bub.me{align-self:flex-end;background:var(--brand);border-bottom-right-radius:6px}
 .bub.them{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:6px}
-.bub time{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+.bub time{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .sendbar{display:flex;gap:8px;padding:10px;border-top:1.5px solid var(--line);background:#fff}
 .sendbar textarea{flex:1;min-height:46px;max-height:120px;resize:none}
 .convo{display:flex;gap:12px;align-items:center;padding:13px;border-radius:18px;cursor:pointer;border:1.5px solid var(--line);margin-bottom:10px;background:#fff;width:100%;text-align:left}
@@ -218,6 +218,11 @@ footer.ft a{text-decoration:none;font-weight:700}
 @media(max-width:599px){:root{--fs:.9}body{font-size:calc(16px * var(--fs,1))}input,select,textarea{font-size:16px!important}}
 </style>
 <link rel="stylesheet" href="/assets/app-theme.css">
+<link rel="stylesheet" href="/assets/polish.css">
+<meta property="og:title" content="Tutobridge | Tutors and teachers in Lahore">
+<meta property="og:description" content="Find a tutor or register as a teacher on Tutobridge.">
+<meta property="og:image" content="https://tutobridge.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="top"><div class="in">
