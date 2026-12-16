@@ -11,9 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_sitemap.py
+      - run: python3 scripts/build_search.py
       - run: |
-          git diff --quiet sitemap.xml && exit 0
+          git diff --quiet sitemap.xml data/search-index.json && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rebuild sitemap" sitemap.xml
+          git commit -m "Rebuild sitemap and search index" sitemap.xml data/search-index.json
           git push

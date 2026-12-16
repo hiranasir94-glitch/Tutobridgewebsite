@@ -67,7 +67,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
 .jf .hp{position:absolute;left:-9999px}
 .ac .lock{border:1.5px dashed #bbb;border-radius:12px;padding:9px 12px;font-size:calc(13px * var(--fs,1));color:var(--muted);display:flex;gap:8px;align-items:center}
 .ac .lock span{filter:blur(3.5px);user-select:none}
-.starbox{border:2px solid var(--ink);background:#F6F5F0;border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.ac.star{border-color:#C9961A;background:#FFF8E1;box-shadow:0 0 0 3px rgba(255,201,60,.55),0 6px 0 #C9961A}.starsec{background:#FFF1D6;border:2px solid #C9961A;border-radius:24px;padding:16px 16px 6px;margin:0 0 26px}.starsec h2{margin:0 0 4px}.starsec p{margin:0 0 12px}.lcsec{margin:0 0 12px}.starbox{border:2px solid var(--ink);background:#F6F5F0;border-radius:14px;padding:10px 12px;display:grid;gap:8px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find a tuition academy near me in Lahore?", "acceptedAnswer": {"@type": "Answer", "text": "Type your area, choose a distance and filter by course to see academies and centers near you."}}, {"@type": "Question", "name": "Which courses do Lahore academies offer?", "acceptedAnswer": {"@type": "Answer", "text": "Academies on Tutobridge offer Matric, FSc, ICS, O Level, A Level, MDCAT, ECAT and more. Each listing shows its courses."}}, {"@type": "Question", "name": "How can I register my academy?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Register my Academy or Education Center form on this page."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tutobridge.com/"}, {"@type": "ListItem", "position": 2, "name": "Academies in Lahore", "item": "https://tutobridge.com/academies/"}]}</script>
 <style>.seo p{max-width:760px;line-height:1.65;margin:0 0 12px}.seo h2{margin-bottom:12px}.seo .rel{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.seo .rel a{border:2px solid var(--ink);border-radius:999px;padding:7px 13px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:calc(14px * var(--fs,1))}.seo details{background:#fff;border:2px solid var(--ink);border-radius:18px;margin-bottom:10px;padding:0 16px}.seo summary{cursor:pointer;font-weight:800;padding:14px 0}.seo summary h3{display:inline;font-size:inherit;margin:0}.seo details p{margin:0 0 14px}</style>
@@ -229,16 +229,18 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     });
     list.forEach(function (x) { x._d = center && x.lat != null ? km(center, [x.lat, x.lng]) : null; });
     if (center) list.sort(function (a, b) { return a._d - b._d; });
-    return list;
+    /* Star centers first, then centers approved by Tutobridge, then the starter list. */
+    var rank = function (x) { return x.star ? 0 : x.mine ? 1 : 2; };
+    return list.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; }).map(function (z) { return z[0]; });
   }
 
   function card(x) {
     var maps = x.verified && !x.exact ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.name.replace(/ – .*/, '') + ', ' + x.address)
       : 'https://www.google.com/maps/search/?api=1&query=' + x.lat + ',' + x.lng;
     var fix = 'mailto:support@tutobridge.com?subject=' + encodeURIComponent('Academy listing: ' + x.name);
-    return '<article class="ac"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>' + esc(x.name) + '</h3>' +
+    return '<article class="ac' + (x.star ? ' star' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3>' + esc(x.name) + '</h3>' +
       (x._d != null ? '<span class="dist">' + (x._d < 1 ? (Math.round(x._d * 10) * 100 || 100) + ' m' : x._d.toFixed(1) + ' km') + '</span>' : '') + '</div>' +
-      '<div class="pills">' + (x.star ? '<a class="pill ink" href="/notice-board/best-centers/" style="text-decoration:none">⭐ Best Learning Center</a>' : '') + (x.verified ? '<span class="pill ink">✓ Checked by Tutobridge</span>' : '<span class="pill">From OpenStreetMap</span>') +
+      '<div class="pills">' + (x.star ? '<a class="pill ink" href="/notice-board/best-centers/" style="text-decoration:none">⭐ Star center</a>' : '') + (x.verified ? '<span class="pill ink">✓ Checked by Tutobridge</span>' : '<span class="pill">From OpenStreetMap</span>') +
       (x.area ? '<span class="pill lime">📍 ' + esc(x.area) + '</span>' : '') + (x.types || []).map(function (t) { return '<span class="pill">' + TYPE[t] + '</span>'; }).join('') +
       (x.since ? '<span class="pill">Since ' + x.since + '</span>' : '') + (x.teachers ? '<span class="pill">👩‍🏫 ' + esc(x.teachers) + '</span>' : '') + '</div>' +
       (x.offers ? '<div><b>Courses:</b> ' + esc(x.offers.join(', ')) + '</div>' : '') + (x.why ? '<div class="small"><b>Why it stands out:</b> ' + esc(x.why) + '</div>' : '') +
@@ -263,7 +265,9 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
       $('#count').innerHTML = center ? '<b>' + list.length + '</b> academ' + (list.length === 1 ? 'y' : 'ies') + ' within ' + $('#rad').value + ' km of ' + esc(center.label) + ', closest first'
         : 'Showing academies checked by our team. Tap <b>Near me</b> or type your area to see every academy around you.';
     }
-    $('#list').innerHTML = list.length ? '<div class="alist">' + list.map(card).join('') + '</div>'
+    var stars = list.filter(function (x) { return x.star; }), rest = list.filter(function (x) { return !x.star; });
+    $('#list').innerHTML = list.length ? (stars.length ? '<section class="starsec"><h2>⭐ Star centers</h2><p class="small">Learning centers checked and awarded a star by Tutobridge. <a href="/notice-board/best-centers/">How a center gets a star →</a></p><div class="alist">' + stars.map(card).join('') + '</div></section>' : '') +
+        (rest.length ? (stars.length ? '<h2 class="lcsec">Learning centers in Lahore</h2>' : '') + '<div class="alist">' + rest.map(card).join('') + '</div>' : '')
       : '<div class="empty"><b>🔎</b>No academies found here yet. Try a bigger distance or a nearby area, or <a href="/tutors/">find a tutor</a> instead.</div>';
   }
 
@@ -289,7 +293,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   Promise.all([fetch('/data/academies.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }), approved]).then(function (res) {
     curated = (res[0].academies || []).concat((res[1] || []).map(function (a) {
       return { name: a.academy_name, area: a.area, address: a.address, phone: a.phone || '', website: a.website || '', offers: a.classes.concat(a.subjects ? [a.subjects] : []),
-        types: GROUP(a.classes), lat: a.lat, lng: a.lng, exact: a.lat != null, teachers: TEACH[a.teachers_count] || a.teachers_count + ' teachers', verified: true, star: a.is_star, why: a.star_reason };
+        types: GROUP(a.classes), lat: a.lat, lng: a.lng, exact: a.lat != null, teachers: TEACH[a.teachers_count] || a.teachers_count + ' teachers', verified: true, mine: true, star: a.is_star, why: a.star_reason };
     }));
     draw();
   })
@@ -445,5 +449,6 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
   });
 })();
 </script>
+<script src="/assets/search.js" defer></script>
 </body>
 </html>

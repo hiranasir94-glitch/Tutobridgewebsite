@@ -368,7 +368,7 @@ const ADMIN_PANES = {
       const shown = rows.filter((r) => r.status === tab);
       $('#aclist', p).innerHTML = shown.length ? `<div class="tgrid">${shown.map((x) => `<div class="card">
         <div class="row"><b class="grow" style="font-size:17px">${x.is_star ? '⭐ ' : ''}${esc(x.academy_name)}</b>${statusPill(x.status)}</div>
-        ${x.is_star ? '<span class="pill ink">⭐ Best Learning Center</span>' : x.star_requested ? '<span class="pill lime">⭐ Applied for the star</span>' : ''}
+        ${x.is_star ? '<span class="pill ink">⭐ Star center</span>' : x.star_requested ? '<span class="pill lime">⭐ Applied for the star</span>' : ''}
         <div class="small muted">Submitted ${fmtTime(x.created_at)}</div>
         <div class="tc-line"><i>📚</i><span>${esc(x.classes.join(', '))}${x.subjects ? ' · ' + esc(x.subjects) : ''}</span></div>
         <div class="tc-line"><i>👩‍🏫</i><span>${esc(TEACH[x.teachers_count] || `${x.teachers_count} teachers`)}</span></div>
@@ -379,9 +379,9 @@ const ADMIN_PANES = {
           <div class="tc-line"><i>👤</i><span>${esc(x.owner_name)}</span></div>
           ${x.owner_cnic ? `<div class="tc-line"><i>🪪</i><span>CNIC: <b>${esc(x.owner_cnic)}</b></span></div>` : ''}
           <div class="tc-line"><i>📞</i><span><a href="tel:${esc(x.owner_phone.replace(/[^0-9+]/g, ''))}">${esc(x.owner_phone)}</a> · <a href="https://wa.me/${toIntl(x.owner_phone)}" target="_blank" rel="noopener">WhatsApp</a> ${x.show_phone ? '· shown to parents' : '· hidden from parents'}</span></div></div>
-        <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve</button>` : ''}
+        <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve (no star)</button>` : ''}
           ${x.status !== 'rejected' ? `<button class="btn out sm" data-acset="rejected" data-id="${x.id}">${x.status === 'approved' ? 'Remove from map' : 'Reject'}</button>` : ''}
-          ${x.is_star ? `<button class="btn out sm" data-acstar="0" data-id="${x.id}">Remove ⭐ star</button>` : x.status !== 'rejected' ? `<button class="btn sm" data-acstar="1" data-id="${x.id}" style="background:#15277A;color:#EFEEE8">⭐ Make Best Learning Center</button>` : ''}</div></div>`).join('')}</div>`
+          ${x.is_star ? `<button class="btn out sm" data-acstar="0" data-id="${x.id}">Remove ⭐ star</button>` : x.status !== 'rejected' ? `<button class="btn sm" data-acstar="1" data-id="${x.id}" style="background:#15277A;color:#EFEEE8">${x.status !== 'approved' ? '⭐ Approve as Star center' : '⭐ Make Star center'}</button>` : ''}</div></div>`).join('')}</div>`
         : '<div class="empty"><b>🏫</b><span class="muted">Nothing here.</span></div>';
     };
     const load = async () => {
@@ -397,11 +397,11 @@ const ADMIN_PANES = {
       const st = e.target.closest('[data-acstar]');
       if (st) {
         const on = st.dataset.acstar === '1', now = new Date().toISOString();
-        if (on && !(await confirmBox('Star this center?', 'It will be approved and shown on the Notice Board under Best Learning Centers, with a ⭐ on the map.', 'Star it'))) return;
+        if (on && !(await confirmBox('Star this center?', 'It will be approved, shown at the top of Learning centers in Lahore in a highlighted Star centers section, and listed on the Notice Board under Best Learning Centers.', 'Star it'))) return;
         setBusy(st, true, '...');
         const { error } = await sb.from('academy_submissions').update(on ? { is_star: true, starred_at: now, status: 'approved', reviewed_at: now } : { is_star: false, starred_at: null }).eq('id', st.dataset.id);
         if (error) { setBusy(st, false); return toast(errText(error), true); }
-        toast(on ? 'Starred. It now shows under Best Learning Centers.' : 'Star removed.');
+        toast(on ? 'Star center added. It now shows at the top of Learning centers.' : 'Star removed.');
         return load();
       }
       const b = e.target.closest('[data-acset]');
