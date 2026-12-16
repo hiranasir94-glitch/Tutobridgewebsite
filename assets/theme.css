@@ -32,6 +32,7 @@ body .pill.lime{background:var(--t,#FFF0C2)}
 body .btn:not(.out){background:var(--sun)}
 body .btn:not(.out):hover{background:#FFD666}
 body .subtabs a.on{background:var(--sun)}
+body .subtabs a.hot{background:var(--sun);border-color:#C9961A}
 body .note{background:#EEF5FF;border-color:var(--sky)}
 body .cta-band{border:0;background:linear-gradient(125deg,#15277A,#5236C4)}
 /* footer */
