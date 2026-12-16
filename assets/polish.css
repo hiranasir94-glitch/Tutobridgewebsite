@@ -22,3 +22,26 @@ body .ddm{box-shadow:0 14px 34px rgba(21,39,122,.16)}
 }
 
 @media screen{html:has(body .tnav){overflow-x:clip}}
+
+/* Calm version: navy and cream, one yellow accent for actions */
+@media screen{
+:root{--coral:#15277A;--violet:#15277A;--mint:#15277A;--sky:#15277A;--pink:#15277A}
+body .doors::before,body .doors::after,body :is(.phero,body>.hero)::before,body :is(.phero,body>.hero)::after{display:none}
+body .doors,body :is(.phero,body>.hero){background:#EFEEE8}
+body .thero{background:#FFFDF8}
+body .door .k{color:#FFC93C}
+body .door.p .k{color:#15277A}
+body .door .tags span:nth-child(n){background:#EFEEE8;color:#15277A}
+body :is(.grid,.board,.posts,.how,.paths,.packs,.g2,.free,#teach .two,.kwg,.steps4,.tiles,.fg,.pgrid,.chipsrow)>:nth-child(n){--a:#15277A;--t:#EFEEE8}
+body :is(.card,.post),body :is(#teach .aud,.kwg .aud,.step,.pcard),body #app .card:nth-of-type(n),body #who .two .aud:nth-child(n){border:1.5px solid #E2E0D6}
+body #features .fc{border-bottom:0}
+body .step .n{color:#fff}
+body section.pblk.soft:nth-of-type(n),body :is(#teach,#how,#levels,#who,#educators,#subjects,#areas,#cvmaker,#contact){background:#F6F5F0}
+body :is(#tutors,#levels,#subjects,#who){background:#FFFDF8}
+body #problem .aud.o{background:#EFEEE8}
+body #features,body .cta,body .cta-band{background:#15277A}
+body .trust span{box-shadow:none;border:1.5px solid #E2E0D6}
+body .stores .stb:first-of-type{background:#FFC93C}
+body .thero .eyebrow{background:#15277A;color:#fff}
+body .ddm a.hot{background:#EFEEE8}
+}
