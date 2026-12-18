@@ -595,9 +595,16 @@ ROUTES.admin = () => {
   };
 };
 
+async function sendStarWelcome(id) {
+  try {
+    const { data, error } = await sb.functions.invoke('star-teacher-welcome', { body: { teacher_id: id } });
+    if (error || !data || data.error) return 'failed';
+    return data.sent ? 'sent' : 'skipped';
+  } catch (e) { return 'failed'; }
+}
 async function adminTeachers(a) {
   let tab = 'pending';
-  a.innerHTML = `<p class="muted">Verify teachers so parents can find them, and mark Star Teachers.</p>
+  a.innerHTML = `<p class="muted">Verify teachers so parents can find them. Use “Verify + ★ Star” to make a teacher a Star Teacher: they appear on the website homepage and get a welcome email.</p>
     <div class="seg" id="tabs" style="margin:8px 0 14px"></div><div id="list"><div class="spin"></div></div>`;
   let rows = [];
   const draw = () => {
@@ -616,7 +623,7 @@ async function adminTeachers(a) {
         ${t.v.cv_doc_url ? `<button class="btn out sm" data-doc="${esc(t.v.cv_doc_url)}">🧾 CV</button>` : '<span class="pill">No CV</span>'}
         ${t.degree_doc_url ? `<button class="btn out sm" data-doc="${esc(t.degree_doc_url)}">🎓 Degree</button>` : '<span class="pill">No degree</span>'}
         ${(t.v.other_doc_urls || []).map((d, i) => `<button class="btn out sm" data-doc="${esc(d)}">📄 Document ${i + 1}</button>`).join('')}</div>
-      <div class="row wrap" style="margin-top:10px">${t.verification_status !== 'verified' ? `<button class="btn sm" data-set="verified" data-id="${t.id}">✓ Verify</button>` : ''}
+      <div class="row wrap" style="margin-top:10px">${t.verification_status !== 'verified' ? `<button class="btn sm" data-set="verified" data-id="${t.id}">✓ Verify</button><button class="btn sm" data-setstar="1" data-id="${t.id}">✓ Verify + ★ Star</button>` : ''}
         ${t.verification_status !== 'rejected' ? `<button class="btn out sm" data-set="rejected" data-id="${t.id}">Reject</button>` : ''}
         ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove ★' : '★ Make Star'}</button>` : ''}</div></div>`).join('')}</div>`
       : '<div class="empty"><b>🎉</b><span class="muted">Nothing here.</span></div>';
@@ -641,14 +648,18 @@ async function adminTeachers(a) {
       if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
       return;
     }
-    const s = e.target.closest('[data-set]'), st = e.target.closest('[data-star]');
-    if (s || st) {
-      const btn = s || st;
+    const s = e.target.closest('[data-set]'), st = e.target.closest('[data-star]'), vs = e.target.closest('[data-setstar]');
+    if (s || st || vs) {
+      const btn = s || st || vs;
       setBusy(btn, true, '...');
-      const patch = s ? { verification_status: s.dataset.set } : { is_star_teacher: st.dataset.star === '1' };
+      const patch = s ? { verification_status: s.dataset.set } : vs ? { verification_status: 'verified', is_star_teacher: true } : { is_star_teacher: st.dataset.star === '1' };
       const { error } = await sb.from('teacher_profiles').update(patch).eq('id', btn.dataset.id);
       if (error) { setBusy(btn, false); return toast(errText(error), true); }
-      toast('Saved.');
+      if (patch.is_star_teacher === true) {
+        /* Becoming a Star Teacher sends the welcome email (once per teacher). The star is saved even if the email fails. */
+        const mail = await sendStarWelcome(btn.dataset.id);
+        toast(mail === 'sent' ? 'Saved. Star Teacher welcome email sent.' : mail === 'skipped' ? 'Saved. Welcome email was already sent before.' : 'Saved as Star Teacher, but the welcome email could not be sent yet.', mail === 'failed');
+      } else toast('Saved.');
       load();
     }
   });
