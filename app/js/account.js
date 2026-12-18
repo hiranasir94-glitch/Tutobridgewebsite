@@ -625,7 +625,8 @@ async function adminTeachers(a) {
         ${(t.v.other_doc_urls || []).map((d, i) => `<button class="btn out sm" data-doc="${esc(d)}">📄 Document ${i + 1}</button>`).join('')}</div>
       <div class="row wrap" style="margin-top:10px">${t.verification_status !== 'verified' ? `<button class="btn sm" data-set="verified" data-id="${t.id}">✓ Verify</button><button class="btn sm" data-setstar="1" data-id="${t.id}">✓ Verify + ★ Star</button>` : ''}
         ${t.verification_status !== 'rejected' ? `<button class="btn out sm" data-set="rejected" data-id="${t.id}">Reject</button>` : ''}
-        ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove ★' : '★ Make Star'}</button>` : ''}</div></div>`).join('')}</div>`
+        ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove ★' : '★ Make Star'}</button>` : ''}
+        ${t.verification_status === 'verified' && t.is_star_teacher ? `<button class="btn out sm" data-hp="${t.id}">✎ Homepage profile</button>` : ''}</div><div class="hpform" data-hpbox="${t.id}"></div></div>`).join('')}</div>`
       : '<div class="empty"><b>🎉</b><span class="muted">Nothing here.</span></div>';
   };
   const load = async () => {
@@ -633,7 +634,9 @@ async function adminTeachers(a) {
     if (error) { $('#list', a).innerHTML = `<p>${esc(errText(error))}</p>`; return; }
     const ver = await sb.from('teacher_verification').select('*');
     const byId = Object.fromEntries((ver.data || []).map((x) => [x.id, x]));
-    rows = (data || []).map((r) => ({ ...r, v: byId[r.id] || {} }));
+    const hpq = await sb.from('teacher_homepage_profile').select('*');
+    const hpById = Object.fromEntries((hpq.data || []).map((x) => [x.teacher_id, x]));
+    rows = (data || []).map((r) => ({ ...r, v: byId[r.id] || {}, hp: hpById[r.id] || null }));
     draw();
   };
   await load();
@@ -646,6 +649,37 @@ async function adminTeachers(a) {
       const { data, error } = await sb.storage.from('teacher_documents').createSignedUrl(d.dataset.doc, 600);
       if (error) { w?.close(); return toast(errText(error), true); }
       if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+      return;
+    }
+    const hpb = e.target.closest('[data-hp]');
+    if (hpb) {
+      const box = a.querySelector(`[data-hpbox="${hpb.dataset.hp}"]`), t = rows.find((r) => r.id === hpb.dataset.hp);
+      if (!box || !t) return;
+      if (box.innerHTML) { box.innerHTML = ''; return; }
+      const h = t.hp || {};
+      const f = (k, label, val, ph, area) => `<label class="small muted" style="display:block;margin-top:8px">${label}</label>${area ? `<textarea class="t" data-hpf="${k}" rows="3" maxlength="300" placeholder="${ph}">${esc(val)}</textarea>` : `<input class="t" data-hpf="${k}" maxlength="200" placeholder="${ph}" value="${esc(val)}">`}`;
+      box.innerHTML = `<div class="card" style="margin-top:12px;background:#fff"><b>Homepage profile</b><div class="small muted">This is exactly what appears on the website homepage for this teacher. Leave a box empty to hide that line. Subjects, areas and experience start from the teacher's own profile, and you can change them here without changing their account.</div>
+        ${f('headline', 'Specialty / headline (e.g. Taekwondo coach)', h.headline || '', 'Taekwondo coach')}
+        ${f('subjects_shown', 'Subjects or skills (separate with commas)', h.subjects_shown ?? (t.subjects || []).join(', '), 'Taekwondo, Self-defence, Fitness')}
+        ${f('experience_shown', 'Experience', h.experience_shown ?? (t.years_experience != null ? `${t.years_experience} years` : ''), '8 years, black belt')}
+        ${f('ages', 'Ages or classes taught', h.ages || '', 'Ages 5 to 15')}
+        ${f('areas_shown', 'Areas (separate with commas)', h.areas_shown ?? (t.neighborhoods || []).join(', '), 'DHA, Jubilee Town')}
+        ${f('achievements', 'Qualifications or achievements', h.achievements || '', 'National level medalist', true)}
+        ${f('about', 'Short introduction', h.about || '', 'A line or two parents will see', true)}
+        <div class="row wrap" style="margin-top:12px"><button class="btn sm" data-hpsave="${t.id}">Save homepage profile</button><button class="btn out sm" data-hp="${t.id}">Close</button></div></div>`;
+      return;
+    }
+    const hps = e.target.closest('[data-hpsave]');
+    if (hps) {
+      const box = a.querySelector(`[data-hpbox="${hps.dataset.hpsave}"]`), row = { teacher_id: hps.dataset.hpsave, updated_at: new Date().toISOString() };
+      box.querySelectorAll('[data-hpf]').forEach((i) => { row[i.dataset.hpf] = i.value.trim() || null; });
+      setBusy(hps, true, '...');
+      const { error } = await sb.from('teacher_homepage_profile').upsert(row);
+      setBusy(hps, false);
+      if (error) return toast(errText(error), true);
+      toast('Saved. The homepage will show this within a minute.');
+      const t = rows.find((r) => r.id === row.teacher_id); if (t) t.hp = row;
+      box.innerHTML = '';
       return;
     }
     const s = e.target.closest('[data-set]'), st = e.target.closest('[data-star]'), vs = e.target.closest('[data-setstar]');
