@@ -283,7 +283,7 @@ ROUTES.terms = () => {
 
 /* ------------------------------------------------------------------ admin review (admins only; enforced by RLS) */
 /* ------------------------------------------------------------------ admin panel */
-const ADMIN_TABS = [['overview', '📊 Overview'], ['teachers', '🧑‍🏫 Teachers'], ['users', '👥 Users'], ['bookings', '📅 Bookings'], ['requests', '📝 Requests'], ['academies', '🏫 Academies'], ['jobs', '💼 Jobs'], ['resources', '📚 Resources']];
+const ADMIN_TABS = [['overview', '📊 Overview'], ['teachers', '🧑‍🏫 Teachers'], ['users', '👥 Users'], ['connections', '🤝 Connections'], ['bookings', '📅 Bookings'], ['requests', '📝 Requests'], ['academies', '🏫 Academies'], ['jobs', '💼 Jobs'], ['resources', '📚 Resources']];
 let ADMIN_TAB = 'overview';
 function stat(n, label) { return `<div class="card center"><div style="font-size:30px;font-weight:800">${n}</div><div class="small muted">${label}</div></div>`; }
 function table(cols, rows) {
@@ -344,6 +344,29 @@ const ADMIN_PANES = {
     };
     $('#uq', p).oninput = (e) => { q = e.target.value; draw(); };
     $('#uf', p).onclick = (e) => { const b = e.target.closest('[data-uf]'); if (!b) return; f = b.dataset.uf; $$('[data-uf]', p).forEach((x) => x.classList.toggle('on', x === b)); draw(); };
+    draw();
+  },
+  async connections(p) {
+    const { data, error } = await sb.rpc('admin_connections');
+    if (error) throw error;
+    const rows = data || [];
+    const chats = rows.filter((x) => x.chat_started).length;
+    const talking = rows.filter((x) => Number(x.messages_from_parent) > 0 && Number(x.messages_from_teacher) > 0).length;
+    const tAll = new Set(rows.map((x) => x.teacher_id)).size, pAll = new Set(rows.map((x) => x.parent_id)).size;
+    let q = '';
+    p.innerHTML = `<div class="tgrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${stat(rows.length, 'Parent–teacher connections')}${stat(chats, 'Chats started')}${stat(talking, 'Both sides replied')}${stat(pAll, 'Parents connecting')}${stat(tAll, 'Teachers connected')}</div>
+      <p class="small muted" style="margin:14px 0 8px">Who is connecting with whom. Message text is private and is not shown here, only counts and dates.</p>
+      <input class="inp" id="cq" placeholder="Search parent or teacher name" style="margin-bottom:12px"><div id="ct"></div>`;
+    const draw = () => {
+      const s = q.toLowerCase();
+      const shown = rows.filter((x) => !s || [x.parent_name, x.teacher_name].some((v) => String(v || '').toLowerCase().includes(s)));
+      $('#ct', p).innerHTML = `<p class="small muted">${shown.length} of ${rows.length} connections</p>` + table(['Connected', 'Parent', 'Teacher', 'Messages (parent / teacher)', 'Last message', 'Bookings'],
+        shown.map((x) => [fmtDate(x.connected_at), `<b>${esc(x.parent_name || '—')}</b>${x.parent_phone ? `<br><a class="small" href="https://wa.me/${toIntl(x.parent_phone)}" target="_blank" rel="noopener">${esc(x.parent_phone)}</a>` : ''}`,
+          `<b>${esc(x.teacher_name || '—')}</b>${x.teacher_phone ? `<br><a class="small" href="https://wa.me/${toIntl(x.teacher_phone)}" target="_blank" rel="noopener">${esc(x.teacher_phone)}</a>` : ''}`,
+          x.chat_started ? `${x.messages_total} (${x.messages_from_parent} / ${x.messages_from_teacher})` : 'No chat', fmtDate(x.last_message_at),
+          Number(x.bookings_total) ? `${x.bookings_total} ${statusPill(x.latest_booking_status)}` : '—']));
+    };
+    $('#cq', p).oninput = (e) => { q = e.target.value; draw(); };
     draw();
   },
   async bookings(p) {
