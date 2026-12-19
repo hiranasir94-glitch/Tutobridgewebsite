@@ -370,6 +370,7 @@ const ADMIN_PANES = {
         <div class="row"><b class="grow" style="font-size:17px">${x.is_star ? '⭐ ' : ''}${esc(x.academy_name)}</b>${statusPill(x.status)}</div>
         ${x.is_star ? '<span class="pill ink">⭐ Star center</span>' : x.star_requested ? '<span class="pill lime">⭐ Applied for the star</span>' : ''}
         <div class="small muted">Submitted ${fmtTime(x.created_at)}</div>
+        <div class="tc-line"><i>${x.is_star && x.status === 'approved' ? '⭐' : '🏠'}</i><span><b>Homepage:</b> ${x.is_star && x.status === 'approved' ? 'shown in Star Academies and Centers' : 'not shown'} · <b>Public map:</b> ${x.status === 'approved' ? 'yes' : 'no'}</span></div>
         <div class="tc-line"><i>📚</i><span>${esc(x.classes.join(', '))}${x.subjects ? ' · ' + esc(x.subjects) : ''}</span></div>
         <div class="tc-line"><i>👩‍🏫</i><span>${esc(TEACH[x.teachers_count] || `${x.teachers_count} teachers`)}</span></div>
         <div class="tc-line"><i>📍</i><span>${esc(x.area)} · ${esc(x.address)} ${x.lat != null ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}">(pin)</a>` : ''}</span></div>
@@ -381,7 +382,7 @@ const ADMIN_PANES = {
           <div class="tc-line"><i>📞</i><span><a href="tel:${esc(x.owner_phone.replace(/[^0-9+]/g, ''))}">${esc(x.owner_phone)}</a> · <a href="https://wa.me/${toIntl(x.owner_phone)}" target="_blank" rel="noopener">WhatsApp</a> ${x.show_phone ? '· shown to parents' : '· hidden from parents'}</span></div></div>
         <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve (no star)</button>` : ''}
           ${x.status !== 'rejected' ? `<button class="btn out sm" data-acset="rejected" data-id="${x.id}">${x.status === 'approved' ? 'Remove from map' : 'Reject'}</button>` : ''}
-          ${x.is_star ? `<button class="btn out sm" data-acstar="0" data-id="${x.id}">Remove ⭐ star</button>` : x.status !== 'rejected' ? `<button class="btn sm" data-acstar="1" data-id="${x.id}" style="background:#15277A;color:#EFEEE8">${x.status !== 'approved' ? '⭐ Approve as Star center' : '⭐ Make Star center'}</button>` : ''}</div></div>`).join('')}</div>`
+          ${x.is_star ? `<button class="btn out sm" data-acstar="0" data-id="${x.id}">Remove from homepage</button>` : x.status !== 'rejected' ? `<button class="btn sm" data-acstar="1" data-id="${x.id}" style="background:#15277A;color:#EFEEE8">${x.status !== 'approved' ? '⭐ Approve and show on homepage' : '⭐ Show on homepage'}</button>` : ''}</div></div>`).join('')}</div>`
         : '<div class="empty"><b>🏫</b><span class="muted">Nothing here.</span></div>';
     };
     const load = async () => {
@@ -603,40 +604,51 @@ async function sendStarWelcome(id) {
   } catch (e) { return 'failed'; }
 }
 async function adminTeachers(a) {
-  let tab = 'pending';
-  a.innerHTML = `<p class="muted">Verify teachers so parents can find them. Use “Verify + ★ Star” to make a teacher a Star Teacher: they appear on the website homepage and get a welcome email.</p>
+  let tab = 'all';
+  a.innerHTML = `<p class="muted">Everyone who registered as a teacher, with contact details. Verify teachers so parents can find them. Use “Verify + ★ Star” to show a teacher on the website homepage (they also get a welcome email). Contact details are private and only you can see them.</p>
     <div class="seg" id="tabs" style="margin:8px 0 14px"></div><div id="list"><div class="spin"></div></div>`;
   let rows = [];
   const draw = () => {
     const n = (s) => rows.filter((r) => r.verification_status === s).length;
-    $('#tabs', a).innerHTML = ['pending', 'verified', 'rejected'].map((s) => `<button data-tab="${s}" class="${tab === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)} ${n(s)}</button>`).join('');
-    const shown = rows.filter((r) => r.verification_status === tab);
+    $('#tabs', a).innerHTML = [['all', 'All registered'], ['incomplete', 'Profile not finished'], ['pending', 'Pending'], ['verified', 'Verified'], ['rejected', 'Rejected']].map(([s, l]) => `<button data-tab="${s}" class="${tab === s ? 'on' : ''}">${l} ${s === 'all' ? rows.length : n(s)}</button>`).join('');
+    const shown = tab === 'all' ? rows : rows.filter((r) => r.verification_status === tab);
     $('#list', a).innerHTML = shown.length ? `<div class="tgrid">${shown.map((t) => `<div class="card ${t.is_star_teacher ? 'star' : ''}">
-      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow"><b>${esc(t.profiles?.full_name)}</b><div class="small muted">${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}</div></div></div>
-      <div class="tc-line"><i>🏅</i><span>${esc((t.qualifications || []).join('; '))}</span></div>
+      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow"><b>${esc(t.profiles?.full_name)}</b><div class="small muted">${t.verification_status === 'incomplete' ? 'Profile not finished' : `${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}`}</div></div>${statusPill(t.verification_status)}</div>
+      <div class="tc-line"><i>${t.is_star_teacher && t.verification_status === 'verified' ? '⭐' : '🏠'}</i><span><b>Homepage:</b> ${t.is_star_teacher && t.verification_status === 'verified' ? 'shown as a Star Teacher' : 'not shown'}</span></div>
+      <div class="tc-line"><i>📞</i><span>${t.u.phone_number ? `<a href="tel:${esc(String(t.u.phone_number).replace(/[^0-9+]/g, ''))}">${esc(t.u.phone_number)}</a> · <a href="https://wa.me/${toIntl(t.u.phone_number)}" target="_blank" rel="noopener">WhatsApp</a>` : '<span class="muted">no phone</span>'}</span></div>
+      <div class="tc-line"><i>✉️</i><span>${t.u.email ? `<a href="mailto:${esc(t.u.email)}">${esc(t.u.email)}</a>` : '<span class="muted">no email</span>'}</span></div>
+      <div class="tc-line"><i>🗓</i><span>Joined ${fmtDate(t.u.created_at)} · last login ${fmtDate(t.u.last_sign_in_at)}</span></div>
+      ${t.u.address ? `<div class="tc-line"><i>🏡</i><span>${esc(t.u.address)}</span></div>` : ''}
+      ${t.rate_amount ? `<div class="tc-line"><i>💰</i><span>Rs ${esc(t.rate_amount)} ${esc(t.rate_type || '')}${(t.teaching_modes || []).length ? ' · ' + esc(t.teaching_modes.join(', ')) : ''}</span></div>` : ''}
+      ${t.verification_status === 'incomplete' ? '<div class="small muted" style="margin-top:8px">This teacher created an account but has not added subjects, qualifications or areas yet. You can contact them above.</div>' : ''}
+      ${t.verification_status === 'incomplete' ? '' : `<div class="tc-line"><i>🏅</i><span>${esc((t.qualifications || []).join('; '))}</span></div>
       <div class="tc-line"><i>📚</i><span>${esc((t.subjects || []).join(', '))} · ${esc((t.curricula || []).join(', '))}</span></div>
       <div class="tc-line"><i>📍</i><span>${esc((t.neighborhoods || []).join(', '))}</span></div>
       ${t.bio_description ? `<div class="tc-line"><i>💬</i><span>${esc(t.bio_description)}</span></div>` : ''}
-      <div class="tc-line"><i>🪪</i><span>CNIC: ${t.v.cnic_number ? `<b>${esc(t.v.cnic_number)}</b>` : '<span class="muted">not given</span>'}</span></div>
-      <div class="row wrap" style="margin-top:10px">${t.cnic_doc_url ? `<button class="btn out sm" data-doc="${esc(t.cnic_doc_url)}">🪪 CNIC</button>` : '<span class="pill">No CNIC</span>'}
+      <div class="tc-line"><i>🪪</i><span>CNIC: ${t.v.cnic_number ? `<b>${esc(t.v.cnic_number)}</b>` : '<span class="muted">not given</span>'}</span></div>`}
+      ${t.verification_status === 'incomplete' ? '' : `<div class="row wrap" style="margin-top:10px">${t.cnic_doc_url ? `<button class="btn out sm" data-doc="${esc(t.cnic_doc_url)}">🪪 CNIC</button>` : '<span class="pill">No CNIC</span>'}
         ${t.v.cnic_back_doc_url ? `<button class="btn out sm" data-doc="${esc(t.v.cnic_back_doc_url)}">🪪 CNIC back</button>` : '<span class="pill">No CNIC back</span>'}
         ${t.v.cv_doc_url ? `<button class="btn out sm" data-doc="${esc(t.v.cv_doc_url)}">🧾 CV</button>` : '<span class="pill">No CV</span>'}
         ${t.degree_doc_url ? `<button class="btn out sm" data-doc="${esc(t.degree_doc_url)}">🎓 Degree</button>` : '<span class="pill">No degree</span>'}
         ${(t.v.other_doc_urls || []).map((d, i) => `<button class="btn out sm" data-doc="${esc(d)}">📄 Document ${i + 1}</button>`).join('')}</div>
       <div class="row wrap" style="margin-top:10px">${t.verification_status !== 'verified' ? `<button class="btn sm" data-set="verified" data-id="${t.id}">✓ Verify</button><button class="btn sm" data-setstar="1" data-id="${t.id}">✓ Verify + ★ Star</button>` : ''}
         ${t.verification_status !== 'rejected' ? `<button class="btn out sm" data-set="rejected" data-id="${t.id}">Reject</button>` : ''}
-        ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove ★' : '★ Make Star'}</button>` : ''}
-        ${t.verification_status === 'verified' && t.is_star_teacher ? `<button class="btn out sm" data-hp="${t.id}">✎ Homepage profile</button>` : ''}</div><div class="hpform" data-hpbox="${t.id}"></div></div>`).join('')}</div>`
+        ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove from homepage' : '★ Show on homepage'}</button>` : ''}
+        ${t.verification_status === 'verified' && t.is_star_teacher ? `<button class="btn out sm" data-hp="${t.id}">✎ Homepage profile</button>` : ''}</div><div class="hpform" data-hpbox="${t.id}"></div>`}</div>`).join('')}</div>`
       : '<div class="empty"><b>🎉</b><span class="muted">Nothing here.</span></div>';
   };
   const load = async () => {
     const { data, error } = await sb.from('teacher_profiles').select('*, profiles!inner(full_name, avatar_url)').order('updated_at', { ascending: false });
     if (error) { $('#list', a).innerHTML = `<p>${esc(errText(error))}</p>`; return; }
+    const au = await sb.rpc('admin_users');
+    const uById = Object.fromEntries((au.data || []).map((x) => [x.id, x]));
+    const haveProfile = new Set((data || []).map((r) => r.id));
+    const stubs = (au.data || []).filter((x) => x.role === 'teacher' && !haveProfile.has(x.id)).map((x) => ({ id: x.id, verification_status: 'incomplete', profiles: { full_name: x.full_name, avatar_url: null }, updated_at: x.created_at }));
     const ver = await sb.from('teacher_verification').select('*');
     const byId = Object.fromEntries((ver.data || []).map((x) => [x.id, x]));
     const hpq = await sb.from('teacher_homepage_profile').select('*');
     const hpById = Object.fromEntries((hpq.data || []).map((x) => [x.teacher_id, x]));
-    rows = (data || []).map((r) => ({ ...r, v: byId[r.id] || {}, hp: hpById[r.id] || null }));
+    rows = [...(data || []), ...stubs].map((r) => ({ ...r, v: byId[r.id] || {}, hp: hpById[r.id] || null, u: uById[r.id] || {} }));
     draw();
   };
   await load();
