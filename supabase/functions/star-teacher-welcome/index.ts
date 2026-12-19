@@ -1,6 +1,7 @@
 // Sends the "Star Teacher" welcome email when an admin makes a verified teacher a Star Teacher.
 // Admin-only (JWT checked + is_admin()). Sends at most once per teacher (star_teacher_emails).
 // Secrets to set in Supabase > Edge Functions > Secrets: SMTP_PASS (required);
+// A BCC copy of every email goes to the support mailbox (SMTP_USER).
 // optional: SMTP_HOST (default smtp.hostinger.com), SMTP_PORT (default 465), SMTP_USER (default support@tutobridge.com).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
@@ -96,7 +97,7 @@ Deno.serve(async (req) => {
     const smtp = new SMTPClient({
       connection: { hostname: Deno.env.get("SMTP_HOST") || "smtp.hostinger.com", port: Number(Deno.env.get("SMTP_PORT") || 465), tls: true, auth: { username: user, password: pass } },
     });
-    await smtp.send({ from: `Tutobridge <${user}>`, to, subject: mail.subject, content: mail.text, html: mail.html });
+    await smtp.send({ from: `Tutobridge <${user}>`, to, bcc: user, subject: mail.subject, content: mail.text, html: mail.html });
     await smtp.close();
 
     await db.from("star_teacher_emails").insert({ teacher_id });

@@ -500,7 +500,7 @@ ROUTES.signup = ([role]) => {
     if (!data.session) {
       const a2 = view(`<div class="narrow center" style="padding:40px 0"><div style="font-size:52px">📬</div><h1>Check your email</h1>
         <p class="muted">We sent a confirmation link to <b>${esc(email)}</b>. Open it to activate your account, then log in.</p>
-        <p class="small muted">It can take a few minutes. Check your Spam or Promotions folder too. The email comes from ${SUPPORT_EMAIL}.</p>
+        <p class="small muted">It can take a few minutes. <b>If you do not see it in your main inbox, please check your Spam or Junk folder</b> (and Promotions). The email comes from ${SUPPORT_EMAIL}. If you find it in Spam, tap &quot;Not spam&quot; so future emails reach your inbox.</p>
         <a class="btn" href="#/login" style="width:100%">Go to log in</a>
         <button class="btn out" id="resend" style="width:100%;margin-top:10px">Resend the link</button></div>`);
       $('#resend', a2).onclick = async (e) => {
@@ -508,7 +508,7 @@ ROUTES.signup = ([role]) => {
         setBusy(btn, true, 'Sending...');
         const r = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: APP_URL } });
         setBusy(btn, false);
-        toast(r.error ? errText(r.error) : 'Sent again. Check your inbox and Spam folder.', !!r.error);
+        toast(r.error ? errText(r.error) : 'Sent again. Check your inbox, and your Spam or Junk folder if it is not there.', !!r.error);
       };
     } else go('#/home');
   };
@@ -537,7 +537,7 @@ ROUTES.forgot = (params = []) => {
       return;
     }
     view(`<div class="narrow center" style="padding:40px 0"><div style="font-size:52px">📬</div><h1>Check your email</h1>
-      <p class="muted">If an account exists for <b>${esc(email)}</b>, a reset link is on its way. Open the <b>newest</b> email on this device and tap the link once to choose a new password. Each link works one time only. Check your spam folder too.</p>
+      <p class="muted">If an account exists for <b>${esc(email)}</b>, a reset link is on its way. Open the <b>newest</b> email on this device and tap the link once to choose a new password. Each link works one time only. <b>If it is not in your main inbox, please check your Spam or Junk folder.</b></p>
       <p class="muted" style="font-size:14px">No email after 10 minutes? Write to <a href="mailto:support@tutobridge.com?subject=Password%20help" style="font-weight:800">support@tutobridge.com</a>.</p>
       <a class="btn out" href="#/login">Back to log in</a></div>`);
   };
