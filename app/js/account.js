@@ -284,7 +284,7 @@ ROUTES.terms = () => {
 /* ------------------------------------------------------------------ admin review (admins only; enforced by RLS) */
 /* ------------------------------------------------------------------ admin panel */
 const ADMIN_TABS = [['overview', '📊 Overview'], ['teachers', '🧑‍🏫 Teachers'], ['users', '👥 Users'], ['bookings', '📅 Bookings'], ['requests', '📝 Requests'], ['academies', '🏫 Academies'], ['jobs', '💼 Jobs'], ['resources', '📚 Resources']];
-let ADMIN_TAB = 'overview';
+let ADMIN_TAB = 'overview', ADMIN_FOCUS = null;
 function stat(n, label) { return `<div class="card center"><div style="font-size:30px;font-weight:800">${n}</div><div class="small muted">${label}</div></div>`; }
 function table(cols, rows) {
   if (!rows.length) return '<div class="empty"><b>📭</b><span class="muted">Nothing here yet.</span></div>';
@@ -310,6 +310,8 @@ async function renderAdmin() {
     if (e.target.closest('[data-a="refresh-admin"]')) show();
     const j = e.target.closest('[data-jump]');
     if (j) { ADMIN_TAB = j.dataset.jump; show(); }
+    const tl = e.target.closest('[data-tlink]');
+    if (tl) { e.preventDefault(); ADMIN_FOCUS = tl.dataset.tlink; ADMIN_TAB = 'teachers'; show(); window.scrollTo(0, 0); }
   });
   show();
 }
@@ -339,7 +341,7 @@ const ADMIN_PANES = {
       const s = q.toLowerCase();
       const shown = rows.filter((x) => (f === 'all' || x.role === f) && (!s || [x.full_name, x.email, x.phone_number].some((v) => String(v || '').toLowerCase().includes(s))));
       $('#ut', p).innerHTML = `<p class="small muted">${shown.length} of ${rows.length} users</p>` + table(['Name', 'Email', 'Phone', 'Role', 'Plan', 'Joined', 'Last login'],
-        shown.map((x) => [`<b>${esc(x.full_name)}</b>`, esc(x.email), x.phone_number ? `<a href="https://wa.me/${toIntl(x.phone_number)}" target="_blank" rel="noopener">${esc(x.phone_number)}</a>` : '—',
+        shown.map((x) => [x.role === 'teacher' ? `<a href="#/admin" data-tlink="${x.id}" title="Open this teacher's details"><b>${esc(x.full_name)}</b> ↗</a>` : `<b>${esc(x.full_name)}</b>`, esc(x.email), x.phone_number ? `<a href="https://wa.me/${toIntl(x.phone_number)}" target="_blank" rel="noopener">${esc(x.phone_number)}</a>` : '—',
           esc(x.role) + (x.role === 'teacher' ? ' ' + statusPill(x.verification_status) : ''), x.plan_id ? `${esc(x.plan_id)} ${statusPill(x.plan_status)}` : '—', fmtDate(x.created_at), fmtDate(x.last_sign_in_at)]));
     };
     $('#uq', p).oninput = (e) => { q = e.target.value; draw(); };
@@ -605,21 +607,26 @@ async function sendStarWelcome(id) {
 }
 async function adminTeachers(a) {
   let tab = 'all';
+  let focus = ADMIN_FOCUS; ADMIN_FOCUS = null;
   a.innerHTML = `<p class="muted">Everyone who registered as a teacher, with contact details. Verify teachers so parents can find them. Use “Verify + ★ Star” to show a teacher on the website homepage (they also get a welcome email). Contact details are private and only you can see them.</p>
     <div class="seg" id="tabs" style="margin:8px 0 14px"></div><div id="list"><div class="spin"></div></div>`;
   let rows = [];
   const draw = () => {
     const n = (s) => rows.filter((r) => r.verification_status === s).length;
     $('#tabs', a).innerHTML = [['all', 'All registered'], ['incomplete', 'Profile not finished'], ['pending', 'Pending'], ['verified', 'Verified'], ['rejected', 'Rejected']].map(([s, l]) => `<button data-tab="${s}" class="${tab === s ? 'on' : ''}">${l} ${s === 'all' ? rows.length : n(s)}</button>`).join('');
-    const shown = tab === 'all' ? rows : rows.filter((r) => r.verification_status === tab);
-    $('#list', a).innerHTML = shown.length ? `<div class="tgrid">${shown.map((t) => `<div class="card ${t.is_star_teacher ? 'star' : ''}">
-      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow"><b>${esc(t.profiles?.full_name)}</b><div class="small muted">${t.verification_status === 'incomplete' ? 'Profile not finished' : `${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}`}</div></div>${statusPill(t.verification_status)}</div>
+    const shown = focus ? rows.filter((r) => r.id === focus) : tab === 'all' ? rows : rows.filter((r) => r.verification_status === tab);
+    $('#tabs', a).style.display = focus ? 'none' : '';
+    $('#list', a).innerHTML = (focus ? '<div style="margin-bottom:12px"><button class="btn out sm" data-tclear="1">← All teachers</button></div>' : '') + (shown.length ? `<div class="${focus ? '' : 'tgrid'}">${shown.map((t) => `<div class="card ${t.is_star_teacher ? 'star' : ''}">
+      <div class="row">${avatar(t.profiles?.full_name, t.profiles?.avatar_url, 52)}<div class="grow">${focus ? `<b>${esc(t.profiles?.full_name)}</b>` : `<a href="#/admin" data-tfocus="${t.id}" title="Open full details"><b>${esc(t.profiles?.full_name)}</b> ↗</a>`}<div class="small muted">${t.verification_status === 'incomplete' ? 'Profile not finished' : `${esc(t.years_experience)} yrs · updated ${fmtTime(t.updated_at)}`}</div></div>${statusPill(t.verification_status)}</div>
       <div class="tc-line"><i>${t.is_star_teacher && t.verification_status === 'verified' ? '⭐' : '🏠'}</i><span><b>Homepage:</b> ${t.is_star_teacher && t.verification_status === 'verified' ? 'shown as a Star Teacher' : 'not shown'}</span></div>
       <div class="tc-line"><i>📞</i><span>${t.u.phone_number ? `<a href="tel:${esc(String(t.u.phone_number).replace(/[^0-9+]/g, ''))}">${esc(t.u.phone_number)}</a> · <a href="https://wa.me/${toIntl(t.u.phone_number)}" target="_blank" rel="noopener">WhatsApp</a>` : '<span class="muted">no phone</span>'}</span></div>
       <div class="tc-line"><i>✉️</i><span>${t.u.email ? `<a href="mailto:${esc(t.u.email)}">${esc(t.u.email)}</a>` : '<span class="muted">no email</span>'}</span></div>
       <div class="tc-line"><i>🗓</i><span>Joined ${fmtDate(t.u.created_at)} · last login ${fmtDate(t.u.last_sign_in_at)}</span></div>
       ${t.u.address ? `<div class="tc-line"><i>🏡</i><span>${esc(t.u.address)}</span></div>` : ''}
       ${t.rate_amount ? `<div class="tc-line"><i>💰</i><span>Rs ${esc(t.rate_amount)} ${esc(t.rate_type || '')}${(t.teaching_modes || []).length ? ' · ' + esc(t.teaching_modes.join(', ')) : ''}</span></div>` : ''}
+      ${focus && t.is_star_teacher && t.verification_status === 'verified' ? `<div class="card" style="margin:10px 0 0;background:#F6F5F0"><b>Posted on the website homepage</b>
+        ${[['Headline', t.hp?.headline], ['Subjects', t.hp?.subjects_shown ?? (t.subjects || []).join(', ')], ['Experience', t.hp?.experience_shown ?? (t.years_experience != null ? t.years_experience + ' years' : '')], ['Ages / classes', t.hp?.ages], ['Areas', t.hp?.areas_shown ?? (t.neighborhoods || []).join(', ')], ['Achievements', t.hp?.achievements], ['Introduction', t.hp?.about]].filter(([, v]) => v).map(([k, v]) => `<div class="tc-line"><i>•</i><span><b>${k}:</b> ${esc(v)}</span></div>`).join('')}
+        <a class="btn out sm" style="margin-top:8px" href="/#star-teachers" target="_blank" rel="noopener">View on the homepage ↗</a></div>` : focus ? '<div class="small muted" style="margin-top:8px"><b>Homepage:</b> this teacher is not posted on the website yet.</div>' : ''}
       ${t.verification_status === 'incomplete' ? '<div class="small muted" style="margin-top:8px">This teacher created an account but has not added subjects, qualifications or areas yet. You can contact them above.</div>' : ''}
       ${t.verification_status === 'incomplete' ? '' : `<div class="tc-line"><i>🏅</i><span>${esc((t.qualifications || []).join('; '))}</span></div>
       <div class="tc-line"><i>📚</i><span>${esc((t.subjects || []).join(', '))} · ${esc((t.curricula || []).join(', '))}</span></div>
@@ -635,7 +642,7 @@ async function adminTeachers(a) {
         ${t.verification_status !== 'rejected' ? `<button class="btn out sm" data-set="rejected" data-id="${t.id}">Reject</button>` : ''}
         ${t.verification_status === 'verified' ? `<button class="btn out sm" data-star="${t.is_star_teacher ? 0 : 1}" data-id="${t.id}">${t.is_star_teacher ? 'Remove from homepage' : '★ Show on homepage'}</button>` : ''}
         ${t.verification_status === 'verified' && t.is_star_teacher ? `<button class="btn out sm" data-hp="${t.id}">✎ Homepage profile</button>` : ''}</div><div class="hpform" data-hpbox="${t.id}"></div>`}</div>`).join('')}</div>`
-      : '<div class="empty"><b>🎉</b><span class="muted">Nothing here.</span></div>';
+      : '<div class="empty"><b>🎉</b><span class="muted">Nothing here.</span></div>');
   };
   const load = async () => {
     const { data, error } = await sb.from('teacher_profiles').select('*, profiles!inner(full_name, avatar_url)').order('updated_at', { ascending: false });
@@ -652,7 +659,10 @@ async function adminTeachers(a) {
     draw();
   };
   await load();
-  a.addEventListener('click', async (e) => {
+  a.onclick = async (e) => {
+    const tf = e.target.closest('[data-tfocus]');
+    if (tf) { e.preventDefault(); focus = tf.dataset.tfocus; draw(); window.scrollTo(0, 0); return; }
+    if (e.target.closest('[data-tclear]')) { focus = null; draw(); return; }
     const t = e.target.closest('[data-tab]');
     if (t) { tab = t.dataset.tab; draw(); return; }
     const d = e.target.closest('[data-doc]');
@@ -708,5 +718,5 @@ async function adminTeachers(a) {
       } else toast('Saved.');
       load();
     }
-  });
+  };
 }

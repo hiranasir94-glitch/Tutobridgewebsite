@@ -8,6 +8,7 @@
       ['/academies/', '🏫 Academies / Centers near me', 'Tuition centers on a map']
     ]],
     ['/jobs/', 'Jobs', 'jobs', [
+      ['/guides/start-tutoring-in-7-days/', '🚀 Start tutoring in 7 days', 'Free starter kit for new teachers'],
       ['/tutor-jobs-lahore/', '📚 Tutor Jobs', 'Home and online tuition in Lahore'],
       ['/jobs/', '💼 Work for Tutobridge', 'Open roles in our team'],
       ['/academies/#list', '🏫 Register my Academy or Center', 'Get your academy on the map']
