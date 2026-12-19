@@ -119,6 +119,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     <fieldset><legend>Grades you teach in your academy</legend><div class="chips" id="jclasses"></div><div class="help">Pick all that apply.</div></fieldset>
     <label class="f">Subjects <span class="help">Optional</span><input class="inp" name="subjects" maxlength="500" placeholder="e.g. Maths, Physics, Chemistry, English"></label>
     <label class="f">Number of teachers in the academy<input class="inp" name="teachers_count" inputmode="numeric" maxlength="3" required placeholder="e.g. 8" autocomplete="off"></label>
+    <label class="f">Government registration number <span class="help">Optional</span><input class="inp" name="registration_number" maxlength="60" placeholder="Your PEPRIS or other registration number" autocomplete="off"><span class="help">Registered academies earn more trust from parents. Our team may check this number. It is not shown publicly.</span></label>
     <label class="f">Website or Facebook page <span class="help">Optional</span><input class="inp" name="website" type="url" maxlength="300" placeholder="https://"></label>
     <div class="sec">Location</div>
     <label class="f">Full address<textarea class="inp" name="address" maxlength="300" rows="2" required placeholder="Building, street, block, area"></textarea></label>
@@ -427,7 +428,7 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     findPos.then(function (pos) {
       return fetch(TB.URL + '/rest/v1/academy_submissions', {
         method: 'POST', headers: { apikey: TB.KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ academy_name: v('academy_name'), classes: picked, subjects: v('subjects') || null, teachers_count: v('teachers_count'),
+        body: JSON.stringify({ academy_name: v('academy_name'), classes: picked, subjects: v('subjects') || null, teachers_count: v('teachers_count'), registration_number: v('registration_number') || null,
           area: v('area'), address: v('address'), lat: pos ? pos[0] : null, lng: pos ? pos[1] : null, website: v('website') || null,
           owner_name: v('owner_name'), owner_phone: v('owner_phone'), show_phone: jf.show_phone.checked, consent: true, star_requested: jf.star_requested.checked, star_reason: jf.star_requested.checked && v('star_reason') ? v('star_reason') : null })
       });

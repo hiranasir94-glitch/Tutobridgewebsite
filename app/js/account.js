@@ -377,6 +377,7 @@ const ADMIN_PANES = {
         <div class="tc-line"><i>👩‍🏫</i><span>${esc(TEACH[x.teachers_count] || `${x.teachers_count} teachers`)}</span></div>
         <div class="tc-line"><i>📍</i><span>${esc(x.area)} · ${esc(x.address)} ${x.lat != null ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${x.lat},${x.lng}">(pin)</a>` : ''}</span></div>
         ${x.star_reason ? `<div class="tc-line"><i>💬</i><span><b>Why it stands out:</b> ${esc(x.star_reason)}</span></div>` : ''}
+        <div class="tc-line"><i>📋</i><span>Registration no.: ${x.registration_number ? `<b>${esc(x.registration_number)}</b>` : '<span class="muted">not given</span>'}</span></div>
         ${x.website ? `<div class="tc-line"><i>🌐</i><a href="${esc(x.website)}" target="_blank" rel="noopener">${esc(x.website)}</a></div>` : ''}
         <div class="card" style="margin:10px 0 0;background:#F6F5F0"><b>Owner (private)</b>
           <div class="tc-line"><i>👤</i><span>${esc(x.owner_name)}</span></div>
