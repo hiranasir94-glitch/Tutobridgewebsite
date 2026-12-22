@@ -383,7 +383,7 @@ const ADMIN_PANES = {
           <div class="tc-line"><i>👤</i><span>${esc(x.owner_name)}</span></div>
           ${x.owner_cnic ? `<div class="tc-line"><i>🪪</i><span>CNIC: <b>${esc(x.owner_cnic)}</b></span></div>` : ''}
           <div class="tc-line"><i>📞</i><span><a href="tel:${esc(x.owner_phone.replace(/[^0-9+]/g, ''))}">${esc(x.owner_phone)}</a> · <a href="https://wa.me/${toIntl(x.owner_phone)}" target="_blank" rel="noopener">WhatsApp</a> ${x.show_phone ? '· shown to parents' : '· hidden from parents'}</span></div></div>
-        <div class="row wrap" style="margin-top:10px">${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve (no star)</button>` : ''}
+        <div class="row wrap" style="margin-top:10px"><button class="btn out sm" data-acedit="${x.id}">✎ Edit details</button>${x.status !== 'approved' ? `<button class="btn sm" data-acset="approved" data-id="${x.id}">✓ Approve (no star)</button>` : ''}
           ${x.status !== 'rejected' ? `<button class="btn out sm" data-acset="rejected" data-id="${x.id}">${x.status === 'approved' ? 'Remove from map' : 'Reject'}</button>` : ''}
           ${x.is_star ? `<button class="btn out sm" data-acstar="0" data-id="${x.id}">Remove from homepage</button>` : x.status !== 'rejected' ? `<button class="btn sm" data-acstar="1" data-id="${x.id}" style="background:#15277A;color:#EFEEE8">${x.status !== 'approved' ? '⭐ Approve and show on homepage' : '⭐ Show on homepage'}</button>` : ''}</div></div>`).join('')}</div>`
         : '<div class="empty"><b>🏫</b><span class="muted">Nothing here.</span></div>';
@@ -398,6 +398,8 @@ const ADMIN_PANES = {
     p.addEventListener('click', async (e) => {
       const t = e.target.closest('[data-actab]');
       if (t) { tab = t.dataset.actab; draw(); return; }
+      const ed = e.target.closest('[data-acedit]');
+      if (ed) return editSubmission(rows.find((r) => r.id === ed.dataset.acedit), load);
       const st = e.target.closest('[data-acstar]');
       if (st) {
         const on = st.dataset.acstar === '1', now = new Date().toISOString();
@@ -574,6 +576,48 @@ const ADMIN_PANES = {
     });
   },
 };
+
+/* Admin corrects what an owner registered. */
+function editSubmission(x, done) {
+  const field = (label, name, val, max) => `<label class="f"><span>${label}</span><input class="inp" name="${name}" maxlength="${max}" value="${esc(val || '')}"></label>`;
+  const sh = openSheet(`<h2 style="padding-right:40px">Edit academy</h2><form id="sform" novalidate>
+    ${field('Academy name', 'academy_name', x.academy_name, 120)}${field('Classes, separated by commas', 'classes', x.classes.join(', '), 500)}
+    ${field('Subjects', 'subjects', x.subjects, 500)}${field('Number of teachers', 'teachers_count', x.teachers_count, 5)}
+    ${field('Area', 'area', x.area, 120)}${field('Address', 'address', x.address, 300)}${field('Website', 'website', x.website, 300)}
+    ${field('Registration number', 'registration_number', x.registration_number, 60)}
+    ${field("Owner's name (private)", 'owner_name', x.owner_name, 80)}${field("Owner's phone", 'owner_phone', x.owner_phone, 16)}
+    <label class="row"><input type="checkbox" name="show_phone" ${x.show_phone ? 'checked' : ''}> <span>Show this phone number to parents</span></label>
+    ${field('Why it stands out (shown for star centers)', 'star_reason', x.star_reason, 600)}
+    <button class="btn full">Save changes</button></form>`);
+  $('#sform', sh).onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.target, v = (n) => f.elements[n].value.trim();
+    const classes = v('classes').split(',').map((c) => c.trim()).filter(Boolean);
+    const problem = (v('academy_name').length < 2 && 'Enter the academy name.') || ((!classes.length || classes.length > 20) && 'Enter 1 to 20 classes.') ||
+      (!/^([1-9]\d{0,2}|2-5|6-10|11-20|20\+)$/.test(v('teachers_count')) && 'Enter the number of teachers, like 8.') ||
+      (v('area').length < 2 && 'Enter the area.') || (v('address').length < 5 && 'Enter the full address.') || (v('owner_name').length < 2 && "Enter the owner's name.") ||
+      (!/^[0-9+ -]{10,16}$/.test(v('owner_phone')) && 'Enter a phone number like 0300 1234567.') ||
+      (v('website') && !/^https?:\/\//i.test(v('website')) && 'Website must start with https://');
+    if (problem) return toast(problem, true);
+    const b = e.submitter;
+    setBusy(b, true, 'Saving...');
+    const patch = { academy_name: v('academy_name'), classes, subjects: v('subjects') || null, teachers_count: v('teachers_count'), area: v('area'), address: v('address'),
+      website: v('website') || null, registration_number: v('registration_number') || null, owner_name: v('owner_name'), owner_phone: v('owner_phone'),
+      show_phone: f.elements.show_phone.checked, star_reason: v('star_reason') || null };
+    // a new area moves the map pin with it
+    if (patch.area !== x.area) {
+      try {
+        const d = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&bounded=1&viewbox=74.0,31.75,74.65,31.25&q=' + encodeURIComponent(patch.area + ', Lahore'))).json();
+        if (d.length) { patch.lat = +d[0].lat; patch.lng = +d[0].lon; }
+      } catch { /* the old pin stays */ }
+    }
+    const { error } = await sb.from('academy_submissions').update(patch).eq('id', x.id);
+    if (error) { setBusy(b, false); return toast(errText(error), true); }
+    closeOverlay();
+    toast('Saved.');
+    await done();
+  };
+}
 
 /* Admin login at tutobridge.com/admin (→ /app/#/admin) */
 ROUTES.admin = () => {
