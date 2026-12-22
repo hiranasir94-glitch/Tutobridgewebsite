@@ -78,12 +78,12 @@
   function card(a) {
     var maps = a.lat != null ? 'https://www.google.com/maps/search/?api=1&query=' + a.lat + ',' + a.lng : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(a.academy_name + ', ' + a.area + ', Lahore');
     return '<article class="bc"><div class="medal">⭐</div><h3>' + esc(a.academy_name) + '</h3>' +
-      '<div class="pills"><span class="pill ink">⭐ Best Learning Center</span><span class="pill lime">📍 ' + esc(a.area) + '</span>' + (TEACH[a.teachers_count] ? '<span class="pill">👩‍🏫 ' + TEACH[a.teachers_count] + '</span>' : '') + '</div>' +
-      '<div><b>Classes:</b> ' + esc(a.classes.join(', ')) + (a.subjects ? ' · ' + esc(a.subjects) : '') + '</div>' +
-      (a.star_reason ? '<div class="why"><b>Why it stands out</b>' + esc(a.star_reason) + '</div>' : '') +
+      '<div class="pills"><span class="pill ink">⭐ Best Learning Center</span><span class="pill lime">📍 ' + esc(a.area) + '</span>' + (AUTH && TEACH[a.teachers_count] ? '<span class="pill">👩‍🏫 ' + TEACH[a.teachers_count] + '</span>' : '') + '</div>' +
+      (AUTH ? '<div><b>Classes:</b> ' + esc(a.classes.join(', ')) + (a.subjects ? ' · ' + esc(a.subjects) : '') + '</div>' : '') +
+      (AUTH && a.star_reason ? '<div class="why"><b>Why it stands out</b>' + esc(a.star_reason) + '</div>' : '') +
       (AUTH ? (a.address ? '<div class="small muted">' + esc(a.address) + '</div>' : '') + '<div class="acts">' + (a.phone ? '<a class="btn sm" href="tel:' + a.phone.replace(/[^0-9+]/g, '') + '">📞 ' + esc(a.phone) + '</a>' : '') +
           '<a href="' + maps + '" target="_blank" rel="noopener">🗺️ Directions</a>' + (a.website ? '<a href="' + esc(a.website) + '" target="_blank" rel="noopener">🌐 Website</a>' : '') + '</div>'
-        : '<div class="lock">🔒 <span>Address · Phone · Website · Directions</span></div><div class="acts"><a class="btn sm" href="/app/#/signup/parent">Sign up free to see details</a><a class="small" href="/app/#/login">Log in</a></div>') +
+        : '<div class="lock">🔒 <span>Courses · Teachers · Address · Phone · Website · Directions</span></div><div class="acts"><a class="btn sm" href="/app/#/signup/parent">Sign up free to see details</a><a class="small" href="/app/#/login">Log in</a></div>') +
       '</article>';
   }
   fetch(TB.URL + '/rest/v1/rpc/public_academies_v2', { method: 'POST', headers: TB.authHeaders(), body: '{}' })

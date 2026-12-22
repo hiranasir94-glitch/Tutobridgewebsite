@@ -370,7 +370,7 @@ const ADMIN_PANES = {
       $('#actabs', p).innerHTML = ['pending', 'approved', 'rejected'].map((s) => `<button data-actab="${s}" class="${tab === s ? 'on' : ''}">${s[0].toUpperCase() + s.slice(1)} ${n(s)}</button>`).join('');
       const shown = rows.filter((r) => r.status === tab);
       $('#aclist', p).innerHTML = shown.length ? `<div class="tgrid">${shown.map((x) => `<div class="card">
-        <div class="row"><b class="grow" style="font-size:17px">${x.is_star ? '⭐ ' : ''}${esc(x.academy_name)}</b>${statusPill(x.status)}</div>
+        <div class="row">${x.logo_data ? `<img src="${esc(x.logo_data)}" alt="" style="width:48px;height:48px;object-fit:contain;border-radius:8px">` : ''}<b class="grow" style="font-size:17px">${x.is_star ? '⭐ ' : ''}${esc(x.academy_name)}</b>${statusPill(x.status)}</div>
         ${x.is_star ? '<span class="pill ink">⭐ Star center</span>' : x.star_requested ? '<span class="pill lime">⭐ Applied for the star</span>' : ''}
         <div class="small muted">Submitted ${fmtTime(x.created_at)}</div>
         <div class="tc-line"><i>${x.is_star && x.status === 'approved' ? '⭐' : '🏠'}</i><span><b>Homepage:</b> ${x.is_star && x.status === 'approved' ? 'shown in Star Academies and Centers' : 'not shown'} · <b>Public map:</b> ${x.status === 'approved' ? 'yes' : 'no'}</span></div>
@@ -582,6 +582,22 @@ const ADMIN_PANES = {
 /* Same class list as the owner's registration form on /academies/. */
 const ACADEMY_CLASSES = ['Montessori / Early Years', 'Primary (Grades 1–5)', 'Sports Academy', 'Aitchison / Preparatory', 'O Level', 'A Level', 'Middle (Grade 6–8)', 'Matric (9–10)', 'Intermediate (FSc, FA, ICS, ICom)', 'IGCSE', 'MDCAT / ECAT entry tests', 'SAT / IELTS', 'Quran', 'Computer & IT', 'Other'];
 
+function shrinkLogo(file) {
+  return new Promise(function (ok, no) {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return no(new Error('type'));
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onerror = function () { URL.revokeObjectURL(url); no(new Error('read')); };
+    img.onload = function () {
+      URL.revokeObjectURL(url);
+      var k = Math.min(1, 256 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      ok(c.toDataURL('image/jpeg', 0.85));
+    };
+    img.src = url;
+  });
+}
+
 /* Admin adds an academy (row = null) or corrects what an owner registered. */
 function editSubmission(row, done) {
   const x = row || { classes: [] };
@@ -595,7 +611,8 @@ function editSubmission(row, done) {
     ${field('Registration number', 'registration_number', x.registration_number, 60)}
     ${field("Owner or contact person (private)", 'owner_name', x.owner_name, 80)}${field('Contact number', 'owner_phone', x.owner_phone, 16)}
     <label class="row"><input type="checkbox" name="show_phone" ${x.show_phone ? 'checked' : ''}> <span>Show this phone number to parents</span></label>
-    ${field('Why it stands out (shown for star centers)', 'star_reason', x.star_reason, 600)}
+    <label class="f"><span>Why it stands out (shown for star centers)</span><textarea class="inp" name="star_reason" maxlength="600" rows="8" style="min-height:190px;resize:vertical">${esc(x.star_reason || '')}</textarea></label>
+    <label class="f"><span>Academy logo${x.logo_data ? ' (choose a file to replace it)' : ''}</span><input class="inp" name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
     <button class="btn full">${row ? 'Save changes' : 'Post academy'}</button></form>`);
   $('#sform', sh).onsubmit = async (e) => {
     e.preventDefault();
@@ -609,9 +626,14 @@ function editSubmission(row, done) {
     if (problem) return toast(problem, true);
     const b = e.submitter;
     setBusy(b, true, 'Saving...');
+    let logo = null;
+    if (f.elements.logo.files[0]) {
+      try { logo = await shrinkLogo(f.elements.logo.files[0]); } catch { setBusy(b, false); return toast('Choose a PNG or JPG logo.', true); }
+    }
     const patch = { academy_name: v('academy_name'), classes, subjects: v('subjects') || null, teachers_count: v('teachers_count'), area: v('area'), address: v('address'),
       website: v('website') || null, registration_number: v('registration_number') || null, owner_name: v('owner_name'), owner_phone: v('owner_phone'),
       show_phone: f.elements.show_phone.checked, star_reason: v('star_reason') || null };
+    if (logo) patch.logo_data = logo;
     const pin = readLocation(f, 'acloc');
     const moved = pin.lat !== (x.lat ?? null) || pin.lng !== (x.lng ?? null);
     if (moved) { patch.lat = pin.lat; patch.lng = pin.lng; }
