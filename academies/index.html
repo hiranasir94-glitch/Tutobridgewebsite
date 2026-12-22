@@ -246,10 +246,10 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     return '<article class="ac' + (x.star ? ' star' : '') + '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">' + (x.logo ? '<img src="' + esc(x.logo) + '" alt="" style="width:56px;height:56px;object-fit:contain;border-radius:10px;flex:none">' : '') + '<h3 style="flex:1">' + esc(x.name) + '</h3>' +
       (x._d != null ? '<span class="dist">' + (x._d < 1 ? (Math.round(x._d * 10) * 100 || 100) + ' m' : x._d.toFixed(1) + ' km') + '</span>' : '') + '</div>' +
       '<div class="pills">' + (x.star ? '<a class="pill ink" href="/notice-board/best-centers/" style="text-decoration:none">⭐ Star center</a>' : '') + (x.verified ? '<span class="pill ink">✓ Checked by Tutobridge</span>' : '<span class="pill">From OpenStreetMap</span>') +
-      (x.area ? '<span class="pill lime">📍 ' + esc(x.area) + '</span>' : '') + (x.types || []).map(function (t) { return '<span class="pill">' + TYPE[t] + '</span>'; }).join('') +
-      (x.since ? '<span class="pill">Since ' + x.since + '</span>' : '') + (AUTH && x.teachers ? '<span class="pill">👩‍🏫 ' + esc(x.teachers) + '</span>' : '') + '</div>' +
+      (x.area ? '<span class="pill lime">📍 ' + esc(x.area) + '</span>' : '') + (AUTH && x.types || []).map(function (t) { return '<span class="pill">' + TYPE[t] + '</span>'; }).join('') +
+      (AUTH && x.since ? '<span class="pill">Since ' + x.since + '</span>' : '') + (AUTH && x.teachers ? '<span class="pill">👩‍🏫 ' + esc(x.teachers) + '</span>' : '') + '</div>' +
       (AUTH && x.offers ? '<div><b>Courses:</b> ' + esc(x.offers.join(', ')) + '</div>' : '') + (AUTH && x.why ? '<div class="small"><b>Why it stands out:</b> ' + esc(x.why) + '</div>' : '') +
-      (!AUTH ? '<div class="lock">🔒 <span>Courses · Teachers · Address · Phone · Website · Directions</span></div>' +
+      (!AUTH ? '<div class="lock">🔒 <span>Log in or sign up to see courses, teachers, contact details and directions</span></div>' +
         '<div class="acts"><a class="pri" href="/app/#/signup/parent">Sign up free to see details</a><a href="/app/#/login">Log in</a></div>' :
       (x.address ? '<div class="addr">' + esc(x.address) + '</div>' : '') +
       '<div class="acts">' + (x.phone ? '<a class="pri" href="tel:' + x.phone.replace(/[^0-9+]/g, '') + '">📞 ' + esc(x.phone) + '</a>' : '') +
@@ -263,8 +263,8 @@ dialog.jf::backdrop{background:rgba(21,39,122,.55)}
     layer.clearLayers();
     list.forEach(function (x) {
       if (x.lat == null) return;
-      L.marker([x.lat, x.lng], { icon: pin(x.verified ? 'v' : '', x.star ? '⭐' : x.verified ? '✓' : '🏫'), title: x.name })
-        .bindPopup('<b>' + esc(x.name) + '</b>' + (x.verified && !x.exact ? '<br><small>Pin shows the area, not the building.</small>' : '') + (AUTH ? (x.phone ? '<br>📞 ' + esc(x.phone) : '') : '<br><a href="/app/#/signup/parent">Sign up free</a> to see address &amp; phone')).addTo(layer);
+      L.marker(AUTH ? [x.lat, x.lng] : [Math.round(x.lat * 100) / 100, Math.round(x.lng * 100) / 100], { icon: pin(x.verified ? 'v' : '', x.star ? '⭐' : x.verified ? '✓' : '🏫'), title: x.name })
+        .bindPopup('<b>' + esc(x.name) + '</b>' + (!AUTH || (x.verified && !x.exact) ? '<br><small>Pin shows the area, not the building.</small>' : '') + (AUTH ? (x.phone ? '<br>📞 ' + esc(x.phone) : '') : '<br><a href="/app/#/signup/parent">Sign up free</a> to see details')).addTo(layer);
     });
     if (!busy) {
       $('#count').innerHTML = center ? '<b>' + list.length + '</b> academ' + (list.length === 1 ? 'y' : 'ies') + ' within ' + $('#rad').value + ' km of ' + esc(center.label) + ', closest first'
