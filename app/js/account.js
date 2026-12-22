@@ -363,6 +363,7 @@ const ADMIN_PANES = {
     let tab = 'pending', rows = [];
     const TEACH = { '1': '1 teacher', '2-5': '2–5 teachers', '6-10': '6–10 teachers', '11-20': '11–20 teachers', '20+': '20+ teachers' };
     p.innerHTML = `<p class="muted">Academies submitted through "Register my Academy or Education Center" on the website. Approve to show them on the public Academies map. Use ⭐ to feature a center under Best Learning Centers on the Notice Board. Owner name and CNIC are never shown publicly.</p>
+      <button class="btn sm" data-acadd="1">+ Add academy</button>
       <div class="seg" id="actabs" style="margin:8px 0 14px"></div><div id="aclist"><div class="spin"></div></div>`;
     const draw = () => {
       const n = (s) => rows.filter((r) => r.status === s).length;
@@ -398,6 +399,7 @@ const ADMIN_PANES = {
     p.addEventListener('click', async (e) => {
       const t = e.target.closest('[data-actab]');
       if (t) { tab = t.dataset.actab; draw(); return; }
+      if (e.target.closest('[data-acadd]')) return editSubmission(null, () => { tab = 'approved'; return load(); });
       const ed = e.target.closest('[data-acedit]');
       if (ed) return editSubmission(rows.find((r) => r.id === ed.dataset.acedit), load);
       const st = e.target.closest('[data-acstar]');
@@ -577,23 +579,29 @@ const ADMIN_PANES = {
   },
 };
 
-/* Admin corrects what an owner registered. */
-function editSubmission(x, done) {
+/* Same class list as the owner's registration form on /academies/. */
+const ACADEMY_CLASSES = ['Montessori / Early Years', 'Primary (Grades 1–5)', 'Sports Academy', 'Aitchison / Preparatory', 'O Level', 'A Level', 'Middle (Grade 6–8)', 'Matric (9–10)', 'Intermediate (FSc, FA, ICS, ICom)', 'IGCSE', 'MDCAT / ECAT entry tests', 'SAT / IELTS', 'Quran', 'Computer & IT', 'Other'];
+
+/* Admin adds an academy (row = null) or corrects what an owner registered. */
+function editSubmission(row, done) {
+  const x = row || { classes: [] };
+  let added = null; // id of a new row already saved, so a retry does not add it twice
   const field = (label, name, val, max) => `<label class="f"><span>${label}</span><input class="inp" name="${name}" maxlength="${max}" value="${esc(val || '')}"></label>`;
-  const sh = openSheet(`<h2 style="padding-right:40px">Edit academy</h2><form id="sform" novalidate>
-    ${field('Academy name', 'academy_name', x.academy_name, 120)}${field('Classes, separated by commas', 'classes', x.classes.join(', '), 500)}
+  const sh = openSheet(`<h2 style="padding-right:40px">${row ? 'Edit academy' : 'Add academy'}</h2><form id="sform" novalidate>
+    ${field('Academy name', 'academy_name', x.academy_name, 120)}<div class="f" style="margin-bottom:14px"><span>Classes taught</span>${chipGroup('acls', [...new Set([...ACADEMY_CLASSES, ...x.classes])], x.classes)}</div>
     ${field('Subjects', 'subjects', x.subjects, 500)}${field('Number of teachers', 'teachers_count', x.teachers_count, 5)}
-    ${field('Area', 'area', x.area, 120)}${field('Address', 'address', x.address, 300)}${field('Website', 'website', x.website, 300)}
+    ${field('Area', 'area', x.area, 120)}${field('Address', 'address', x.address, 300)}${field('Website or Facebook page (optional)', 'website', x.website, 300)}
+    ${locationField('acloc', { label: 'Location on the map', lat: x.lat ?? null, lng: x.lng ?? null })}
     ${field('Registration number', 'registration_number', x.registration_number, 60)}
-    ${field("Owner's name (private)", 'owner_name', x.owner_name, 80)}${field("Owner's phone", 'owner_phone', x.owner_phone, 16)}
+    ${field("Owner or contact person (private)", 'owner_name', x.owner_name, 80)}${field('Contact number', 'owner_phone', x.owner_phone, 16)}
     <label class="row"><input type="checkbox" name="show_phone" ${x.show_phone ? 'checked' : ''}> <span>Show this phone number to parents</span></label>
     ${field('Why it stands out (shown for star centers)', 'star_reason', x.star_reason, 600)}
-    <button class="btn full">Save changes</button></form>`);
+    <button class="btn full">${row ? 'Save changes' : 'Post academy'}</button></form>`);
   $('#sform', sh).onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target, v = (n) => f.elements[n].value.trim();
-    const classes = v('classes').split(',').map((c) => c.trim()).filter(Boolean);
-    const problem = (v('academy_name').length < 2 && 'Enter the academy name.') || ((!classes.length || classes.length > 20) && 'Enter 1 to 20 classes.') ||
+    const classes = readChips(f, 'acls');
+    const problem = (v('academy_name').length < 2 && 'Enter the academy name.') || ((!classes.length || classes.length > 20) && 'Choose 1 to 20 classes.') ||
       (!/^([1-9]\d{0,2}|2-5|6-10|11-20|20\+)$/.test(v('teachers_count')) && 'Enter the number of teachers, like 8.') ||
       (v('area').length < 2 && 'Enter the area.') || (v('address').length < 5 && 'Enter the full address.') || (v('owner_name').length < 2 && "Enter the owner's name.") ||
       (!/^[0-9+ -]{10,16}$/.test(v('owner_phone')) && 'Enter a phone number like 0300 1234567.') ||
@@ -604,17 +612,29 @@ function editSubmission(x, done) {
     const patch = { academy_name: v('academy_name'), classes, subjects: v('subjects') || null, teachers_count: v('teachers_count'), area: v('area'), address: v('address'),
       website: v('website') || null, registration_number: v('registration_number') || null, owner_name: v('owner_name'), owner_phone: v('owner_phone'),
       show_phone: f.elements.show_phone.checked, star_reason: v('star_reason') || null };
-    // a new area moves the map pin with it
-    if (patch.area !== x.area) {
+    const pin = readLocation(f, 'acloc');
+    const moved = pin.lat !== (x.lat ?? null) || pin.lng !== (x.lng ?? null);
+    if (moved) { patch.lat = pin.lat; patch.lng = pin.lng; }
+    // no pin chosen: place a new academy, or one whose area changed, by its area name
+    if (pin.lat == null || (!moved && patch.area !== x.area)) {
       try {
         const d = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&bounded=1&viewbox=74.0,31.75,74.65,31.25&q=' + encodeURIComponent(patch.area + ', Lahore'))).json();
         if (d.length) { patch.lat = +d[0].lat; patch.lng = +d[0].lon; }
-      } catch { /* the old pin stays */ }
+      } catch { /* saved with the pin it had, if any */ }
     }
-    const { error } = await sb.from('academy_submissions').update(patch).eq('id', x.id);
+    if (patch.lat != null && !(patch.lat >= 30.9 && patch.lat <= 32.1 && patch.lng >= 73.7 && patch.lng <= 74.9)) { setBusy(b, false); return toast('The map pin is outside Lahore.', true); }
+    let id = row ? row.id : added;
+    if (!id) {
+      // the database only accepts new rows as pending; the update below approves it
+      const fresh = crypto.randomUUID();
+      const { error } = await sb.from('academy_submissions').insert({ id: fresh, ...patch, consent: true });
+      if (error) { setBusy(b, false); return toast(errText(error), true); }
+      id = added = fresh;
+    }
+    const { error } = await sb.from('academy_submissions').update(row ? patch : { ...patch, status: 'approved', reviewed_at: new Date().toISOString() }).eq('id', id);
     if (error) { setBusy(b, false); return toast(errText(error), true); }
     closeOverlay();
-    toast('Saved.');
+    toast(row ? 'Saved.' : 'Posted on the Academies page.');
     await done();
   };
 }
