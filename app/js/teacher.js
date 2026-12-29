@@ -290,16 +290,21 @@ ROUTES.onboarding = (params = []) => (isSetUp() ? renderOnboarding(true) : param
 ROUTES.edit = () => (S.profile.role !== 'teacher' ? go('#/home') : renderOnboarding(isSetUp()));
 
 /* ------------------------------------------------------------------ dashboard */
-async function renderTeacherDashboard() {
-  await loadMe();
-  if (!isSetUp()) return renderSetupReminder();
-  const p = S.profile, t = S.teacher;
+/* preview = true: the admin's look at a sample verified teacher. Reads and changes nothing. */
+async function renderTeacherDashboard(preview = false) {
+  if (!preview) {
+    await loadMe();
+    if (!isSetUp()) return renderSetupReminder();
+  }
+  const p = preview ? { id: 'sample', full_name: 'Sample Teacher' } : S.profile;
+  const t = preview ? { verification_status: 'verified', is_accepting_students: true, available_at_student_home: true, teaching_modes: ['online'], reviews_count: 0 } : S.teacher;
   let bookings = [];
   let filter = 'pending';
   const status = t.verification_status === 'verified' ? '<span class="pill lime">✓ Verified Educator</span>'
     : t.verification_status === 'rejected' ? '<span class="pill">⚠ Verification Rejected</span>' : '<span class="pill lime">⏳ Pending Verification</span>';
   const activeModes = [t.available_at_school, t.available_at_student_home, t.available_at_teacher_home, (t.teaching_modes || []).includes('online')].filter(Boolean).length;
   const a = view(`
+    ${preview ? '<button class="back" data-a="go" data-v="#/home">← Back to admin</button><div class="hint">👀 This is what a verified teacher sees, shown with a sample teacher. Buttons for profile, requests and availability are switched off here.</div>' : ''}
     <div class="card ${t.is_star_teacher ? 'star' : ''} st"><div class="row">${avatar(p.full_name, p.avatar_url, 72)}<div class="grow"><h2>${esc(p.full_name)}</h2>
       <div class="pills">${t.is_star_teacher ? '<span class="pill ink">★ Star Teacher</span>' : ''}${status}${docStars(t)}</div>
       ${t.verification_status === 'pending' ? '<div class="small muted" style="margin-top:6px">Parents see your profile once our team verifies it.</div>' : ''}
@@ -354,6 +359,13 @@ async function renderTeacherDashboard() {
     bookings = data || [];
     drawList();
   };
+  if (preview) {
+    drawList();
+    $('#acc', a).disabled = true;
+    $('a[href="#/edit"]', a).remove();
+    drawRequestsMap($('#tmap', a), false);
+    return;
+  }
   loadBookings();
   drawStats();
   // New and changed requests arrive live; RLS means a teacher only receives their own rows.

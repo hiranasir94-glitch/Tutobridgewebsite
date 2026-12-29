@@ -283,7 +283,7 @@ ROUTES.terms = () => {
 
 /* ------------------------------------------------------------------ admin review (admins only; enforced by RLS) */
 /* ------------------------------------------------------------------ admin panel */
-const ADMIN_TABS = [['overview', '📊 Overview'], ['teachers', '🧑‍🏫 Teachers'], ['users', '👥 Users'], ['bookings', '📅 Bookings'], ['requests', '📝 Requests'], ['academies', '🏫 Academies'], ['jobs', '💼 Jobs'], ['resources', '📚 Resources']];
+const ADMIN_TABS = [['overview', '📊 Overview'], ['teachers', '🧑‍🏫 Teachers'], ['users', '👥 Users'], ['teacherview', '👀 Teacher view'], ['bookings', '📅 Bookings'], ['requests', '📝 Requests'], ['academies', '🏫 Academies'], ['jobs', '💼 Jobs'], ['resources', '📚 Resources']];
 let ADMIN_TAB = 'overview', ADMIN_FOCUS = null;
 function stat(n, label) { return `<div class="card center"><div style="font-size:30px;font-weight:800">${n}</div><div class="small muted">${label}</div></div>`; }
 function table(cols, rows) {
@@ -306,6 +306,7 @@ async function renderAdmin() {
   };
   a.addEventListener('click', (e) => {
     const t = e.target.closest('[data-atab]');
+    if (t && t.dataset.atab === 'teacherview') return go('#/teacherview');
     if (t) { ADMIN_TAB = t.dataset.atab; show(); }
     if (e.target.closest('[data-a="refresh-admin"]')) show();
     const j = e.target.closest('[data-jump]');
@@ -315,6 +316,8 @@ async function renderAdmin() {
   });
   show();
 }
+
+ROUTES.teacherview = () => (S.profile.role === 'admin' ? renderTeacherDashboard(true) : go('#/home'));
 
 const ADMIN_PANES = {
   async overview(p) {
