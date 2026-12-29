@@ -216,7 +216,7 @@ footer.ft a{text-decoration:none;font-weight:700}
 
 /* Phones: slightly smaller text (inputs stay 16px so iOS does not zoom) */
 @media(max-width:599px){:root{--fs:.9}body{font-size:calc(16px * var(--fs,1))}input,select,textarea{font-size:16px!important}}
-@media print{.top,.ft,.back,#print,#toast,.noprint{display:none!important}}
+@media print{.top,.ft,.back,#print,#toast,.noprint{display:none!important}.card+.sheet-p{break-before:page}}
 </style>
 <link rel="stylesheet" href="/assets/app-theme.css">
 <link rel="stylesheet" href="/assets/polish.css">
