@@ -313,6 +313,7 @@ async function renderTeacherDashboard() {
       <div class="small" id="accsub">${t.is_accepting_students ? 'Parents can send you requests' : 'Hidden from the parent board for now'}</div></div>
       <button class="switch ${t.is_accepting_students ? 'on' : ''}" id="acc" aria-label="Accepting new students"></button></div></div>
     <button class="mcard st" style="--i:3" data-a="go" data-v="#/courses"><span class="ic">🎓</span><span class="grow"><b>Free courses for teachers</b><small>Learn something new and earn a certificate</small></span>›</button>
+    <button class="mcard st" style="--i:3" data-a="go" data-v="#/library"><span class="ic">📚</span><span class="grow"><b>Learning library</b><small>Free lesson plans, worksheets and a worksheet maker</small></span>›</button>
     <div class="stats st" style="--i:3" id="stats"></div>
     <div class="sec"><h2>Parent requests</h2></div>
     <div class="seg" id="tabs"></div>
