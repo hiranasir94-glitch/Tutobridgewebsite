@@ -78,7 +78,7 @@ Use a quiet signal, such as a raised hand, to get attention instead of raising y
 - Speak to the child quietly and privately
 - Talk later about what happened and what to do next time
 
-Never hit, humiliate, mock or threaten a child. It causes harm, and corporal punishment is against school rules and the law in Pakistan in many settings.
+Never hit, humiliate, mock or threaten a child. It harms children and has no place in a classroom.
 
 If a child's behaviour changes suddenly, or you are worried about their safety, tell the school head or another responsible adult.`]],
 quiz: [
