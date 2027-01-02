@@ -48,6 +48,11 @@ function badges(t) {
     t.is_immediately_available ? '<span class="pill out">● Available now</span>' : '',
   ].join('');
 }
+const hasDemo = (t) => (t.demo_times || []).length > 0;
+function coverLine(t) {
+  if ((t.neighborhoods || []).length) return `Covers ${t.neighborhoods.join(', ')}`;
+  return (t.teaching_modes || []).includes('online') ? 'Teaches online on Zoom, from anywhere' : 'Area not listed';
+}
 function teacherCard(t, i = 0) {
   const name = t.profiles?.full_name || 'Teacher';
   const rating = t.reviews_count ? `★ ${Number(t.rating_avg).toFixed(1)} (${t.reviews_count})` : 'New teacher';
@@ -60,12 +65,12 @@ function teacherCard(t, i = 0) {
     <div class="tc-line"><i>📚</i><span>${esc((t.subjects || []).join(', '))}</span></div>
     <div class="tc-line"><i>🎓</i><span>${esc((t.curricula || []).join(', '))}</span></div>
     ${(t.qualifications || []).length ? `<div class="tc-line"><i>🏅</i><span>${esc(t.qualifications[0])}${t.qualifications.length > 1 ? ` +${t.qualifications.length - 1} more` : ''}</span></div>` : ''}
-    <div class="tc-line"><i>📍</i><span>Covers ${esc((t.neighborhoods || []).join(', '))}</span></div>
+    <div class="tc-line"><i>📍</i><span>${esc(coverLine(t))}</span></div>
     <div class="pills" style="margin-top:9px">${modesOf(t).map((m) => `<span class="pill out">${esc(m)}</span>`).join('')}</div>
     ${fee ? `<div class="fee">${esc(fee)}</div>` : ''}
     <div class="tc-actions"><button class="btn out sm" data-t="view" data-id="${esc(t.id)}">Profile</button>
       <button class="btn out sm" data-t="connect" data-id="${esc(t.id)}">💬 Connect</button>
-      <button class="btn sm" data-t="book" data-id="${esc(t.id)}">Book a Trial</button></div>
+      <button class="btn sm" data-t="book" data-id="${esc(t.id)}">${hasDemo(t) ? 'Free Demo' : 'Book a Trial'}</button></div>
   </article>`;
 }
 
@@ -107,11 +112,21 @@ function textFilter(list) {
   });
 }
 
+async function drawClasses(el) {
+  const { data, error } = await sb.from('bookings').select('subject, proposed_schedule, class_link, teacher:teacher_profiles!bookings_teacher_id_fkey(profiles(full_name))')
+    .eq('parent_id', S.profile.id).eq('status', 'accepted').eq('teaching_mode', 'online').order('created_at', { ascending: false });
+  if (error || !(data || []).length) return;
+  el.innerHTML = `<section class="card lime st" style="margin-top:14px"><b>💻 My online classes</b>${data.map((b) => `<div class="row wrap" style="margin-top:10px"><div class="grow"><b>${esc(b.teacher?.profiles?.full_name || 'Teacher')}</b><div class="small">${esc([b.subject, b.proposed_schedule].filter(Boolean).join(' · '))}</div></div>
+    ${b.class_link && isZoomLink(b.class_link) ? `<a class="btn sm" target="_blank" rel="noopener" href="${esc(b.class_link)}">Join on Zoom</a>` : '<span class="small muted">Waiting for the Zoom link</span>'}</div>`).join('')}
+    <div class="small muted" style="margin-top:10px">Please stay nearby while your child is in class.</div></section>`;
+}
+
 function renderParentHome() {
   const p = S.profile;
   const where = p.current_location_label || p.city || 'Lahore';
   const a = view(`
     <div class="row st"><div class="grow"><h1>Salam, ${esc(firstName(p.full_name))} 👋</h1><div class="muted" style="font-weight:700">📍 Teachers near ${esc(where)}</div></div></div>
+    <div id="classes"></div>
     <section class="card st" style="--i:1;margin-top:14px">
       <div class="row wrap" style="margin-bottom:10px"><b class="grow">Teachers &amp; tuition centers near you</b><button class="btn out sm" data-p="post">📌 Post a request</button></div>
       <div id="pmap" class="map"></div><div class="small muted" style="margin-top:6px">Locations shown are approximate.</div>
@@ -168,6 +183,7 @@ function renderParentHome() {
     }
   };
 
+  drawClasses($('#classes', a));
   drawFilters();
   loadFeatured().then((f) => { BOARD.featured = f; f.forEach((t) => (BOARD.byId[t.id] = t)); drawFeatured(); });
   reload(false);
@@ -226,14 +242,16 @@ function openTeacherSheet(t) {
       <div class="muted small">${t.reviews_count ? `★ ${Number(t.rating_avg).toFixed(1)} from ${t.reviews_count} reviews` : 'New teacher'} · ${esc(t.years_experience || 0)} yrs experience${t.distance_km != null ? ` · ${t.distance_km} km away` : ''}</div>
       <div class="pills" style="margin-top:6px">${badges(t)}</div></div></div>
     ${t.bio_description ? `<h3>About</h3><p style="line-height:1.55;margin:0">${esc(t.bio_description)}</p>` : ''}
+    ${t.intro_video_url && isVideoLink(t.intro_video_url) ? `<a class="btn out sm" style="margin-top:12px" target="_blank" rel="noopener" href="${esc(t.intro_video_url)}">▶️ Watch intro video</a>` : ''}
+    ${hasDemo(t) ? `<h3>Free demo class times</h3><div class="pills">${t.demo_times.map((d) => `<span class="pill lime">${esc(d)}</span>`).join('')}</div>` : ''}
     <h3>Qualifications</h3>${(t.qualifications || []).map((q) => `<div class="tc-line"><i>🏅</i><span>${esc(q)}</span></div>`).join('') || '<span class="muted">Not listed</span>'}
     <h3>Teaches</h3><div class="pills">${(t.subjects || []).map((s) => `<span class="pill">${esc(s)}</span>`).join('')}</div>
     <div class="pills" style="margin-top:6px">${(t.curricula || []).map((s) => `<span class="pill out">${esc(s)}</span>`).join('')}</div>
     ${exp.length ? `<h3>Levels &amp; specialties</h3><div class="pills">${exp.map((s) => `<span class="pill out">${esc(s)}</span>`).join('')}</div>` : ''}
     <h3>Where &amp; fees</h3><div class="pills">${modesOf(t).map((m) => `<span class="pill out">${esc(m)}</span>`).join('')}</div>
     ${feeLine(t) ? `<div class="fee">${esc(feeLine(t))}</div>` : ''}
-    <div class="tc-line"><i>📍</i><span>Covers ${esc((t.neighborhoods || []).join(', '))}</span></div>
-    <div class="row" style="margin-top:18px"><button class="btn out grow" data-t="connect" data-id="${esc(t.id)}">💬 Connect</button><button class="btn grow" data-t="book" data-id="${esc(t.id)}">Book a Trial</button></div>
+    <div class="tc-line"><i>📍</i><span>${esc(coverLine(t))}</span></div>
+    <div class="row" style="margin-top:18px"><button class="btn out grow" data-t="connect" data-id="${esc(t.id)}">💬 Connect</button><button class="btn grow" data-t="book" data-id="${esc(t.id)}">${hasDemo(t) ? 'Free Demo' : 'Book a Trial'}</button></div>
     <p class="small muted">Connect opens a private chat. Book a Trial sends a formal request; your phone number and address are shared only if the teacher accepts.</p>`);
 }
 
@@ -241,15 +259,20 @@ function openBookingSheet(t) {
   if (t.sample) return toast(SAMPLE_MSG);
   const name = t.profiles?.full_name || 'Teacher';
   const modes = [t.available_at_school && 'at_school', t.available_at_student_home && 'at_student_home', t.available_at_teacher_home && 'at_teacher_home', (t.teaching_modes || []).includes('online') && 'online'].filter(Boolean);
-  const sh = openSheet(`<h2 style="padding-right:40px">Request ${esc(name)}</h2><p class="muted small">Send a trial lesson request. ${esc(firstName(name))} can accept or decline.</p>
+  const sh = openSheet(`<h2 style="padding-right:40px">Request ${esc(name)}</h2><p class="muted small">${hasDemo(t) ? 'Ask for a free demo class.' : 'Send a trial lesson request.'} ${esc(firstName(name))} can accept or decline.</p>
     <form id="bk" novalidate style="margin-top:14px">
       <label class="f"><span>Student's grade</span><input class="inp" name="grade" placeholder="e.g. Grade 8 or O Levels"></label>
       <label class="f"><span>Subject</span><select class="inp" name="subject"><option value="">Choose a subject</option>${(t.subjects || []).map((s) => `<option>${esc(s)}</option>`).join('')}</select></label>
       <label class="f"><span>Where</span><select class="inp" name="mode">${modes.map((m) => `<option value="${m}">${BOOKING_MODES[m].label}</option>`).join('')}</select></label>
       <label class="f"><span>Your neighbourhood</span><select class="inp" name="hood"><option value="">Choose (optional)</option>${(t.neighborhoods || []).map((n) => `<option>${esc(n)}</option>`).join('')}</select></label>
+      ${hasDemo(t) ? `<div class="small" style="font-weight:800;margin-bottom:6px">Free demo times (tap one)</div><div class="chips wrap" style="margin-bottom:10px">${t.demo_times.map((d) => `<button type="button" class="chip" data-slot="${esc(d)}">${esc(d)}</button>`).join('')}</div>` : ''}
       <label class="f"><span>Preferred days and time</span><input class="inp" name="schedule" placeholder="e.g. Mon and Wed, 5 pm"></label>
       <label class="f"><span>Notes (optional)</span><textarea class="inp" name="notes" maxlength="500"></textarea></label>
       <button class="btn full" id="send">Send request</button></form>`);
+  $$('[data-slot]', sh).forEach((c) => (c.onclick = () => {
+    $('[name=schedule]', sh).value = `Free demo: ${c.dataset.slot}`;
+    $$('[data-slot]', sh).forEach((x) => x.classList.toggle('on', x === c));
+  }));
   $('#bk', sh).onsubmit = async (e) => {
     e.preventDefault();
     const f = e.target;

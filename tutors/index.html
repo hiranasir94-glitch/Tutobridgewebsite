@@ -111,6 +111,8 @@
     document.getElementById('subj').innerHTML = ['All'].concat(Object.keys(subs).sort()).map(function (s) {
       return '<button class="chip' + (s === subj ? ' on' : '') + '" data-s="' + TB.esc(s) + '">' + TB.esc(s) + '</button>';
     }).join('');
+    var pick = new URLSearchParams(location.search).get('t');
+    if (pick) all.sort(function (a, b) { return (b.id === pick) - (a.id === pick); });
     var shown = all.filter(function (t) {
       var ss = (t.subjects || []).join(' ').toLowerCase();
       if (mode === 'online' && !t.teaches_online) return false;

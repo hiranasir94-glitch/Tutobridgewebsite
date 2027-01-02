@@ -328,7 +328,7 @@ function setSetupSkipped(v) { try { v ? localStorage.setItem(skipKey(), '1') : l
 function onboardingComplete(t) {
   if (!t) return false;
   const modes = [t.available_at_school, t.available_at_student_home, t.available_at_teacher_home, (t.teaching_modes || []).includes('online')].filter(Boolean).length;
-  return (t.qualifications || []).length && (t.subjects || []).length && (t.curricula || []).length && (t.neighborhoods || []).length && modes > 0;
+  return (t.qualifications || []).length && (t.subjects || []).length && (t.curricula || []).length && ((t.neighborhoods || []).length || !(t.available_at_school || t.available_at_student_home || t.available_at_teacher_home)) && modes > 0;
 }
 
 const PUBLIC = new Set(['', 'welcome', 'login', 'signup', 'forgot', 'help', 'terms', 'admin']);

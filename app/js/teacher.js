@@ -2,6 +2,9 @@
 /* Teacher side: 4-step profile setup / edit, dashboard, booking requests, requests map. */
 
 /* ------------------------------------------------------------------ onboarding / edit profile */
+const isVideoLink = (v) => /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|drive\.google\.com)\/\S+$/i.test(v);
+const lines = (v) => v.split('\n').map((x) => x.trim().slice(0, 60)).filter(Boolean).slice(0, 6);
+const isZoomLink = (v) => /^https:\/\/([a-z0-9-]+\.)?zoom\.us\/\S+$/i.test(v);
 async function renderOnboarding(isEdit) {
   const p = S.profile;
   const t = S.teacher || {};
@@ -34,6 +37,7 @@ async function renderOnboarding(isEdit) {
         ${locationField('loc', { value: p.current_location_label || '', lat: p.current_lat, lng: p.current_lng })}
         <label class="f"><span>Years of teaching experience</span><input class="inp" name="years" type="number" min="0" max="60" value="${esc(t.years_experience ?? '')}"></label>
         <label class="f"><span>About me &amp; teaching style</span><textarea class="inp" name="bio" maxlength="600" placeholder="How you teach, results you're proud of, what students can expect">${esc(t.bio_description || '')}</textarea></label>
+        <label class="f"><span>Intro video link <span class="muted small">(optional)</span></span><input class="inp" name="video" type="url" maxlength="300" placeholder="https://youtu.be/..." value="${esc(t.intro_video_url || '')}"><div class="help">A short YouTube or Google Drive video about you. Parents who sign in can watch it.</div></label>
       </section>
       <section data-step="1" hidden>
         <h3>Degrees &amp; certifications</h3><div id="degrees"></div>
@@ -55,7 +59,8 @@ async function renderOnboarding(isEdit) {
         <div class="card" id="feebox"><b>Your tuition fee</b><div style="margin:8px 0 12px" class="seg">${Object.entries(RATE_TYPES).map(([k, v]) => `<button type="button" data-rt="${k}" class="${st.rateType === k ? 'on' : ''}">${v.label}</button>`).join('')}</div>
           <label class="f" style="margin:0"><span id="feelabel"></span><input class="inp" name="rate" inputmode="numeric" value="${fmt(t.rate_amount)}"></label></div>
         <label class="f"><span>Current Salary (PKR per month)</span><input class="inp" name="cursal" inputmode="numeric" value="${fmt(t.current_salary)}"><div class="help">Current or most recent salary. Leave empty if you have not worked as a teacher yet.</div></label>
-        <h3>Lahore neighbourhoods you cover</h3>${chipGroup('hoods', HOODS, t.neighborhoods || [])}
+        <label class="f"><span>Free demo class times <span class="muted small">(optional)</span></span><textarea class="inp" name="demo" maxlength="400" placeholder="One time per line, e.g.&#10;Monday 5 pm&#10;Saturday 11 am">${esc((t.demo_times || []).join('\n'))}</textarea><div class="help">Up to 6 times. Add them only if your demo class is free. Leave empty to offer no free demo.</div></label>
+        <h3>Lahore neighbourhoods you cover</h3><p class="muted small" style="margin-top:-4px">Not needed if you teach online only.</p>${chipGroup('hoods', HOODS, t.neighborhoods || [])}
       </section>
       <section data-step="3" hidden>
         <h3>Verification</h3><p class="muted small" style="margin-top:-4px">Parents only see verified teachers. Your CNIC number and documents are private to you and our verification team, and are never shown on your profile.</p>
@@ -138,6 +143,7 @@ async function renderOnboarding(isEdit) {
         [f.name, f.name.value.trim().length >= 2 ? '' : 'Enter your name'],
         [f.phone, isPkMobile(f.phone.value) ? '' : 'Enter a Pakistani mobile number like 0300 1234567'],
         [f.address, f.address.value.trim().length >= 8 ? '' : 'Enter your full address'],
+        [f.video, !f.video.value.trim() || isVideoLink(f.video.value.trim()) ? '' : 'Paste a YouTube or Google Drive link starting with https://'],
         [f.years, /^\d{1,2}$/.test(f.years.value.trim()) ? '' : 'Enter a number of years (0 if you are just starting)'],
       ];
       c.forEach(([i, m]) => fieldError(i, m));
@@ -157,7 +163,7 @@ async function renderOnboarding(isEdit) {
       fieldError(f.cursal, !f.cursal.value.trim() || (num(f.cursal.value) ?? -1) >= 0 ? '' : 'Enter a valid amount in PKR');
       if (!st.school && !st.online && !st.home && !st.academy) err = 'Choose at least one teaching mode.';
       else if ((st.school && !okNum(f.salary.value)) || (needsRate() && !okNum(f.rate.value)) || (f.cursal.value.trim() && (num(f.cursal.value) ?? -1) < 0)) err = 'Please fix the highlighted fields.';
-      else if (!readChips(a, 'hoods').length) err = 'Choose at least one Lahore neighbourhood.';
+      else if ((st.home || st.academy || st.school) && !readChips(a, 'hoods').length) err = 'Choose at least one Lahore neighbourhood.';
     } else if (step === 3) {
       const cn = f.cnicno.value.trim();
       const ok = !cn || /^\d{5}-\d{7}-\d$/.test(cn);
@@ -230,7 +236,7 @@ async function renderOnboarding(isEdit) {
       syncDegrees();
       // Verification fields are never sent: the database keeps them as they are for teachers.
       const tr = await sb.from('teacher_profiles').upsert({
-        id: uid, bio_description: f.bio.value.trim(), years_experience: parseInt(f.years.value.trim(), 10),
+        id: uid, bio_description: f.bio.value.trim(), intro_video_url: f.video.value.trim() || null, demo_times: lines(f.demo.value), years_experience: parseInt(f.years.value.trim(), 10),
         qualifications: degrees.filter(([d]) => d.trim()).map(([d, i]) => (i.trim() ? `${d.trim()} - ${i.trim()}` : d.trim())),
         subjects: readChips(a, 'subjects'), curricula: readChips(a, 'curricula'), neighborhoods: readChips(a, 'hoods'),
         available_at_school: st.school, estimated_monthly_salary: st.school ? num(f.salary.value) : null,
@@ -299,6 +305,7 @@ async function renderTeacherDashboard(preview = false) {
   const p = preview ? { id: 'sample', full_name: 'Sample Teacher' } : S.profile;
   const t = preview ? { verification_status: 'verified', is_accepting_students: true, available_at_student_home: true, teaching_modes: ['online'], reviews_count: 0 } : S.teacher;
   let bookings = [];
+  let links = {};
   let filter = 'pending';
   const status = t.verification_status === 'verified' ? '<span class="pill lime">✓ Verified Educator</span>'
     : t.verification_status === 'rejected' ? '<span class="pill">⚠ Verification Rejected</span>' : '<span class="pill lime">⏳ Pending Verification</span>';
@@ -310,6 +317,7 @@ async function renderTeacherDashboard(preview = false) {
       ${t.verification_status === 'pending' ? '<div class="small muted" style="margin-top:6px">Parents see your profile once our team verifies it.</div>' : ''}
       ${t.verification_status === 'rejected' ? `<div class="small muted" style="margin-top:6px">Update your documents in Edit profile, or email ${SUPPORT_EMAIL}.</div>` : ''}</div>
       <a class="btn out sm" href="#/edit">✏️ Edit profile &amp; rates</a></div></div>
+    ${!preview && t.verification_status === 'verified' ? '<section class="card lime st"><div class="row wrap"><div class="grow"><b>Share your profile</b><div class="small">Send your Tutobridge link to parents on WhatsApp.</div></div><button class="btn sm" id="share">🔗 Share</button></div></section>' : ''}
     <section class="card st" style="--i:1"><div class="row wrap" style="margin-bottom:10px"><b class="grow">Parents looking for teachers near you</b></div>
       ${t.verification_status !== 'verified' ? '<div class="hint">🔒 Requests on the map appear once your profile is verified.</div>' : ''}
       ${p.current_lat == null ? '<div class="hint">📍 Save your current location in Account › Address to see how far each request is.</div>' : ''}
@@ -324,6 +332,13 @@ async function renderTeacherDashboard(preview = false) {
     <div class="seg" id="tabs"></div>
     <div id="list" style="margin-top:14px"><div class="spin"></div></div>`);
 
+  const share = $('#share', a);
+  if (share) share.onclick = async () => {
+    const url = `${location.origin}/tutors/?t=${p.id}`;
+    const text = 'See my teacher profile on Tutobridge:';
+    if (navigator.share) { try { await navigator.share({ title: 'Tutobridge', text, url }); } catch (e) { /* closed by the teacher */ } return; }
+    window.open('https://wa.me/?text=' + encodeURIComponent(`${text} ${url}`), '_blank', 'noopener');
+  };
   const count = (s) => bookings.filter((b) => b.status === s).length;
   const drawStats = () => {
     $('#stats', a).innerHTML = [['📩', 'Pending Requests', count('pending')], ['🎓', 'Active Tuitions', count('accepted')],
@@ -343,6 +358,7 @@ async function renderTeacherDashboard(preview = false) {
       ${b.status === 'pending' ? `<div class="row" style="margin-top:12px"><button class="btn out grow" data-dec="${b.id}">Decline</button><button class="btn grow" data-acc="${b.id}">Accept</button></div>` : ''}
       ${b.status === 'accepted' ? `<div class="card lime" style="margin:12px 0 0">
         ${b.parent_phone ? `<div class="row wrap"><b class="grow">📞 ${esc(b.parent_phone)}</b><a class="btn out sm" href="tel:${esc(b.parent_phone.replace(/\s/g, ''))}">Call</a><a class="btn out sm" target="_blank" rel="noopener" href="https://wa.me/${toIntl(b.parent_phone)}">WhatsApp</a></div>` : '<div>This parent did not add a phone number.</div>'}
+        ${b.teaching_mode === 'online' ? `<form class="row wrap" data-zoom="${b.id}" style="margin-top:10px"><input class="inp grow" name="link" type="url" maxlength="500" placeholder="Paste your Zoom class link" value="${esc(links[b.id] || '')}" aria-label="Zoom class link"><button class="btn sm">${links[b.id] ? 'Update link' : 'Send link'}</button></form><div class="small" style="margin-top:4px">Only this parent can see it.</div>` : ''}
         ${b.parent_address ? `<div class="tc-line"><i>🏠</i><b>${esc(b.parent_address)}</b></div>` : ''}
         ${b.parent_location_label ? `<div class="tc-line"><i>📍</i><span>Currently near ${esc(b.parent_location_label)}</span></div>` : ''}
         ${(b.parent_address || b.parent_location_label || b.parent_lat != null) ? `<a class="btn out sm" style="margin-top:10px" target="_blank" rel="noopener" href="${maps}">🗺️ Open in Maps</a>` : ''}</div>` : ''}</div>`;
@@ -357,6 +373,8 @@ async function renderTeacherDashboard(preview = false) {
     const { data, error } = await sb.rpc('teacher_bookings');
     if (error) { $('#list', a).innerHTML = `<p>${esc(errText(error))}</p>`; return; }
     bookings = data || [];
+    const saved = await sb.from('bookings').select('id, class_link').eq('teacher_id', p.id).not('class_link', 'is', null);
+    links = Object.fromEntries((saved.data || []).map((r) => [r.id, r.class_link]));
     drawList();
   };
   if (preview) {
@@ -371,6 +389,19 @@ async function renderTeacherDashboard(preview = false) {
   // New and changed requests arrive live; RLS means a teacher only receives their own rows.
   S.channels.push(sb.channel('bookings-' + p.id).on('postgres_changes', { event: '*', schema: 'public', table: 'bookings', filter: `teacher_id=eq.${p.id}` }, loadBookings).subscribe());
 
+  a.addEventListener('submit', async (e) => {
+    const form = e.target.closest('[data-zoom]');
+    if (!form) return;
+    e.preventDefault();
+    const link = form.link.value.trim();
+    if (!isZoomLink(link)) return toast('Paste a Zoom link, like https://us05web.zoom.us/j/...', true);
+    const btn = $('button', form);
+    setBusy(btn, true, 'Saving...');
+    const { error } = await sb.from('bookings').update({ class_link: link }).eq('id', form.dataset.zoom);
+    if (error) { setBusy(btn, false); return toast(errText(error), true); }
+    await loadBookings();
+    toast('Zoom link saved. The parent can now join from their home screen.');
+  });
   a.addEventListener('click', async (e) => {
     const tab = e.target.closest('[data-tab]');
     if (tab) { filter = tab.dataset.tab; drawList(); return; }
